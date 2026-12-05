@@ -1,11 +1,12 @@
 淘淘数学错题研习室 · 学习档案版 v2
 
 本版内容
-8 类方法、35 道可判分训练：保留原有 10 道核心例题与 10 道配对验证，
-新增 1 道已核对预览的原卷题、5 道明确标注的真题改编和 9 道专项训练。
+8 类方法、43 道可判分训练：保留原有 10 道核心例题与 10 道配对验证，
+另有 1 道已核对预览的原卷题、5 道明确标注的真题改编、9 道专项训练，
+以及从原始错题照片 41–82 可靠重构的 8 道核心例题（c11–c18）。
 题量不设置学习上限，后续保留题号扩充，旧进度与历史无需重置。
 每类方法有总体解读、识别信号、通用步骤、使用边界与自检问题。
-13 张个人原始错题照片单独归档，可按编号和关联解析跳转。
+55 张个人原始错题照片（24–36、41–82）单独归档，可按编号和关联解析跳转。
 
 导航与学习路线
 首页为学习全景；顶部持续显示学习覆盖、自主掌握、待复习与全局目录。
@@ -59,10 +60,12 @@ https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a
 
 维护与验证
 build_site.py 生成发布目录；expand_bank.py 添加题目和题源元数据；
+expand_batch2.py 存放批 2 从照片 41–82 重构的题目数据（c11–c18）。
 methods.json 为原七类方法说明，代数说明在 expand_bank.py 中。
 app_shell.js、analytics_views.js、bank_views.js、geometry.js、sources_view.js
 合成为 app.js；history.js 单独负责持久历史，保留已有题号。
 validate_math.py 验证数学；qa_browser.mjs 回归题库，qa_history.mjs 验证迁移、
 历史、导入去重、导出、多标签页和移动端；package_site.py 核对后打包。
+refresh_inventory.py 在批处理后刷新照片库校验清单（source_inventory.json）。
 发布包含压缩后的原始错题照片，不包含浏览器测试档案、学习历史或凭据。
 原素材目录和旧版 HTML 均未修改。
