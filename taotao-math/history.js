@@ -20,6 +20,7 @@
       if(!Number.isInteger(d.choice)||d.choice<0||d.choice>3||typeof d.correct!=='boolean')throw Error('答题记录无效');
       data.choice=d.choice;data.correct=d.correct;data.hints=Math.max(0,Math.min(3,Math.floor(Number(d.hints)||0)));data.revealed=!!d.revealed;
       data.seconds=Math.max(0,Math.min(86400,Number(d.seconds)||0));data.reason=String(d.reason||'').slice(0,80);data.run=String(d.run||'').slice(0,100);
+      if(Number.isInteger(d.revision)&&d.revision>0)data.revision=d.revision;
     } else if(raw.type==='rate'){
       if(!['again','hint','mastered'].includes(d.rating))throw Error('自评记录无效');
       data.rating=d.rating;data.due=Number.isFinite(d.due)&&d.due>=0?d.due:0;
@@ -102,11 +103,12 @@
       added.forEach(e=>{this.events.push(e);this.pending.set(e.id,e);});this.sort();this.writeOutbox();await this.flush();this.onchange('import');return added.length;
     }
     snapshots(){
-      const state={},notesAt={},ratesAt={},attemptsAt={},legacyAt={};
+      const state=Object.create(null),notesAt=Object.create(null),ratesAt=Object.create(null),
+        attemptsAt=Object.create(null),baseline=Object.create(null),wrong=Object.create(null);
       for(const e of this.events){
         const s=state[e.qid] ||= {rating:'',note:'',due:0,reviewed:0,lastCorrect:null,wrongCount:0};
         if(e.type==='legacy'){
-          const d=e.data;if((legacyAt[e.qid]??-1)<=e.at){legacyAt[e.qid]=e.at;s.wrongCount=Math.max(s.wrongCount,d.wrongCount||0);}
+          const d=e.data;baseline[e.qid]=Math.max(baseline[e.qid]||0,d.wrongCount||0);
           if((notesAt[e.qid]??-1)<=e.at){s.note=d.note;notesAt[e.qid]=e.at;}
           if((ratesAt[e.qid]??-1)<=e.at){s.rating=d.rating;s.due=d.due;s.reviewed=d.reviewed;ratesAt[e.qid]=e.at;}
           if((attemptsAt[e.qid]??-1)<=e.at){s.lastCorrect=d.lastCorrect;attemptsAt[e.qid]=e.at;}
@@ -114,13 +116,12 @@
         else if(e.type==='rate'){s.rating=e.data.rating;s.due=e.data.due;s.reviewed=e.at;ratesAt[e.qid]=e.at;}
         else if(e.type==='attempt'){
           s.lastCorrect=e.data.correct;attemptsAt[e.qid]=e.at;
-          if(!e.data.correct){s.rating='again';s.due=e.at;ratesAt[e.qid]=e.at;}
+          if(!e.data.correct){wrong[e.qid]=(wrong[e.qid]||0)+1;s.rating='again';s.due=e.at;ratesAt[e.qid]=e.at;}
         }
       }
       // Wrong-answer counts are recomputed from immutable events, never incremented by imports.
       for(const [qid,s] of Object.entries(state)){
-        const baseline=Math.max(0,...this.events.filter(e=>e.qid===qid&&e.type==='legacy').map(e=>e.data.wrongCount||0));
-        s.wrongCount=baseline+this.events.filter(e=>e.qid===qid&&e.type==='attempt'&&!e.data.correct).length;
+        s.wrongCount=(baseline[qid]||0)+(wrong[qid]||0);
       }
       return state;
     }

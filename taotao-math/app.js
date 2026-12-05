@@ -7,7 +7,7 @@
   try{state=validateState(JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{storageOK=false;}
   const ledger=await new window.LearningHistory().init(state);
   state=ledger.snapshots();
-  let current='c4',view='overview',method='angle',section='',originalPhoto=null,group='all',kind='all',query='',queueOnly=false;
+  let current='c4',view='overview',method='angle',section='',originalPhoto=null,selectedTopic='',group='all',kind='all',query='',queueOnly=false;
   let historyGroup='all',historyType='all',historyQuestion='all',historyPage=0;
   const selection={},attempts={},hintCounts={},revealed={},runIds={},runSeconds={};
   let toastTimer,noteTimer,pendingNote=null,clockQuestion=null,clockSeconds=0,lastTick=Date.now(),lastActivity=Date.now(),clockVisible=!document.hidden;
@@ -28,14 +28,14 @@
   function studied(qid){return ledger.events.some(e=>e.qid===qid&&(e.type!=='legacy'||e.data.rating||e.data.note||e.data.wrongCount||e.data.lastCorrect!==null));}
   function metrics(list=QS){
     const ids=new Set(list.map(q=>q.id)),events=ledger.events.filter(e=>ids.has(e.qid)),tries=events.filter(e=>e.type==='attempt');
-    return {events,tries,studied:list.filter(q=>studied(q.id)).length,answered:new Set(tries.map(e=>e.qid)).size,mastered:list.filter(q=>state[q.id]?.rating==='mastered').length,due:list.filter(q=>dueNow(q.id)).length,seconds:events.filter(e=>e.type==='study').reduce((s,e)=>s+e.data.seconds,0),correct:tries.filter(e=>e.data.correct).length,independent:tries.filter(e=>e.data.correct&&!e.data.hints&&!e.data.revealed).length};
+    return {events,tries,studied:list.filter(q=>studied(q.id)).length,answered:new Set(tries.map(e=>e.qid)).size,mastered:list.filter(q=>state[q.id]?.rating==='mastered').length,due:list.filter(q=>dueNow(q.id)).length,seconds:events.filter(e=>e.type==='study').reduce((s,e)=>s+e.data.seconds,0),correct:tries.filter(e=>e.data.correct).length,independent:tries.filter(isIndependent).length};
   }
   function statusText(qid){return {mastered:'已掌握',hint:'借助提示',again:'待重做'}[state[qid]?.rating]||(ledger.events.some(e=>e.qid===qid&&e.type==='attempt')?'已尝试':studied(qid)?'已学习':'未开始');}
   function progressClass(qid){return state[qid]?.rating==='mastered'?'mastered':dueNow(qid)?'due':studied(qid)?'started':'new';}
   function masteryEvidenceOf(qid){
     const tries=ledger.events.filter(e=>e.qid===qid&&e.type==='attempt');
-    const ind=tries.filter(e=>e.data.correct&&!e.data.hints&&!e.data.revealed);
-    const retest=ind.some((e,i)=>ind.slice(0,i).some(o=>e.at-o.at>=86400000));
+    const ind=tries.filter(isIndependent);
+    const retest=ind.length>1&&ind.at(-1).at-ind[0].at>=86400000;
     const rated=state[qid]?.rating;
     return {independent:ind.length>0,retest,rated,due:dueNow(qid),tries:tries.length};
   }
@@ -58,16 +58,17 @@
   function qLink(q,label,extra=''){return `<a href="#${q.id}${extra?'/'+extra:''}" data-route="${q.id}${extra?'/'+extra:''}" class="jump-link">${esc(label||q.title)}</a>`;}
   function updateStats(){
     const m=metrics();
-    $('hero-progress').max=QS.length;$('global-meter').max=QS.length;$('hero-method-count').textContent=String(GROUPS.length).padStart(2,'0');$('hero-question-count').textContent=QS.length;$('global-map-label').textContent=`展开全局目录 · ${GROUPS.length} 类方法 / 全部 ${QS.length} 题`;
+    $('continue').textContent=hasPractised()?'继续我的学习':'从一个小例子开始';
+    $('hero-progress').max=QS.length;$('global-meter').max=QS.length;$('hero-method-count').textContent=TOPICS.length;$('hero-question-count').textContent=QS.length;$('hero-photo-count').textContent=SOURCES.length;$('global-map-label').textContent=`展开全局目录 · ${TOPICS.length} 类题 / 全部 ${QS.length} 题`;
     $('hero-progress').value=m.mastered;$('hero-progress-text').textContent=`已自主掌握 ${m.mastered} / ${QS.length}`;$('hero-percent').textContent=Math.round(m.mastered/QS.length*100)+'%';$('review-count').textContent=m.due||'';
-    if($('global-studied')){$('global-studied').textContent=`已学习 ${m.studied}/${QS.length}`;$('global-mastery').textContent=`已掌握 ${m.mastered}/${QS.length}`;$('global-meter').value=m.studied;$('global-due').textContent=`待复习 ${m.due}`;$('global-location').textContent=view==='learn'?`${current.toUpperCase()} · ${QS.find(q=>q.id===current)?.title}`:({overview:'学习总览',route:'方法地图',method:'专题方法解读',progress:'个人学习档案',sources:'素材核对',originals:'原始错题',exams:'真题与分层训练'}[view]);}
+    if($('global-studied')){$('global-studied').textContent=`已学习 ${m.studied}/${QS.length}`;$('global-mastery').textContent=`已掌握 ${m.mastered}/${QS.length}`;$('global-meter').value=m.studied;$('global-due').textContent=`待复习 ${m.due}`;$('global-location').textContent=view==='learn'?`${current.toUpperCase()} · ${findQuestion(current)?.title}`:view==='type'?TOPICS.find(t=>t.id===selectedTopic)?.title:({overview:'学习总览',route:'题型地图',curriculum:'初中数学全景',examples:'讲解例题',practice:'专项训练',method:'方法解读',progress:'个人学习档案',sources:'素材核对',originals:'原始错题',exams:'真题训练'}[view]);}
     document.querySelectorAll('[data-question-state]').forEach(a=>{const id=a.dataset.questionState;a.className='map-question '+progressClass(id);a.setAttribute('aria-label',`${id.toUpperCase()} ${QS.find(q=>q.id===id)?.title} · ${statusText(id)}`);a.querySelector('span').textContent=statusText(id);a.setAttribute('aria-current',String(view==='learn'&&id===current));});
-    document.querySelectorAll('[data-group-progress]').forEach(e=>{const list=QS.filter(q=>q.group===e.dataset.groupProgress),s=metrics(list);e.textContent=`已学 ${s.studied}/${list.length} · 掌握 ${s.mastered}/${list.length}`;});
+    document.querySelectorAll('[data-group-progress]').forEach(e=>{const list=QS.filter(q=>q.topic===e.dataset.groupProgress),s=metrics(list);e.textContent=`已学 ${s.studied}/${list.length} · 独立做对 ${countPassed(list.map(q=>q.id))}`;});
     const warning=ledger.warning||(!storageOK?'当前浏览器不允许保存摘要，请导出备份。':'');
     $('storage-health').textContent=warning;$('storage-health').classList.toggle('hidden',!warning);
   }
   function buildGlobalMap(){
-    $('global-map-content').innerHTML=GROUPS.map(g=>`<div class="map-group"><a href="#methods/${g[0]}" data-route="methods/${g[0]}" class="map-group-title">${g[1]}<small data-group-progress="${g[0]}"></small></a><div>${QS.filter(q=>q.group===g[0]).map(q=>`<a href="#${q.id}" data-route="${q.id}" data-question-state="${q.id}" class="map-question"><b>${q.id.toUpperCase()}</b> ${q.title}<span>${statusText(q.id)}</span></a>`).join('')}</div></div>`).join('');
+    $('global-map-content').innerHTML=TOPICS.map(t=>`<div class="map-group"><a href="#type/${t.id}" data-route="type/${t.id}" class="map-group-title">${t.title}<small data-group-progress="${t.id}"></small></a><div>${QS.filter(q=>q.topic===t.id).map(q=>`<a href="#${q.id}" data-route="${q.id}" data-question-state="${q.id}" class="map-question"><b>${q.id.toUpperCase()}</b> ${q.title}<span>${statusText(q.id)}</span></a>`).join('')}</div></div>`).join('');
     wireRoutes($('global-map-content'));updateStats();
   }
   function flushNote(){
@@ -82,16 +83,18 @@
   function startClock(qid){if(clockQuestion===qid)return;flushClock();clockQuestion=qid;clockSeconds=0;lastTick=Date.now();lastActivity=Date.now();log('visit',qid);}
   function navigate(route,{scroll=true,replace=false,write=true}={}){
     flushNote();flushClock();
+    const previousView=view,previousTopic=selectedTopic;
     const parts=String(route||'overview').replace(/^#/,'').split('/');
     section='';originalPhoto=null;
     if(QS.some(q=>q.id===parts[0])){current=parts[0];view='learn';section=['question','principle','answer','solution','traps','verify','note','history'].includes(parts[1])?parts[1]:'';}
     else if(parts[0]==='methods'&&GROUPS.some(g=>g[0]===parts[1])){method=parts[1];view='method';}
-    else{view={overview:'overview',route:'route',progress:'progress',sources:'sources',originals:'originals',exams:'exams'}[parts[0]]||'overview';if(view==='originals'&&SOURCES.some(s=>String(s[0])===parts[1]))originalPhoto=+parts[1];}
+    else if(parts[0]==='type'&&TOPICS.some(t=>t.id===parts[1])){view='type';selectedTopic=parts[1];section=TOPIC_SECTIONS.includes(parts[2])?parts[2]:'';}
+    else{view=['overview','route','curriculum','examples','practice','progress','sources','originals','exams'].includes(parts[0])?parts[0]:'overview';if(view==='originals'&&SOURCES.some(s=>String(s[0])===parts[1]))originalPhoto=+parts[1];}
     if(view!=='learn')clockQuestion=null;
-    const canonical=view==='learn'?current+(section?'/'+section:''):view==='method'?'methods/'+method:view==='originals'&&originalPhoto?'originals/'+originalPhoto:view;
+    const canonical=view==='learn'?current+(section?'/'+section:''):view==='method'?'methods/'+method:view==='type'?topicHref(selectedTopic,section):view==='originals'&&originalPhoto?'originals/'+originalPhoto:view;
     if(write&&location.hash!=='#'+canonical)history[replace?'replaceState':'pushState'](null,'','#'+canonical);
     if(view==='learn')startClock(current);
-    render();
+    if(view!=='type'||previousView!==view||previousTopic!==selectedTopic)render();
     if($('global-map').open)$('global-map').open=false;
     if(scroll||section)scrollToSection(section||(view==='learn'?'question':''));
     if(originalPhoto){const photo=$('original-photo-'+originalPhoto);if(photo){photo.open=true;requestAnimationFrame(()=>photo.scrollIntoView({behavior:'smooth',block:'start'}));}}
@@ -99,18 +102,18 @@
   function setView(next){navigate(next==='learn'?current:next);}
   function openQuestion(id,scroll=true){if(QS.some(q=>q.id===id))navigate(id,{scroll});}
   function scrollToSection(target){
-    const element=target?$('section-'+target):$('workspace');
+    const element=target?$((view==='type'?'topic-':'section-')+target):$('workspace');
     if(!element)return;if(element.tagName==='DETAILS')element.open=true;
     requestAnimationFrame(()=>element.scrollIntoView({behavior:'smooth',block:'start'}));
   }
   function wireRoutes(root=document){root.querySelectorAll('[data-route]').forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();group='all';kind='all';query='';queueOnly=false;navigate(a.dataset.route);});}
-  function filtered(){return QS.filter(q=>(group==='all'||q.group===group)&&(kind==='all'||q.kind===kind)&&(!queueOnly||dueNow(q.id))&&`${q.title} ${q.statement} ${q.principle} ${q.photo}`.toLowerCase().includes(query.trim().toLowerCase()));}
+  function filtered(){return QS.filter(q=>(group==='all'||q.topic===group)&&(kind==='all'||q.kind===kind)&&(!queueOnly||dueNow(q.id))&&`${q.title} ${q.statement} ${q.principle} ${q.photo}`.toLowerCase().includes(query.trim().toLowerCase()));}
   function render(){
     document.querySelector('.hero').classList.toggle('hidden',view!=='overview');
-    document.querySelectorAll('.topbar [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view||(view==='method'&&b.dataset.view==='route')));
+    document.querySelectorAll('.topbar [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view||(['method','type'].includes(view)&&b.dataset.view==='route')));
     updateStats();
-    if(view==='overview')return renderOverview();if(view==='route')return renderRoute();if(view==='method')return renderMethod();if(view==='originals')return renderOriginals();if(view==='exams')return renderExams();if(view==='sources'){renderSources();return;}if(view==='progress')return renderProgress();
-    $('workspace').innerHTML=`<div class="workspace-head"><h2>今天，把一道题学透</h2><p>独立思考 · 分层提示 · 方法迁移</p></div><div class="study-layout"><aside class="sidebar" aria-label="题目筛选"><a href="#methods/${QS.find(q=>q.id===current).group}" data-route="methods/${QS.find(q=>q.id===current).group}" class="method-return">本类总体方法与解读</a><label class="small" for="search">搜索题目、方法或照片编号</label><input id="search" class="search" type="search" placeholder="试试：面积、往返、34" value="${esc(query)}"><div class="filters"><label class="hidden" for="group">选择专题</label><select id="group"><option value="all">全部七类方法</option>${GROUPS.map(g=>`<option value="${g[0]}" ${group===g[0]?'selected':''}>${g[1]}</option>`).join('')}</select><label class="hidden" for="kind">选择题型</label><select id="kind"><option value="all">核心与扩展</option>${[...new Set(QS.map(q=>q.kind))].map(k=>`<option ${kind===k?'selected':''}>${k}</option>`).join('')}</select><label class="small"><input type="checkbox" id="queue-only" ${queueOnly?'checked':''}> 只看已到期复习</label></div><div class="small" id="filter-count"></div><div id="lesson-list" class="lesson-list"></div></aside><article id="lesson" aria-label="题目详情"></article></div>`;
+    if(view==='overview')return renderOverview();if(view==='route')return renderRoute();if(view==='method')return renderMethod();if(view==='type')return renderTopic();if(view==='curriculum')return renderCurriculum();if(view==='examples'||view==='practice')return renderTopicBank(view);if(view==='originals')return renderOriginals();if(view==='exams')return renderExams();if(view==='sources'){renderSources();return;}if(view==='progress')return renderProgress();
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>今天，把一道题学透</h2><p>独立思考 · 分层提示 · 方法迁移</p></div><div class="study-layout"><aside class="sidebar" aria-label="题目筛选">${topicLink(findQuestion(current).topic,'打开本类研习路线','','method-return')}<label class="small" for="search">搜索题目、方法或照片编号</label><input id="search" class="search" type="search" placeholder="试试：面积、往返、34" value="${esc(query)}"><div class="filters"><label class="hidden" for="group">选择专题</label><select id="group"><option value="all">全部题型</option>${TOPICS.map(t=>`<option value="${t.id}" ${group===t.id?'selected':''}>${t.title}</option>`).join('')}</select><label class="hidden" for="kind">选择题型</label><select id="kind"><option value="all">核心与扩展</option>${[...new Set(QS.map(q=>q.kind))].map(k=>`<option ${kind===k?'selected':''}>${k}</option>`).join('')}</select><label class="small"><input type="checkbox" id="queue-only" ${queueOnly?'checked':''}> 只看已到期复习</label></div><div class="small" id="filter-count"></div><div id="lesson-list" class="lesson-list"></div></aside><article id="lesson" aria-label="题目详情"></article></div>`;
     $('search').oninput=e=>{query=e.target.value;renderList();};$('group').onchange=e=>{group=e.target.value;renderList();};$('kind').onchange=e=>{kind=e.target.value;renderList();};$('queue-only').onchange=e=>{queueOnly=e.target.checked;renderList();};
     renderList();renderLesson();wireRoutes($('workspace'));
   }
@@ -122,21 +125,30 @@
   function sectionLinks(q){return `<nav class="section-nav" aria-label="本题模块导航">${[['question','题目与图'],['principle','原理'],['answer','判断与提示'],['solution','步骤'],['traps','易错点'],['verify','验证'],['note','笔记与自评'],['history','本题历史']].map(([id,text])=>`<a href="#${q.id}/${id}" data-section="${id}">${text}</a>`).join('')}</nav>`;}
   function renderLesson(){
     const q=QS.find(q=>q.id===current),s=state[q.id]||{},warning=/缺失|重构|另设/.test(q.status);
-    $('lesson').innerHTML=`<div class="lesson-context"><a href="#overview" data-route="overview">总览</a><span>/</span><a href="#methods/${q.group}" data-route="methods/${q.group}">${GROUPS.find(g=>g[0]===q.group)[1]}</a><span>/</span><span>${q.id.toUpperCase()} · ${statusText(q.id)}</span></div>${sectionLinks(q)}
+    $('lesson').innerHTML=`<div class="lesson-context"><a href="#overview" data-route="overview">总览</a><span>/</span>${topicLink(q.topic)}<span>/</span><span>${q.id.toUpperCase()} · ${statusText(q.id)}</span></div><p class="small" id="topic-context"></p>${sectionLinks(q)}
       <section class="card" id="section-question"><div class="badges"><span class="badge">${q.kind}</span><span class="badge">${q.stage}</span><span class="badge">${GROUPS.find(g=>g[0]===q.group)[1]}</span><span class="badge ${warning?'warn':''}">${q.status}</span></div><h2 class="question-title" id="question-title">${q.title}</h2><p class="small">${q.photo?'照片 '+q.photo:'独立标注题源'} · ${q.id.toUpperCase()} · 建议先用纸笔独立思考 3–5 分钟</p>${provenance(q)}<div class="statement">${q.statement}</div><div class="diagram-layout"><div><div id="diagram" class="diagram"></div><p class="diagram-note" id="diagram-caption">自绘示意图 · 不以图上测量代替证明</p></div><div id="diagram-tools" class="diagram-tools"></div></div><div class="principle" id="section-principle"><h3>这道题背后的原理</h3><p>${q.principle}</p><p class="method-inline">本类通法：${METHODS[q.group].template} <a href="#methods/${q.group}" data-route="methods/${q.group}">展开总体解读</a></p></div></section>
-      <section class="card" id="section-answer"><h3>先做一个关键判断</h3><p class="small">每次提交都会单独记入历史。选对结论与独立掌握分别统计。</p><div class="choices" role="group" aria-label="答案选项">${q.options.map((o,i)=>`<button class="choice ${selection[q.id]===i?'selected':''}" data-choice="${i}" aria-pressed="${selection[q.id]===i}"><b>${'ABCD'[i]}</b><span>${o}</span></button>`).join('')}</div><div class="attempt-context"><label for="error-reason">本次要留意的原因</label><select id="error-reason"><option value="">暂不标记</option>原理不清</option><option>辅助线无思路</option><option>漏掉分类</option><option>点序或边界错误</option><option>计算错误</option><option>审题遗漏</option></select></div><div class="answer-actions"><button class="primary" id="check-answer">检查我的判断</button><button id="show-answer">查看参考结论</button><button id="restart-attempt">盖住答案重新尝试</button></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><div class="hint-area"><button id="next-hint">给我一点提示</button><span class="hint-count" id="hint-count"></span><div id="hints"></div></div>
-      <details id="section-solution"><summary>标准步骤 · 每一步都有依据</summary><ol class="solution">${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details><details id="section-traps"><summary>易错点 · 我可能在哪里走偏</summary><ul>${q.traps.map(x=>`<li>${x}</li>`).join('')}</ul></details><details class="verify" id="section-verify"><summary>独立验证 · 换一种方式检查</summary><p>${q.verify}</p><p class="small">数值实例用于查错，不能代替一般证明。坐标、向量和平方距离可作拓展核验。</p></details><p class="source-link"><button class="text-button" id="source-details">查看照片 ${q.photo} 的题干核对说明</button></p></section>
+      <section class="card" id="section-answer"><h3>先做一个关键判断</h3><p class="small">每次提交都会单独记入历史。选对结论与独立掌握分别统计。</p><div class="choices" role="group" aria-label="答案选项">${q.options.map((o,i)=>`<button class="choice ${selection[q.id]===i?'selected':''}" data-choice="${i}" aria-pressed="${selection[q.id]===i}"><b>${'ABCD'[i]}</b><span>${o}</span></button>`).join('')}</div><div class="attempt-context"><label for="error-reason">本次要留意的原因</label><select id="error-reason"><option value="">暂不标记</option><option>原理不清</option><option>辅助线无思路</option><option>漏掉分类</option><option>点序或边界错误</option><option>计算错误</option><option>审题遗漏</option></select></div><div class="answer-actions"><button class="primary" id="check-answer">检查我的判断</button><button id="show-answer">查看参考结论</button><button id="restart-attempt">盖住答案重新尝试</button></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div><div class="hint-area"><button id="next-hint">给我一点提示</button><span class="hint-count" id="hint-count"></span><div id="hints"></div></div>
+      <details id="section-solution"><summary>标准步骤 · 每一步都有依据</summary><ol class="solution">${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol></details><details id="section-traps"><summary>易错点 · 我可能在哪里走偏</summary><ul>${q.traps.map(x=>`<li>${x}</li>`).join('')}</ul></details><details class="verify" id="section-verify"><summary>独立验证 · 换一种方式检查</summary><p>${q.verify}</p><p class="small">数值实例用于查错，不能代替一般证明。坐标、向量和平方距离可作拓展核验。</p></details><p class="source-link"><button class="text-button" id="source-details">查看题源</button></p></section>
       <section class="card" id="section-note"><h3>用自己的话，留下这一题</h3><label class="small" for="note">我为什么错？下次先看什么条件？</label><textarea class="note" id="note" maxlength="20000" placeholder="写下本次卡住的地方，以及下次先看什么条件。">${esc(s.note||'')}</textarea><p class="memory-info" id="note-saved">笔记自动保存；修订版本在本题历史中保留。</p><h3>合上答案后，我能做到哪一步？</h3><div class="rate">${[['again','还需重做'],['hint','提示后会做'],['mastered','已能独立讲解']].map(([key,label])=>`<button data-rate="${key}" aria-pressed="${s.rating===key}">${label}</button>`).join('')}</div><p class="small" id="due-label">${dueLabel(s)}</p><div class="lesson-footer"><button id="previous">上一题</button><button class="primary" id="paired">${q.id[0]==='c'?'做对应扩展验证':q.id[0]==='e'?'回看对应核心例题':'做本类下一道训练'}</button><button id="next">下一题</button></div></section><section class="card" id="section-history"><h3>本题学习轨迹</h3><div id="question-history"></div><a href="#progress" data-route="progress">查看全部历史与专题统计</a></section>`;
     document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{selection[q.id]=+b.dataset.choice;document.querySelectorAll('[data-choice]').forEach(x=>{x.classList.remove('selected','correct','wrong');x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});$('feedback').textContent='';});
     $('check-answer').onclick=()=>checkAnswer(q);
     $('show-answer').onclick=()=>{markRevealed(q);$('feedback').className='feedback';$('feedback').textContent=`参考结论：${'ABCD'[q.answer]} · ${q.options[q.answer]}。`; $('section-solution').open=true;};
     $('restart-attempt').onclick=()=>{flushNote();hintCounts[q.id]=0;revealed[q.id]=false;delete selection[q.id];delete attempts[q.id];runSeconds[q.id]=0;runIds[q.id]=crypto.randomUUID();renderLesson();wireRoutes($('lesson'));toast('已盖住解答，本次尝试重新计时；已有历史保留。');};
     $('next-hint').onclick=()=>{hintCounts[q.id]=Math.min((hintCounts[q.id]||0)+1,q.hints.length);log('hint',q.id,{level:hintCounts[q.id]});renderHints(q);renderQuestionHistory(q);};
-    const solution=$('section-solution');solution.ontoggle=()=>{if(solution.isConnected&&solution.open)markRevealed(q);};
-    $('source-details').textContent=q.photo?'核对原始错题照片 '+q.photo:'查看真题标注与资料索引';$('source-details').onclick=()=>navigate(q.photo?'originals/'+q.photo:'exams');
+    for(const id of ['section-solution','section-verify']){const detail=$(id);detail.ontoggle=()=>{if(detail.isConnected&&detail.open)markRevealed(q);};}
+    $('source-details').textContent=q.photo?'核对原始错题照片 '+q.photo:q.exam_verified?'查看真题标注与资料索引':'回到本类专项训练';$('source-details').onclick=()=>navigate(q.photo?'originals/'+q.photo:q.exam_verified?'exams':topicHref(q.topic,'practice'));
     $('note').oninput=e=>{const text=e.target.value;record(q.id).note=text;save();pendingNote={qid:q.id,text};clearTimeout(noteTimer);noteTimer=setTimeout(flushNote,1000);$('note-saved').textContent=storageOK?'已自动保存当前笔记，停顿后归档修订。':'请导出备份保存本次笔记。';};$('note').onblur=flushNote;
     document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{flushNote();const rating=b.dataset.rate,due=Date.now()+({again:0,hint:86400000,mastered:3*86400000}[rating]);log('rate',q.id,{rating,due});document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('due-label').textContent=dueLabel(state[q.id]);renderList();renderQuestionHistory(q);toast('本次自评已归档，之前的自评仍保留。');});
-    const index=QS.indexOf(q);$('previous').disabled=index===0;$('next').disabled=index===QS.length-1;$('previous').onclick=()=>openQuestion(QS[index-1]?.id);$('next').onclick=()=>openQuestion(QS[index+1]?.id);$('paired').onclick=()=>{const list=QS.filter(x=>x.group===q.group);openQuestion(q.id[0]==='c'?'e'+q.id.slice(1):q.id[0]==='e'?'c'+q.id.slice(1):list[(list.indexOf(q)+1)%list.length].id);};
+    const topic=questionType(q),list=QS.filter(item=>item.topic===q.topic),index=list.indexOf(q);
+    const legacyPair=/^[ce](?:[1-9]|10)$/.test(q.id)?(q.id.startsWith('c')?'e':'c')+q.id.slice(1):'';
+    const paired=findQuestion(q.paired_id||legacyPair);
+    $('previous').textContent='同类上一题';$('next').textContent='同类下一题';
+    $('previous').disabled=index===0;$('next').disabled=index===list.length-1;
+    $('previous').onclick=()=>openQuestion(list[index-1]?.id);$('next').onclick=()=>openQuestion(list[index+1]?.id);
+    $('paired').textContent=paired?'关联题 · '+paired.title:'回到本类学习路线';
+    $('paired').onclick=()=>paired?openQuestion(paired.id):navigate(topicHref(topic.id,'practice'));
+    $('topic-context').innerHTML=topicLink(topic.id,topic.title)+' · '+topicLink(topic.id,'回到本类完成度','check');
+    if(q.revision&&ledger.events.some(e=>e.qid===q.id&&e.type==='attempt'&&!isCurrentAttempt(e)))$('topic-context').insertAdjacentHTML('afterend','<p class="notice">题干或答案已根据原照复核。旧作答留在历史中，请用当前题面重新验证。</p>');
     document.querySelectorAll('[data-section]').forEach(a=>a.onclick=e=>{e.preventDefault();flushNote();section=a.dataset.section;history.pushState(null,'','#'+q.id+'/'+section);scrollToSection(section);});
     renderHints(q);drawDiagram(q);renderQuestionHistory(q);if(attempts[q.id]!==undefined)showFeedback(q,attempts[q.id]);
   }
@@ -146,12 +158,12 @@
   function checkAnswer(q){
     if(selection[q.id]===undefined){toast('先选择一个判断。');return;}flushNote();tick();
     const correct=selection[q.id]===q.answer;attempts[q.id]=correct;runIds[q.id]||=crypto.randomUUID();
-    log('attempt',q.id,{choice:selection[q.id],correct,hints:hintCounts[q.id]||0,revealed:!!revealed[q.id],seconds:runSeconds[q.id]||0,reason:$('error-reason').value,run:runIds[q.id]});
+    log('attempt',q.id,{choice:selection[q.id],correct,hints:hintCounts[q.id]||0,revealed:!!revealed[q.id],seconds:runSeconds[q.id]||0,reason:$('error-reason').value,run:runIds[q.id],revision:q.revision});
     // Feedback itself discloses the answer. Later submissions are assisted until an explicit restart.
     revealed[q.id]=true;runSeconds[q.id]=0;showFeedback(q,correct);renderList();renderQuestionHistory(q);
     if(!correct){document.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rate==='again')));$('due-label').textContent=dueLabel(state[q.id]);}
   }
-  function showFeedback(q,right){$('feedback').className='feedback'+(right?'':' error');$('feedback').textContent=right?'关键判断正确。请再检查能否写出完整依据；本次提示和解答使用情况已单独记录。':`这次判断需要调整。参考结论：${'ABCD'[q.answer]} · ${q.options[q.answer]}。已加入现在重做的队列。`;document.querySelectorAll('[data-choice]').forEach(b=>{const i=+b.dataset.choice;b.classList.toggle('correct',i===q.answer);b.classList.toggle('wrong',!right&&i===selection[q.id]);});}
+  function showFeedback(q,right){$('feedback').className='feedback'+(right?'':' error');$('feedback').textContent=right?'关键判断正确。请再检查能否写出完整依据；本次提示和解答使用情况已单独记录。':`这一步值得再试一次。看看是哪个条件用漏了。参考结论：${'ABCD'[q.answer]} · ${q.options[q.answer]}。已加入现在重做的队列。`;document.querySelectorAll('[data-choice]').forEach(b=>{const i=+b.dataset.choice;b.classList.toggle('correct',i===q.answer);b.classList.toggle('wrong',!right&&i===selection[q.id]);});}
 
   // All figures are generated from coordinates; no remote images or formula CDN.
   function figure(points, edges, {polygons=[], aux=[], extra='', bounds=null}={}) {
@@ -179,11 +191,30 @@
     const put=html=>$('diagram').innerHTML=html;
     const extended=q.id[0]==='e';
     if(q.diagram==='custom'){
-      put(figure(q.figure.points,q.figure.edges,{aux:q.figure.aux||[]}));
-      $('diagram-tools').innerHTML='<p class="small">按题目条件自绘；图形仅作关系示意，不以测量替代推理。</p>';return;
+      const f=q.figure;
+      const grid=f.grid?xy=>Array.from({length:f.grid+1},(_,i)=>{
+        const [x,y]=xy([i,i]),[left,bottom]=xy([0,0]),[right,top]=xy([f.grid,f.grid]);
+        return `<path d="M${x} ${top}V${bottom} M${left} ${y}H${right}" class="figure-grid"/>`;
+      }).join(''):'';
+      const draw=(show=false)=>{
+        const extra=show?f.construction||{}:{};
+        put(figure({...f.points,...extra.points},[...f.edges,...(extra.edges||[])],{
+          ...f,bounds:f.grid?[0,f.grid,0,f.grid]:f.bounds,extra:grid,aux:[...(f.aux||[]),...(extra.aux||[])],
+        }));
+      };
+      draw();
+      $('diagram-tools').innerHTML='<p class="small">先在图上找已知点和线，再写出推理依据。</p>'+(f.construction?'<button id="custom-construction" aria-pressed="false">查看辅助线</button>':'');
+      if(f.construction)$('custom-construction').onclick=e=>{
+        const show=e.currentTarget.getAttribute('aria-pressed')!=='true';
+        e.currentTarget.setAttribute('aria-pressed',String(show));
+        e.currentTarget.textContent=show?'隐藏辅助线':'查看辅助线';
+        if(show)markRevealed(q);
+        draw(show);
+      };
+      return;
     }
     if(q.diagram==='algebra'){
-      const labels=q.group==='grid'?['写出严格约束','枚举有效取值','检查端点与退化']:['先确认取值限制','识别结构，合法变形','独立代入核验'];
+      const labels=q.flow||(q.group==='grid'?['写出严格约束','枚举有效取值','检查端点与退化']:['先确认取值限制','识别结构，合法变形','独立代入核验']);
       put(`<svg viewBox="0 0 360 290" role="img" aria-label="本题推理流程"><path d="M180 78V206" class="aux"/>${labels.map((t,i)=>`<rect x="35" y="${25+i*85}" width="290" height="55" rx="8" fill="${i===1?'#e3f0e9':'white'}" stroke="#9bbfaf"/><text x="180" y="${59+i*85}" text-anchor="middle">${t}</text>`).join('')}</svg>`);
       $('diagram-tools').innerHTML='<p class="small">结构示意：每次变形都要有依据，计算后再换一种方式验证。</p>';return;
     }
@@ -303,34 +334,36 @@
 
 
   function renderSources() {
-    $('workspace').innerHTML=`<div class="workspace-head"><h2>55 张照片的整理边界</h2><p>按文件名中的 24–82 编号追溯</p></div><section class="card"><p>所有照片已重新逐张查看。可辨题干按原条件整理；缺少前文或点位时明确标为“同类重构”。“自主扩展”是教学新题，不是原照片题。原始照片保留在本机素材目录，网站的“原始错题”提供压缩图供核对；解析采用自绘 SVG 与文字说明。</p><div class="notice">重点纠错：照片 34 下题为 4a²/9，选 D；照片 30 下题按 A=(3,4)、B=(−1,0) 应有 E=(2−n,3−n)。照片 35 缺题干，未编入题库。批 2（41–82）中，42/43/71/77/82 的照片已整理出 8 道题（c11–c18），其余照片条件缺失或 OCR 未交付，仅保留素材、不强行还原。</div><div class="table-wrap"><table><thead><tr><th>照片</th><th>状态</th><th>核对说明与采用情况</th></tr></thead><tbody>${SOURCES.map(([n,s,note])=>`<tr><td>${n}</td><td><span class="badge ${/缺失|部分/.test(s)?'warn':''}">${s}</span></td><td>${note}</td></tr>`).join('')}</tbody></table></div><p class="small" style="margin-top:1rem">旧版 HTML 仅参考学习交互；其高三题目与个人信息未迁入本网站。照片编号指文件名编号，并非原试卷题号。</p></section>`;
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>${SOURCES.length} 张照片的整理情况</h2><p>按文件名中的 24–82 编号追溯</p></div><section class="card"><p>可辨题干按原条件整理；缺少前文或点位的照片会标出缺失项，明确补条件的题标为“同类重构”。原始照片保留在本机素材目录，网站的“原始错题”提供压缩图供核对；解析采用自绘 SVG 与文字说明。</p><div class="notice">重点纠错：照片 34 下题为 4a²/9，选 D；照片 30 下题按 A=(3,4)、B=(−1,0) 应有 E=(2−n,3−n)。照片 35 缺题干，未编入题库。照片 49 上题的常数为 9，积为 −8。照片 82 第 (3) 问按 E 的两段位置分类。</div><div class="table-wrap"><table><thead><tr><th>照片</th><th>状态</th><th>核对说明与采用情况</th></tr></thead><tbody>${SOURCES.map(([n,s,note])=>`<tr><td><a href="#originals/${n}" data-route="originals/${n}">${n}</a></td><td><span class="badge ${/缺失|部分/.test(s)?'warn':''}">${s}</span></td><td>${note}</td></tr>`).join('')}</tbody></table></div><p class="small" style="margin-top:1rem">旧版 HTML 仅参考学习交互；其高三题目与个人信息未迁入本网站。照片编号指文件名编号，并非原试卷题号。</p></section>`;wireRoutes($('workspace'));
   }
 
   function methodRead(id){return ledger.events.some(e=>e.type==='method'&&e.qid==='module-'+id);}
-  function eventGroup(e){return QS.find(q=>q.id===e.qid)?.group||(e.qid.startsWith('module-')?e.qid.slice(7):'unknown');}
-  function eventTitle(e){return QS.find(q=>q.id===e.qid)?.title||GROUPS.find(g=>'module-'+g[0]===e.qid)?.[1]||(e.qid.startsWith('photo-')?'原始错题照片 '+e.qid.slice(6):e.qid);}
+  function eventGroup(e){return findQuestion(e.qid)?.topic||(e.qid.startsWith('module-type-')?e.qid.slice(12):'unknown');}
+  function eventTitle(e){return TOPICS.find(t=>'module-type-'+t.id===e.qid)?.title||QS.find(q=>q.id===e.qid)?.title||GROUPS.find(g=>'module-'+g[0]===e.qid)?.[1]||(e.qid.startsWith('photo-')?'原始错题照片 '+e.qid.slice(6):e.qid);}
   function eventDescription(e){
     const d=e.data;
-    if(e.type==='attempt')return `${d.correct?'判断正确':'判断需调整'} · 选择 ${'ABCD'[d.choice]} · ${d.hints} 层提示 · ${d.revealed?'已看解答':'提交前未看解答'}${d.reason?' · '+esc(d.reason):''} · 本次 ${duration(d.seconds)}`;
+    if(e.type==='attempt')return `${isCurrentAttempt(e)?'':'题面修订前 · '}${d.correct?'判断正确':'判断需调整'} · 选择 ${'ABCD'[d.choice]} · ${d.hints} 层提示 · ${d.revealed?'已看解答':'提交前未看解答'}${d.reason?' · '+esc(d.reason):''} · 本次 ${duration(d.seconds)}`;
     if(e.type==='hint')return '已展开第 '+d.level+' 层提示';
     if(e.type==='answer')return '打开参考结论或标准步骤；本轮后续提交按辅助尝试统计。';
     if(e.type==='rate')return ({again:'还需重做',hint:'提示后会做',mastered:'已能独立讲解'}[d.rating])+' · 下次复习 '+dateLabel(d.due);
     if(e.type==='note')return '笔记修订：'+esc(d.text||'（本次清空笔记，旧版本仍保留）');
     if(e.type==='study')return '本段有效学习 '+duration(d.seconds);
     if(e.type==='legacy')return `旧版仅保存摘要：${{again:'待重做',hint:'提示后会做',mastered:'已掌握'}[d.rating]||'未自评'} · 错选累计 ${d.wrongCount} 次${d.note?' · 笔记：'+esc(d.note):''}。无法还原升级前逐次答题。`;
-    if(e.type==='method')return '已自行确认读完本类总体方法。';
+    if(e.type==='method')return e.qid.startsWith('module-type-')?'已确认能讲出入门小例子的第一步。':'已自行确认读完总体方法。';
     if(e.type==='original')return '查看原始照片与手写批注；圈选或笔记不等于核验后的正确答案。';
     return '打开题目开始研习；仅浏览不等于已掌握。';
   }
   function eventRows(events,{links=true}={}){
-    return events.length?events.map(e=>`<div class="timeline-event"><div class="event-heading"><span class="event-kind">${EVENT_NAMES[e.type]||'方法已读'}</span><time>${dateLabel(e.at)}</time></div><strong>${links?`<a href="#${e.type==='method'?'methods/'+eventGroup(e):e.type==='original'?'originals/'+e.qid.slice(6):e.qid}" data-route="${e.type==='method'?'methods/'+eventGroup(e):e.type==='original'?'originals/'+e.qid.slice(6):e.qid}">${esc(eventTitle(e))}</a>`:esc(eventTitle(e))}</strong><p>${eventDescription(e)}</p></div>`).join(''):'<p class="empty">尚无逐次记录。完成一次判断、自评或笔记后，会自动出现在这里。</p>';
+    return events.length?events.map(e=>`<div class="timeline-event"><div class="event-heading"><span class="event-kind">${EVENT_NAMES[e.type]||'方法已读'}</span><time>${dateLabel(e.at)}</time></div><strong>${links?`<a href="#${e.type==='method'?(e.qid.startsWith('module-type-')?'type/'+e.qid.slice(12)+'/start':'methods/'+e.qid.slice(7)):e.type==='original'?'originals/'+e.qid.slice(6):e.qid}" data-route="${e.type==='method'?(e.qid.startsWith('module-type-')?'type/'+e.qid.slice(12)+'/start':'methods/'+e.qid.slice(7)):e.type==='original'?'originals/'+e.qid.slice(6):e.qid}">${esc(eventTitle(e))}</a>`:esc(eventTitle(e))}</strong><p>${eventDescription(e)}</p></div>`).join(''):'<p class="empty">尚无逐次记录。完成一次判断、自评或笔记后，会自动出现在这里。</p>';
   }
   function renderQuestionHistory(q){
     if(!$('question-history'))return;const m=metrics([q]),events=ledger.events.filter(e=>e.qid===q.id&&e.type!=='study').slice(-12).reverse();
     $('question-history').innerHTML=`<div class="mini-stats"><span>提交 <b>${m.tries.length}</b> 次</span><span>正确 <b>${m.correct}</b> 次</span><span>有效学习 <b>${duration(m.seconds)}</b></span></div>${eventRows(events,{links:false})}`;
   }
   function kpis(m){return `<div class="kpi-grid"><div class="kpi"><span>学习覆盖</span><strong>${m.studied}<small> / ${QS.length}</small></strong><p>有学习活动的题目</p></div><div class="kpi"><span>自主掌握</span><strong>${m.mastered}<small> / ${QS.length}</small></strong><p>按最新一次自评</p></div><div class="kpi"><span>累计判断</span><strong>${m.tries.length}<small> 次</small></strong><p>${m.answered} 道题已提交</p></div><div class="kpi"><span>判断正确率</span><strong>${percent(m.correct,m.tries.length)}</strong><p>含使用提示后的提交</p></div><div class="kpi"><span>有效学习</span><strong>${Math.floor(m.seconds/60)}<small> 分钟</small></strong><p>前台活动累计，不含长时闲置</p></div><div class="kpi"><span>现在可复习</span><strong>${m.due}<small> 道</small></strong><p>按答错与自评安排</p></div></div>`;}
-  function topicTable(){return `<div class="table-wrap"><table class="topic-table"><thead><tr><th>专题与总体方法</th><th>学习覆盖</th><th>掌握</th><th>提交 / 正确率</th><th>累计时间</th><th>题目直达</th></tr></thead><tbody>${GROUPS.map(g=>{const list=QS.filter(q=>q.group===g[0]),m=metrics(list);return `<tr><td><a href="#methods/${g[0]}" data-route="methods/${g[0]}"><strong>${g[1]}</strong></a><small class="block">${methodRead(g[0])?'总体方法已读':'总体方法未确认已读'}</small></td><td>${m.studied}/${list.length}<progress value="${m.studied}" max="${list.length}" aria-label="${g[1]}学习覆盖"></progress></td><td>${m.mastered}/${list.length}</td><td>${m.tries.length} 次 / ${percent(m.correct,m.tries.length)}</td><td>${duration(m.seconds)}</td><td><div class="compact-links">${list.map(q=>`<a href="#${q.id}" data-route="${q.id}" class="state-${progressClass(q.id)}" title="${q.title} · ${statusText(q.id)}">${q.id.toUpperCase()}</a>`).join('')}</div></td></tr>`;}).join('')}</tbody></table></div>`;}
+  function topicTable(){
+    return `<div class="table-wrap"><table class="topic-table"><thead><tr><th>题型与研习路线</th><th>学习覆盖</th><th>研习关卡</th><th>提交 / 正确率</th><th>累计时间</th><th>题目直达</th></tr></thead><tbody>${TOPICS.map(t=>{const list=QS.filter(q=>q.topic===t.id),m=metrics(list),p=topicProgress(t);return `<tr><td>${topicLink(t.id)}</td><td>${m.studied}/${list.length}<progress value="${m.studied}" max="${list.length}" aria-label="${t.title}学习覆盖"></progress></td><td>${p.steps.filter(Boolean).length}/4 · 独立通过 ${p.unique} 道</td><td>${m.tries.length} 次 / ${percent(m.correct,m.tries.length)}</td><td>${duration(m.seconds)}</td><td><div class="compact-links">${list.map(q=>qLink(q,q.id.toUpperCase())).join('')}</div></td></tr>`;}).join('')}</tbody></table></div>`;
+  }
   function dayKey(date){const d=new Date(date);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
   function activityChart(){
     const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push({key:dayKey(d),label:`${d.getMonth()+1}/${d.getDate()}`,attempts:0,correct:0,seconds:0});}
@@ -341,22 +374,23 @@
   function renderOverview(){
     const m=metrics(),next=QS.find(q=>dueNow(q.id))||QS.find(q=>!studied(q.id))||QS.find(q=>state[q.id]?.rating!=='mastered')||QS[0];
     const latest=ledger.events.filter(e=>['attempt','rate','note','method'].includes(e.type)).slice(-5).reverse();
-    $('workspace').innerHTML=`<div class="workspace-head"><h2>我的学习全景</h2><p>知道走到了哪里，也知道下一步去哪里</p></div>${kpis(m)}<section class="next-study"><div><span class="eyebrow">接下来可以做</span><h3>${next.title}</h3><p>${dueNow(next.id)?'这道题已到复习时间，先盖住答案独立尝试。':'先读所属专题的总体方法，再完成例题与扩展。'}</p></div><div><a class="button-link primary" href="#${next.id}" data-route="${next.id}">开始这道题</a><a class="button-link" href="#methods/${next.group}" data-route="methods/${next.group}">先看本类通法</a></div></section><section class="card"><div class="section-heading"><h3>${GROUPS.length} 类方法与全部题目</h3><a href="#route" data-route="route">展开方法地图</a></div>${topicTable()}</section><section class="card">${activityChart()}</section><div class="overview-columns"><section class="card"><h3>最近留下的学习足迹</h3>${eventRows(latest)}<a href="#progress" data-route="progress">打开完整个人档案</a></section><section class="card"><h3>怎样读懂这些进度？</h3><p><strong>已学习</strong>表示有过浏览或练习活动；<strong>已掌握</strong>以最新自评为准。答对一个选择题，不自动代表已经学会完整证明。</p><p>本期记录了 <strong>${m.independent}</strong> 次提交前未使用提示、未打开解答的正确判断；这项数据仅描述当次操作，不替代老师对解题过程的判断。</p><p class="small">逐次历史从本版开始累加，旧版只迁入已保存的摘要。当前为同一浏览器中的个人学习档案，换设备请导出并导入。</p></section></div>`;wireRoutes($('workspace'));
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>我的学习全景</h2><p>从一条线、一个数，找到你会解释的第一步。</p></div><section class="card type-start"><h3>第一次来，可以从这里开始</h3><div class="compact-links">${topicLink('angles','看懂一条角平分线','start','button-link primary')}${topicLink('regions','看懂两块面积的关系','start','button-link')}${curriculumLink}</div></section>${kpis(m)}<section class="next-study"><div><span class="eyebrow">接下来可以做</span><h3>${next.title}</h3><p>${dueNow(next.id)?'这道题已到复习时间，先盖住答案独立尝试。':'先读所属专题的总体方法，再完成例题与扩展。'}</p></div><div><a class="button-link primary" href="#${next.id}" data-route="${next.id}">开始这道题</a>${topicLink(next.topic,'先看本类路线','start','button-link')}</div></section><section class="card"><div class="section-heading"><h3>${TOPICS.length} 类题与对应学习路线</h3><a href="#route" data-route="route">展开题型地图</a></div><div class="route-grid">${TOPICS.map(topicCard).join('')}</div></section><section class="card">${activityChart()}</section><div class="overview-columns"><section class="card"><h3>最近留下的学习足迹</h3>${eventRows(latest)}<a href="#progress" data-route="progress">打开完整个人档案</a></section><section class="card"><h3>怎样读懂这些进度？</h3><p><strong>已学习</strong>表示有过浏览或练习活动；<strong>已掌握</strong>以最新自评为准。答对一个选择题，不自动代表已经学会完整证明。</p><p>本期记录了 <strong>${m.independent}</strong> 次提交前未使用提示、未打开解答的正确判断；这项数据仅描述当次操作，不替代老师对解题过程的判断。</p><p class="small">逐次历史从本版开始累加，旧版只迁入已保存的摘要。当前为同一浏览器中的个人学习档案，换设备请导出并导入。</p></section></div>`;wireRoutes($('workspace'));
   }
   function renderRoute(){
-    $('workspace').innerHTML=`<div class="workspace-head"><h2>${GROUPS.length} 类方法，一张学习地图</h2><p>总体解读 · 识别信号 · 通用步骤 · 使用边界</p></div><div class="route-grid">${GROUPS.map((g,i)=>{const m=metrics(QS.filter(q=>q.group===g[0])),guide=METHODS[g[0]];return `<section class="route-card"><div class="section-heading"><div class="route-index">${String(i+1).padStart(2,'0')}</div><span class="badge">${methodRead(g[0])?'总体方法已读':'总体方法待学习'}</span></div><h3><a href="#methods/${g[0]}" data-route="methods/${g[0]}">${g[1]}</a></h3><strong>${guide.headline}</strong><p>${guide.explanation}</p><p class="method-template">${guide.template}</p><p class="small">已学习 ${m.studied} 道 · 自主掌握 ${m.mastered} 道 · 累计提交 ${m.tries.length} 次</p><a class="button-link" href="#methods/${g[0]}" data-route="methods/${g[0]}">展开通法与解读</a><div class="compact-links">${QS.filter(q=>q.group===g[0]).map(q=>qLink(q,q.id.toUpperCase()+' '+q.title)).join('')}</div></section>`;}).join('')}</div>`;wireRoutes($('workspace'));
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>${TOPICS.length} 类题，按要解决的问题找</h2><p>沿同一条路线看小例子、原始错题、讲解、变式、真题和复测。一个题型可以用多种方法。</p></div><div class="compact-links">${curriculumLink}</div><div class="route-grid">${TOPICS.map(topicCard).join('')}</div><section class="card"><h3>单独查解题方法</h3><div class="compact-links">${GROUPS.map(g=>`<a href="#methods/${g[0]}" data-route="methods/${g[0]}">${g[1]}</a>`).join('')}</div></section>`;
+    wireRoutes($('workspace'));
   }
   function renderMethod(){
     const g=GROUPS.find(g=>g[0]===method),guide=METHODS[method],list=QS.filter(q=>q.group===method),m=metrics(list);
-    $('workspace').innerHTML=`<div class="lesson-context"><a href="#overview" data-route="overview">总览</a><span>/</span><a href="#route" data-route="route">方法地图</a><span>/</span><span>${g[1]}</span></div><section class="card method-hero"><span class="eyebrow">总体方法 · ${g[1]}</span><h2>${guide.headline}</h2><p class="method-explanation">${guide.explanation}</p><div class="mini-stats"><span>已学习 <b>${m.studied}/${list.length}</b></span><span>自主掌握 <b>${m.mastered}/${list.length}</b></span><span>累计判断 <b>${m.tries.length} 次</b></span></div>${evidencePanel(method)}<p class="method-template">${guide.template}</p><button id="mark-method">${methodRead(method)?'再次确认已读，保留学习足迹':'我已读完本类总体方法'}</button></section><div class="overview-columns"><section class="card"><h3>看到什么，要想到这类方法？</h3><ul>${guide.signals.map(x=>`<li>${x}</li>`).join('')}</ul><h3>通用解题步骤</h3><ol>${guide.steps.map(x=>`<li>${x}</li>`).join('')}</ol></section><section class="card"><h3>什么时候不能直接套用？</h3><ul>${guide.boundaries.map(x=>`<li>${x}</li>`).join('')}</ul><div class="self-check"><h3>合上页面，检验自己</h3><p>${guide.check}</p></div></section></div><section class="card"><h3>从通法到题目：本类学习清单</h3><div class="question-grid">${list.map(q=>`<article class="question-tile"><span class="badge">${q.kind}</span>${masteryBadge(q.id)}<h3>${qLink(q,q.id.toUpperCase()+' '+q.title)}</h3><p class="small">${q.principle}</p>${evidenceMini(q.id)}<div class="compact-links">${qLink(q,'题目与图','question')}${qLink(q,'步骤','solution')}${qLink(q,'验证','verify')}${qLink(q,'我的历史','history')}</div></article>`).join('')}</div></section>`;
+    $('workspace').innerHTML=`<div class="lesson-context"><a href="#overview" data-route="overview">总览</a><span>/</span><a href="#route" data-route="route">方法地图</a><span>/</span><span>${g[1]}</span></div><section class="card method-hero"><span class="eyebrow">总体方法 · ${g[1]}</span><h2>${guide.headline}</h2><p class="method-explanation">${guide.explanation}</p><div class="compact-links">${TOPICS.filter(t=>t.methods.includes(method)).map(t=>topicLink(t.id,'看小例子 · '+t.title,'start')).join('')}</div><div class="mini-stats"><span>已学习 <b>${m.studied}/${list.length}</b></span><span>自主掌握 <b>${m.mastered}/${list.length}</b></span><span>累计判断 <b>${m.tries.length} 次</b></span></div>${evidencePanel(method)}<p class="method-template">${guide.template}</p><button id="mark-method">${methodRead(method)?'再次确认已读，保留学习足迹':'我已读完本类总体方法'}</button></section><div class="overview-columns"><section class="card"><h3>看到什么，要想到这类方法？</h3><ul>${guide.signals.map(x=>`<li>${x}</li>`).join('')}</ul><h3>通用解题步骤</h3><ol>${guide.steps.map(x=>`<li>${x}</li>`).join('')}</ol></section><section class="card"><h3>什么时候不能直接套用？</h3><ul>${guide.boundaries.map(x=>`<li>${x}</li>`).join('')}</ul><div class="self-check"><h3>合上页面，检验自己</h3><p>${guide.check}</p></div></section></div><section class="card"><h3>从通法到题目：本类学习清单</h3><div class="question-grid">${list.map(q=>`<article class="question-tile"><span class="badge">${q.kind}</span>${masteryBadge(q.id)}<h3>${qLink(q,q.id.toUpperCase()+' '+q.title)}</h3><p class="small">${q.principle}</p>${evidenceMini(q.id)}<div class="compact-links">${qLink(q,'题目与图','question')}${qLink(q,'步骤','solution')}${qLink(q,'验证','verify')}${qLink(q,'我的历史','history')}</div></article>`).join('')}</div></section>`;
     $('mark-method').onclick=()=>{log('method','module-'+method);toast('本次方法阅读已加入个人学习轨迹。');$('mark-method').textContent='再次确认已读，保留学习足迹';};wireRoutes($('workspace'));
   }
   function download(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
   function renderProgress(){
     const m=metrics(),marked=QS.filter(q=>studied(q.id)),due=QS.filter(q=>dueNow(q.id));
-    $('workspace').innerHTML=`<div class="workspace-head"><h2>个人学习档案</h2><p>逐次保留，持续累加，重复导入自动去重</p></div>${kpis(m)}<section class="card"><h3>档案保存与迁移</h3><p class="memory-info">判断、自评、提示、解答查看、笔记修订与有效学习时长分别留档。数据库保存在当前浏览器；JSON 备份可跨设备合并，CSV 便于表格分析。清除浏览器站点数据会删除本机档案，请定期备份。</p><div class="toolbar"><button id="export">导出完整 JSON 备份</button><button id="export-csv">导出答题明细 CSV</button><label class="file-label" for="import">增量导入备份<input type="file" id="import" class="hidden" accept="application/json,.json"></label><button id="print">打印当前研习题</button></div><div id="import-result" role="status"></div><p class="small">历史按事件编号合并，不覆盖已有答题。相同事件重复导入只保留一份；最新状态从历史重算。旧版备份可迁入，旧版缺失的逐次时间和操作不会虚构补齐。</p></section><section class="card"><h3>现在可复习的题目</h3>${due.length?due.map(q=>progressRow(q,true)).join(''):'<p class="empty">暂时没有到期题。可以从总体方法或一组新例题开始。</p>'}</section><section class="card">${activityChart()}</section><section class="card"><h3>专题长期跟踪</h3>${topicTable()}</section><section class="card"><h3>完整学习时间线</h3><div class="history-filters"><label>专题<select id="history-group"><option value="all">全部专题</option>${GROUPS.map(g=>`<option value="${g[0]}" ${historyGroup===g[0]?'selected':''}>${g[1]}</option>`).join('')}</select></label><label>题目<select id="history-question"><option value="all">全部题目与模块</option>${QS.map(q=>`<option value="${q.id}" ${historyQuestion===q.id?'selected':''}>${q.id.toUpperCase()} · ${q.title}</option>`).join('')}</select></label><label>活动<select id="history-type"><option value="all">全部活动</option>${Object.entries({...EVENT_NAMES,method:'总体方法已读'}).map(([id,text])=>`<option value="${id}" ${historyType===id?'selected':''}>${text}</option>`).join('')}</select></label></div><div id="history-total" class="small"></div><div id="history-events"></div><div class="toolbar"><button id="history-previous">较新的记录</button><span id="history-pages"></span><button id="history-next">更早的记录</button></div></section><section class="card"><h3>所有题目的当前状态</h3>${marked.length?marked.map(q=>progressRow(q,false)).join(''):'<p class="empty">还没有学习活动。</p>'}</section>`;
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>个人学习档案</h2><p>逐次保留，持续累加，重复导入自动去重</p></div>${kpis(m)}<section class="card"><h3>档案保存与迁移</h3><p class="memory-info">判断、自评、提示、解答查看、笔记修订与有效学习时长分别留档。数据库保存在当前浏览器；JSON 备份可跨设备合并，CSV 便于表格分析。清除浏览器站点数据会删除本机档案，请定期备份。</p><div class="toolbar"><button id="export">导出完整 JSON 备份</button><button id="export-csv">导出答题明细 CSV</button><label class="file-label" for="import">增量导入备份<input type="file" id="import" class="hidden" accept="application/json,.json"></label><button id="print">打印当前研习题</button></div><div id="import-result" role="status"></div><p class="small">历史按事件编号合并，不覆盖已有答题。相同事件重复导入只保留一份；最新状态从历史重算。旧版备份可迁入，旧版缺失的逐次时间和操作不会虚构补齐。</p></section><section class="card"><h3>现在可复习的题目</h3>${due.length?due.map(q=>progressRow(q,true)).join(''):'<p class="empty">暂时没有到期题。可以从总体方法或一组新例题开始。</p>'}</section><section class="card">${activityChart()}</section><section class="card"><h3>专题长期跟踪</h3>${topicTable()}</section><section class="card"><h3>完整学习时间线</h3><div class="history-filters"><label>专题<select id="history-group"><option value="all">全部专题</option>${TOPICS.map(t=>`<option value="${t.id}" ${historyGroup===t.id?'selected':''}>${t.title}</option>`).join('')}</select></label><label>题目<select id="history-question"><option value="all">全部题目与模块</option>${QS.map(q=>`<option value="${q.id}" ${historyQuestion===q.id?'selected':''}>${q.id.toUpperCase()} · ${q.title}</option>`).join('')}</select></label><label>活动<select id="history-type"><option value="all">全部活动</option>${Object.entries({...EVENT_NAMES,method:'总体方法已读'}).map(([id,text])=>`<option value="${id}" ${historyType===id?'selected':''}>${text}</option>`).join('')}</select></label></div><div id="history-total" class="small"></div><div id="history-events"></div><div class="toolbar"><button id="history-previous">较新的记录</button><span id="history-pages"></span><button id="history-next">更早的记录</button></div></section><section class="card"><h3>所有题目的当前状态</h3>${marked.length?marked.map(q=>progressRow(q,false)).join(''):'<p class="empty">还没有学习活动。</p>'}</section>`;
     $('export').onclick=async()=>{flushNote();flushClock();await ledger.flush();download(JSON.stringify({format:KEY,version:2,exportedAt:new Date().toISOString(),records:ledger.snapshots(),events:ledger.events},null,2),'淘淘数学学习记录-'+new Date().toISOString().slice(0,10)+'.json','application/json');toast('完整历史已导出，包含全部累计事件。');};
-    $('export-csv').onclick=()=>{const columns=['事件编号','时间','题号','专题','题目','选择','是否正确','提示层数','已查看解答','本轮有效秒数','错误原因'];const rows=ledger.events.filter(e=>e.type==='attempt').map(e=>[e.id,new Date(e.at).toISOString(),e.qid,GROUPS.find(g=>g[0]===eventGroup(e))?.[1]||eventGroup(e),eventTitle(e),'ABCD'[e.data.choice],e.data.correct?'是':'否',e.data.hints,e.data.revealed?'是':'否',e.data.seconds.toFixed(1),e.data.reason]);const csvValue=x=>'"'+String(x??'').replace(/^[=+@\-]/,"'").replace(/"/g,'""')+'"';download('\uFEFF'+[columns,...rows].map(r=>r.map(csvValue).join(',')).join('\r\n'),'淘淘数学答题明细.csv','text/csv;charset=utf-8');toast('答题明细已导出。');};
+    $('export-csv').onclick=()=>{const columns=['事件编号','时间','题号','专题','题目','选择','是否正确','提示层数','已查看解答','本轮有效秒数','错误原因'];const rows=ledger.events.filter(e=>e.type==='attempt').map(e=>[e.id,new Date(e.at).toISOString(),e.qid,TOPICS.find(t=>t.id===eventGroup(e))?.title||eventGroup(e),eventTitle(e),'ABCD'[e.data.choice],e.data.correct?'是':'否',e.data.hints,e.data.revealed?'是':'否',e.data.seconds.toFixed(1),e.data.reason]);const csvValue=x=>'"'+String(x??'').replace(/^[=+@\-]/,"'").replace(/"/g,'""')+'"';download('\uFEFF'+[columns,...rows].map(r=>r.map(csvValue).join(',')).join('\r\n'),'淘淘数学答题明细.csv','text/csv;charset=utf-8');toast('答题明细已导出。');};
     $('import').onchange=async e=>{
       try{const file=e.target.files[0];if(!file)return;if(file.size>100*1024*1024)throw Error('备份超过 100MB，请拆分后导入');const raw=JSON.parse(await file.text());if(raw.format!==KEY||![1,2].includes(raw.version))throw Error('备份格式或版本不匹配');let events;
         if(raw.version===2){events=raw.events;if(!Array.isArray(events))throw Error('备份中缺少逐次历史');}
@@ -369,7 +403,7 @@
     $('history-previous').onclick=()=>{historyPage--;renderHistoryList();};$('history-next').onclick=()=>{historyPage++;renderHistoryList();};renderHistoryList();wireRoutes($('workspace'));
   }
   function renderHistoryList(){
-    const events=ledger.events.filter(e=>(historyGroup==='all'||eventGroup(e)===historyGroup)&&(historyType==='all'||e.type===historyType)&&(historyQuestion==='all'||e.qid===historyQuestion)).slice().reverse(),pages=Math.max(1,Math.ceil(events.length/25));historyPage=Math.max(0,Math.min(historyPage,pages-1));
+    const events=ledger.events.filter(e=>(historyGroup==='all'||eventGroup(e)===historyGroup||(e.type==='original'&&TOPICS.find(t=>t.id===historyGroup)?.photos.includes(Number(e.qid.slice(6)))))&&(historyType==='all'||e.type===historyType)&&(historyQuestion==='all'||e.qid===historyQuestion)).slice().reverse(),pages=Math.max(1,Math.ceil(events.length/25));historyPage=Math.max(0,Math.min(historyPage,pages-1));
     $('history-total').textContent=`共 ${events.length} 条匹配活动 · 数据库累计 ${ledger.events.length} 条事件`;$('history-events').innerHTML=eventRows(events.slice(historyPage*25,historyPage*25+25));$('history-pages').textContent=`${historyPage+1} / ${pages}`;$('history-previous').disabled=historyPage===0;$('history-next').disabled=historyPage===pages-1;wireRoutes($('history-events'));
   }
   function progressRow(q,isDue){const s=state[q.id]||{},m=metrics([q]);return `<div class="review-item"><div><strong>${qLink(q)}</strong><span class="small">${statusText(q.id)} · 累计错选 ${s.wrongCount||0} 次 · 本版提交 ${m.tries.length} 次${isDue?' · 现在可复习':''}</span>${s.note?`<p class="small">笔记：${esc(s.note.slice(0,100))}${s.note.length>100?'…':''}</p>`:''}</div><a class="button-link" href="#${q.id}" data-route="${q.id}">重做此题</a></div>`;}
@@ -377,7 +411,7 @@
   let bankStage='all',bankType='all',bankScope='exam';
   function provenance(q){const p=q.provenance;if(!p)return '';return `<div class="provenance"><span class="badge ${q.source_type==='原卷题'?'':'warn'}">${q.source_type}</span><strong>${esc(p.label)}</strong><p>${esc(p.detail)}</p>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">查看试卷资料索引与公开预览</a>`:q.photo?`<a href="#originals/${q.photo}" data-route="originals/${q.photo}">核对原始错题照片 ${q.photo}</a>`:''}</div>`;}
   function masteryEvidence(id){
-    const list=QS.filter(q=>q.group===id),ids=new Set(list.map(q=>q.id)),tries=ledger.events.filter(e=>e.type==='attempt'&&ids.has(e.qid)&&e.data.correct&&!e.data.hints&&!e.data.revealed).sort((a,b)=>a.at-b.at);
+    const list=QS.filter(q=>q.group===id),ids=new Set(list.map(q=>q.id)),tries=ledger.events.filter(e=>ids.has(e.qid)&&isIndependent(e)).sort((a,b)=>a.at-b.at);
     const basic=tries.find(e=>['基础诊断','方法例题'].includes(QS.find(q=>q.id===e.qid)?.stage));
     const transfer=basic&&tries.find(e=>e.qid!==basic.qid&&['变式迁移','综合运用','隔天复测'].includes(QS.find(q=>q.id===e.qid)?.stage));
     const explain=list.some(q=>state[q.id]?.rating==='mastered');
@@ -386,20 +420,141 @@
   }
   function evidencePanel(id){const e=masteryEvidence(id);return `<div class="evidence"><h3>以掌握证据安排练习</h3><div class="evidence-grid">${e.map(x=>`<div class="evidence-item ${x.ok?'done':''}"><strong>${x.ok?'已有记录':'尚待验证'}</strong><span>${x.label}</span></div>`).join('')}</div><p class="small">这些是学习过程的参考证据，不是考试分数或自动证明题评分。独立正确按当次未使用提示、未打开解答统计；纸笔推理仍需对照步骤复核。</p></div>`;}
   function renderOriginals(){
-    $('workspace').innerHTML=`<div class="workspace-head"><h2>原始错题 · 单独归档</h2><p>55 张原照片，与讲解和训练互相跳转</p></div><section class="card"><p>这里保留原始题面与批注，按文件编号 24–82 排列。原图中的圈选、手写结论可能有误，参考答案以重新推导并验证后的讲解为准。条件缺失的题不强行还原。</p><div class="compact-links original-index">${SOURCES.map(([n])=>`<a href="#originals/${n}" data-route="originals/${n}">照片 ${n}</a>`).join('')}</div><a href="#sources" data-route="sources">查看逐张题干核对说明</a></section><div class="original-grid">${SOURCES.map(([n,status,note])=>{const linked=QS.filter(q=>q.photo===n&&q.kind==='核心例题'),seen=ledger.events.some(e=>e.type==='original'&&e.qid==='photo-'+n);return `<article class="card original-card"><div class="section-heading"><h3>照片 ${n}</h3><span class="badge ${/缺失|部分/.test(status)?'warn':''}">${status}</span></div><p class="small">${note}</p><p class="small">${seen?'已查看原题':'尚未打开原图'} · ${linked.length?linked.length+' 道关联讲解':'暂未编入完整可判分题'}</p><details id="original-photo-${n}" data-photo="${n}"><summary>展开原始题面与手写批注</summary><a href="./originals/${n}.webp" target="_blank" rel="noopener"><img src="./originals/${n}.webp" loading="lazy" width="2000" height="2667" alt="数学错题本原始照片 ${n}，包含题目与手写批注"></a><p class="small">点击图片可打开大图核对。照片 ${n} 的详细缺失说明见上方。</p></details><div class="compact-links">${linked.map(q=>qLink(q,'讲解 '+q.id.toUpperCase()+' · '+q.title)).join('')||'<span class="small">原始素材保留，不编造缺少的条件。</span>'}</div></article>`;}).join('')}</div>`;
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>原始错题 · 单独归档</h2><p>${SOURCES.length} 张照片，与关联题型、讲解和训练互相跳转</p></div><section class="card"><p>这里保留原始题面与批注，按文件编号 24–82 排列。原图中的圈选、手写结论可能有误，参考答案以重新推导并验证后的讲解为准。条件缺失的题不强行还原。</p><div class="compact-links original-index">${SOURCES.map(([n])=>`<a href="#originals/${n}" data-route="originals/${n}">照片 ${n}</a>`).join('')}</div><a href="#sources" data-route="sources">查看逐张题干核对说明</a></section><div class="original-grid">${SOURCES.map(([n,status,note])=>{const linked=QS.filter(q=>q.photo===n),seen=ledger.events.some(e=>e.type==='original'&&e.qid==='photo-'+n);return `<article class="card original-card"><div class="section-heading"><h3>照片 ${n}</h3><span class="badge ${/缺失|部分/.test(status)?'warn':''}">${status}</span></div><p class="small">${note}</p><p class="small">${seen?'已查看原题':'尚未打开原图'} · ${linked.length?linked.length+' 道关联题目':'暂未编入完整可判分题'}</p><details id="original-photo-${n}" data-photo="${n}"><summary>展开原始题面与手写批注</summary><a href="./originals/${n}.webp" target="_blank" rel="noopener"><img src="./originals/${n}.webp" loading="lazy" width="2000" height="2667" alt="数学错题本原始照片 ${n}，包含题目与手写批注"></a><p class="small">点击图片可打开大图核对。照片 ${n} 的详细缺失说明见上方。</p></details><div class="compact-links">${TOPICS.filter(t=>t.photos.includes(n)).map(t=>topicLink(t.id,t.title,'original')).join('')}${linked.map(q=>qLink(q,(q.kind==='核心例题'?'例题 ':'训练 ')+q.id.toUpperCase()+' · '+q.title)).join('')||'<span class="small">原始素材保留，不编造缺少的条件。</span>'}</div></article>`;}).join('')}</div>`;
     $('workspace').querySelectorAll('[data-photo]').forEach(details=>details.ontoggle=()=>{if(details.open&&details.isConnected)log('original','photo-'+details.dataset.photo);});wireRoutes($('workspace'));
   }
   function renderExams(){
     const examList=QS.filter(q=>q.exam_verified),stages=['基础诊断','方法例题','变式迁移','综合运用','隔天复测'];
     const candidates=bankScope==='exam'?examList:QS,list=candidates.filter(q=>(bankStage==='all'||q.stage===bankStage)&&(bankType==='all'||q.source_type===bankType));
-    $('workspace').innerHTML=`<div class="workspace-head"><h2>真题标注与分层训练</h2><p>${QS.length} 道训练持续扩充 · 不以固定题数代替掌握</p></div><section class="card"><h3>哪些已经核对，哪些属于改编？</h3>${window.MATH_DATA.exam_sources.map(s=>`<p><strong>${esc(s.title)}</strong><br><span class="small">${esc(s.scope)} 核对日期：${s.checked}。</span><br><a href="${esc(s.url)}" target="_blank" rel="noopener">查看来源资料索引</a></p>`).join('')}<p class="small">当前仅有 ${examList.filter(q=>q.source_type==='原卷题').length} 道按预览保留数字、条件的原卷题，另有 ${examList.filter(q=>q.source_type==='真题改编').length} 道真题改编。没有取得的试卷与小问不会标成已核对真题，也不声称已覆盖最新全卷。</p><div class="training-path">${stages.map(x=>`<button data-stage="${x}">${x}</button>`).join('')}</div></section><section class="card"><div class="history-filters"><label>题库范围<select id="bank-scope"><option value="exam" ${bankScope==='exam'?'selected':''}>已核对真题与改编</option><option value="all" ${bankScope==='all'?'selected':''}>全部原始讲解与专项训练</option></select></label><label>训练阶段<select id="bank-stage"><option value="all">全部阶段</option>${stages.map(x=>`<option ${x===bankStage?'selected':''}>${x}</option>`).join('')}</select></label><label>题源类型<select id="bank-type"><option value="all">全部题源</option>${['原卷题','真题改编','原始错题整理','同类重构','自主扩展'].map(x=>`<option ${x===bankType?'selected':''}>${x}</option>`).join('')}</select></label></div><p class="small">当前匹配 ${list.length} 道题。每题可直接进入题面、步骤、独立验证和个人历史。</p><div class="question-grid">${list.map(q=>`<article class="question-tile"><div class="badges"><span class="badge">${q.stage}</span><span class="badge">${q.source_type}</span>${masteryBadge(q.id)}</div><h3>${qLink(q,q.id.toUpperCase()+' · '+q.title)}</h3>${provenance(q)}${evidenceMini(q.id)}<div class="compact-links">${qLink(q,'题目与图','question')}${qLink(q,'步骤','solution')}${qLink(q,'验证','verify')}${qLink(q,'个人历史','history')}</div></article>`).join('')||'<p class="empty">当前组合没有题目。可调整范围或阶段。</p>'}</div></section>`;
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>真题标注与分层训练</h2><p>${QS.length} 道训练持续扩充 · 不以固定题数代替掌握</p></div><section class="card"><h3>哪些已经核对，哪些属于改编？</h3>${window.MATH_DATA.exam_sources.map(s=>`<p><strong>${esc(s.title)}</strong><br><span class="small">${esc(s.scope)} 核对日期：${s.checked}。</span><br><a href="${esc(s.url)}" target="_blank" rel="noopener">查看来源资料索引</a></p>`).join('')}<p class="small">本库有 ${examList.filter(q=>q.source_type==='原卷题').length} 道按公开试卷保留数字、条件的原卷题，另有 ${examList.filter(q=>q.source_type==='真题改编').length} 道真题改编。每题注明原卷年份和小题号。可从题型页接着做关联例题与专项训练。</p><div class="training-path">${stages.map(x=>`<button data-stage="${x}">${x}</button>`).join('')}</div></section><section class="card"><div class="history-filters"><label>题库范围<select id="bank-scope"><option value="exam" ${bankScope==='exam'?'selected':''}>已核对真题与改编</option><option value="all" ${bankScope==='all'?'selected':''}>全部原始讲解与专项训练</option></select></label><label>训练阶段<select id="bank-stage"><option value="all">全部阶段</option>${stages.map(x=>`<option ${x===bankStage?'selected':''}>${x}</option>`).join('')}</select></label><label>题源类型<select id="bank-type"><option value="all">全部题源</option>${['原卷题','真题改编','原始错题整理','同类重构','自主扩展'].map(x=>`<option ${x===bankType?'selected':''}>${x}</option>`).join('')}</select></label></div><p class="small">当前匹配 ${list.length} 道题。每题可直接进入题面、步骤、独立验证和个人历史。</p><div class="question-grid">${list.map(q=>`<article class="question-tile"><div class="badges"><span class="badge">${q.stage}</span><span class="badge">${q.source_type}</span>${masteryBadge(q.id)}</div><h3>${qLink(q,q.id.toUpperCase()+' · '+q.title)}</h3>${provenance(q)}${evidenceMini(q.id)}<div class="compact-links">${qLink(q,'题目与图','question')}${qLink(q,'步骤','solution')}${qLink(q,'验证','verify')}${qLink(q,'个人历史','history')}</div></article>`).join('')||'<p class="empty">当前组合没有题目。可调整范围或阶段。</p>'}</div></section>`;
     $('bank-scope').onchange=e=>{bankScope=e.target.value;renderExams();};$('bank-stage').onchange=e=>{bankStage=e.target.value;renderExams();};$('bank-type').onchange=e=>{bankType=e.target.value;renderExams();};document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{bankStage=b.dataset.stage;bankScope='all';bankType='all';renderExams();});wireRoutes($('workspace'));
   }
 
+  const TOPICS=window.MATH_DATA.topics;
+  const TOPIC_SECTIONS=['start','original','examples','practice','exam','check'];
+  const topicHref=(id,part='')=>`type/${id}${part?'/'+part:''}`;
+  const findQuestion=id=>QS.find(q=>q.id===id);
+  const questionType=q=>TOPICS.find(t=>t.id===q.topic);
+  const isCurrentAttempt=e=>!findQuestion(e.qid)?.revision||e.data.revision===findQuestion(e.qid).revision;
+  const isIndependent=e=>e.type==='attempt'&&e.data.correct&&!e.data.hints&&!e.data.revealed&&isCurrentAttempt(e);
+  const countPassed=ids=>ids.filter(id=>ledger.events.some(e=>e.qid===id&&isIndependent(e))).length;
+  const topicLink=(id,label,part='',className='jump-link')=>`<a class="${className}" href="#${topicHref(id,part)}" data-route="${topicHref(id,part)}">${esc(label||TOPICS.find(t=>t.id===id).title)}</a>`;
+  const curriculumLink='<a class="button-link" href="#curriculum" data-route="curriculum">查看初中数学全景</a>';
 
-  ledger.onchange=reason=>{if(reason==='remote'){state=ledger.snapshots();save();if(['overview','progress','method','route'].includes(view))render();else if($('question-history'))renderQuestionHistory(QS.find(q=>q.id===current));}updateStats();};
+  function topicParts(topic){
+    const list=QS.filter(q=>q.topic===topic.id);
+    return {
+      examples:[...topic.examples.map(findQuestion),...list.filter(q=>q.kind==='核心例题'&&!topic.examples.includes(q.id))],
+      practice:[...topic.practice.map(findQuestion),...list.filter(q=>q.kind!=='核心例题'&&!q.exam_verified&&!topic.practice.includes(q.id))],
+      exam:list.filter(q=>q.exam_verified),
+    };
+  }
+  function topicProgress(topic){
+    const parts=topicParts(topic),core=countPassed(topic.examples),practice=countPassed(topic.practice);
+    const unique=parts.examples.concat(parts.practice,parts.exam).filter(q=>countPassed([q.id])).length;
+    const demo=ledger.events.some(e=>e.type==='method'&&e.qid==='module-type-'+topic.id);
+    const coreDone=core===topic.examples.length;
+    const practiceDone=practice===topic.practice.length;
+    const passedPractice=topic.practice.filter(id=>countPassed([id]));
+    const retest=passedPractice.some(id=>masteryEvidenceOf(id).retest);
+    const steps=[demo,coreDone,practiceDone,retest];
+    let title='先想一想，再看图里的第一步';
+    if(demo)title='你已经学会从题目里找第一条线索';
+    if(coreDone)title='你抓住了本类的例题精髓，接下来换道题试试';
+    if(coreDone&&practiceDone)title=`你已独立通过本类 ${practice} 道基础变式，可以试试真题`;
+    if(steps.every(Boolean))title='做得稳！本类必做例题、变式和隔天复测均已完成';
+    return {parts,core,practice,unique,demo,retest,steps,title};
+  }
+  function nextTopicStep(topic,progress){
+    if(!progress.demo)return topicLink(topic.id,'先做一个入门小例子','start','button-link primary');
+    const next=[...topic.examples,...topic.practice].find(id=>!countPassed([id]));
+    if(next)return qLink(findQuestion(next),'接着做 · '+findQuestion(next).title);
+    const exam=progress.parts.exam.find(q=>!countPassed([q.id]));
+    if(exam)return qLink(exam,'已通过必做题，试试 · '+exam.title);
+    if(!progress.retest){
+      const attempts=ledger.events.filter(e=>topic.practice.includes(e.qid)&&isIndependent(e));
+      const first=attempts[0],available=first.at+86400000;
+      return available<=Date.now()?qLink(findQuestion(first.qid),'到复测时间了 · '+findQuestion(first.qid).title):
+        `<span class="small">从 ${dateLabel(available)} 起，独立重做这道变式可记为隔天复测。</span>${qLink(findQuestion(first.qid),'查看复测题')}`;
+    }
+    const more=[...progress.parts.examples,...progress.parts.practice].find(q=>!countPassed([q.id]));
+    return more?qLink(more,'继续挑战 · '+more.title):'<a href="#route" data-route="route">选择另一类题</a>';
+  }
+  function topicCard(topic){
+    const p=topicProgress(topic);
+    return `<section class="route-card"><h3>${topicLink(topic.id)}</h3><p>${esc(topic.cue)}</p><p class="small">原始错题 ${topic.photos.length} 张 · 例题 ${p.parts.examples.length} 道 · 训练 ${p.parts.practice.length} 道 · 真题及改编 ${p.parts.exam.length} 道</p><p class="small">已独立做对 ${p.unique} 道 · 研习关卡 ${p.steps.filter(Boolean).length}/4</p>${topicLink(topic.id,'打开本类路线','','button-link')}</section>`;
+  }
+  function topicQuestionList(list,required=[]){
+    if(!list.length)return '<p class="small">这类目前没有已核对的真题。可以先做同类训练。</p>';
+    return `<div class="question-grid">${list.map(q=>`<article class="question-tile"><div class="badges">${required.includes(q.id)?'<span class="badge">本类必做</span>':''}<span class="badge">${esc(q.source_type)}</span>${masteryBadge(q.id)}</div><h3>${qLink(q,q.title)}</h3><div class="compact-links">${qLink(q,'开始答题','answer')}${qLink(q,'标准步骤','solution')}${qLink(q,'个人记录','history')}${q.photo?`<a href="#originals/${q.photo}" data-route="originals/${q.photo}">原图 ${q.photo}</a>`:''}</div></article>`).join('')}</div>`;
+  }
+  function typeMilestones(topic){
+    const p=topicProgress(topic);
+    const items=['看懂入门小例子',`必做例题 ${p.core}/${topic.examples.length}`,`必做变式 ${p.practice}/${topic.practice.length}`,'同一道变式隔 24 小时再独立做对'];
+    return `<p class="type-message">${esc(p.title)}</p><ol class="type-milestones">${items.map((label,i)=>`<li class="${p.steps[i]?'done':''}"><span>${p.steps[i]?'完成':'待完成'}</span>${label}</li>`).join('')}</ol><p class="small">本类独立做对 ${p.unique} 道。用过提示或看过解答仍会留下学习记录。纸笔证明与完整作图可以再讲一遍检验。</p><div class="compact-links">${nextTopicStep(topic,p)}</div>`;
+  }
+  function renderTopic(){
+    const topic=TOPICS.find(t=>t.id===selectedTopic),{parts}=topicProgress(topic),d=topic.demo;
+    const lanes=[['start','入门与方法'],['original',`原始错题 ${topic.photos.length}`],['examples',`讲解例题 ${parts.examples.length}`],['practice',`专项训练 ${parts.practice.length}`],['exam',`真题与改编 ${parts.exam.length}`],['check','本类完成度']];
+    const methodGuide=topic.methods.length?`<details><summary>这类题还可以怎样做？</summary><div class="type-guide">${topic.methods.map(id=>`<article><h4>${esc(METHODS[id].headline)}</h4><p>${esc(METHODS[id].template)}</p><a href="#methods/${id}" data-route="methods/${id}">看识别信号、步骤和使用条件</a></article>`).join('')}</div></details>`:'';
+    $('workspace').innerHTML=`<div class="lesson-context"><a href="#route" data-route="route">题型地图</a><span>/</span><span>${esc(topic.title)}</span></div><div class="workspace-head"><h2>${esc(topic.title)}</h2><p>${esc(topic.cue)}</p></div><nav class="section-nav type-section-nav" aria-label="本题型各环节">${lanes.map(([part,label])=>topicLink(topic.id,label,part)).join('')}</nav>
+    <section class="card" id="topic-start"><h3>先试一个小例子</h3><div class="type-demo"><p class="statement type-demo-prompt">${esc(d.text)}</p>${d.figure?`<div class="diagram">${figure(d.figure.points,d.figure.edges,d.figure)}</div>`:''}<div class="type-demo-instructions"><p class="small">${d.figure?'先指一指图里会用到的点或线。':'先圈出一个会用到的数或条件。'}想好一步后，再展开看理由。</p>${d.ways.map(([name,explanation])=>`<details><summary>${esc(name)}</summary><p>${esc(explanation)}</p></details>`).join('')}<button id="topic-demo-done">我能把这一步讲出来</button></div></div>${methodGuide}<div class="compact-links">${topic.photos.length?topicLink(topic.id,'找对应的原始错题','original'):''}${topicLink(topic.id,'接着看讲解例题','examples','button-link primary')}</div></section>
+    <section class="card" id="topic-original"><h3>原始错题 · ${topic.photos.length} 张照片</h3><div class="compact-links">${topic.photos.map(n=>`<a href="#originals/${n}" data-route="originals/${n}">照片 ${n}</a>`).join('')||'<p class="small">这个题型已有入门例题和训练，个人错题照片还未收录。</p>'}</div></section>
+    <section class="card" id="topic-examples"><h3>讲解例题 · ${parts.examples.length} 道</h3><p class="small">优先做本类必做题。先自己定出第一步，再展开分层提示。</p>${topicQuestionList(parts.examples,topic.examples)}</section>
+    <section class="card" id="topic-practice"><h3>专项训练 · ${parts.practice.length} 道</h3><p class="small">先做必做变式。做对后，试着说出换了哪些条件、原方法还能在哪一步用上。</p>${topicQuestionList(parts.practice,topic.practice)}</section>
+    <section class="card" id="topic-exam"><h3>已核对真题与改编 · ${parts.exam.length} 道</h3>${topicQuestionList(parts.exam)}</section>
+    <section class="card" id="topic-check"><h3>我在这类题走到哪一步了？</h3><div id="topic-milestone-content" aria-live="polite">${typeMilestones(topic)}</div></section>`;
+    $('topic-demo-done').textContent=topicProgress(topic).demo?'已完成入门小例子':'我能把这一步讲出来';
+    $('topic-demo-done').disabled=topicProgress(topic).demo;
+    $('topic-demo-done').onclick=()=>{log('method','module-type-'+topic.id);$('topic-demo-done').textContent='已完成入门小例子';$('topic-demo-done').disabled=true;$('topic-milestone-content').innerHTML=typeMilestones(topic);wireRoutes($('topic-milestone-content'));toast('第一步走通了。试试把刚才的理由用自己的话讲一遍。');};
+    wireRoutes($('workspace'));
+  }
+  function renderTopicBank(lane){
+    const example=lane==='examples',total=TOPICS.reduce((count,t)=>count+topicParts(t)[lane].length,0);
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>${example?'讲解例题':'专项训练'}</h2><p>${total} 道 · 按题型查找</p></div><nav class="compact-links" aria-label="按题型跳转">${TOPICS.map(t=>topicLink(t.id,t.title,lane)).join('')}</nav>${TOPICS.map(t=>{const list=topicParts(t)[lane];return `<section class="card"><div class="section-heading"><h3>${esc(t.title)} · ${list.length} 道</h3>${topicLink(t.id,'看完整研习路线')}</div>${topicQuestionList(list,t[lane])}</section>`;}).join('')}`;
+    wireRoutes($('workspace'));
+  }
+  function renderCurriculum(){
+    const chapters=[
+      ['八上 · 三角形与多边形','认三边关系、内外角和，先画出目标角。',['angles','ranges'],'有练习'],
+      ['八上 · 全等三角形','找对应边、对应角；用 SAS、ASA、AAS、SSS 或 HL 建立等量。',['segments','angles'],'主要覆盖'],
+      ['八上 · 轴对称与等腰','找折痕、垂直平分线、等腰性质，进而用反射求最短路。',['drawings','locations'],'主要覆盖'],
+      ['八上 · 整式乘法与因式分解','在展开、提因式、平方差和完全平方之间换写法。',['expressions'],'主要覆盖'],
+      ['八上 · 分式','先列分母限制，用通分或去分母；解方程要回代。',['expressions','ranges'],'有练习 · 应用题待补'],
+      ['八下 · 二次根式','弄清被开方数的范围，化到最简，再合并同类根式。',['roots'],'已有入门 · 运算综合待补'],
+      ['八下 · 勾股定理','从直角求边，或从三边反证直角，可用在坐标里。',['locations','drawings'],'有综合应用 · 基础组待补'],
+      ['八下 · 平行四边形','从边、角和对角线分别判定，再练矩形、菱形、正方形。',['regions'],'部分涉及 · 一般判定待补'],
+      ['八下 · 一次函数','在表格、图像和解析式间转换，用交点、斜率或分段比较方案。',['functions','trips'],'已有入门与方案比较 · 图像综合待补'],
+      ['八下 · 数据分析','用平均数、中位数、众数看集中趋势，用方差比较稳定程度。',['data'],'已有入门 · 加权和抽样待补'],
+    ];
+    const current=TOPICS.map(t=>({topic:t,n:QS.filter(q=>q.topic===t.id).length}));
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>我的初中数学全景</h2><p>先知道自己练的是哪一块，再决定接下来练什么</p></div>
+    <section class="card type-start"><h3>数学先从看懂关系开始</h3><p>看见一张图，先选两个点、指一条线。看见一串式子，先圈出重复的部分。写下一个你能解释的小发现，就是第一步。</p><div class="compact-links">${topicLink('angles','从一条平分线开始','start','button-link primary')}${topicLink('regions','从两块面积开始','start','button-link')}${topicLink('expressions','从一个代入开始','start','button-link')}</div></section>
+    <section class="card"><h3>初中三年，知识如何连起来</h3><div class="type-guide"><article><h4>七年级 · 打底</h4><p>用数轴、坐标、方程记录关系，用平行线、垂线和角为图形找依据。</p></article><article><h4>八年级 · 学会证明和变形</h4><p>从全等到对称，从整式到分式。下册把直角、四边形、图像和数据串起来。</p></article><article><h4>九年级 · 综合运用</h4><p>方程与函数深化到二次、反比例，图形走向相似、圆和三角函数，补进概率与综合实践。</p></article></div><p class="small">初中课标领域为数与代数、图形与几何、统计与概率、综合与实践。学校教材版本和教学顺序可能不同。<br><a href="https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582346895190.pdf" target="_blank" rel="noopener">教育部数学课程标准</a></p></section>
+    <section class="card"><h3>八年级章节与本站覆盖</h3><p>以常见人教版目录作索引。章节标记反映现有练习深度，涉及某章不等于该章练全。</p><div class="table-wrap"><table><thead><tr><th>章节</th><th>主要会做什么</th><th>覆盖与入口</th></tr></thead><tbody>${chapters.map(([chapter,goal,links,status])=>`<tr><td><strong>${chapter}</strong></td><td>${goal}</td><td><span class="badge ${status.includes('待补')?'warn':''}">${status}</span><div class="compact-links">${links.map(id=>topicLink(id)).join('')}</div></td></tr>`).join('')}</tbody></table></div><p class="small"><a href="https://www.t9edu.com/e/action/ListInfo.php?classid=18026&amp;ph=1&amp;tempid=177" target="_blank" rel="noopener">人教版目录参考</a></p></section>
+    <section class="card"><h3>现在的题量与考试参照</h3><div class="coverage-grid">${current.map(({topic,n})=>`<div>${topicLink(topic.id)}<progress max="${QS.length}" value="${n}" aria-label="${esc(topic.title)}的题库题数"></progress><span>${n}/${QS.length} 道 · ${percent(n,QS.length)}</span></div>`).join('')}</div>
+    <p>上图是本站题量占比。武汉中考数学卷满分 120 分，各题型的固定分值占比暂无核实依据。</p>
+    <p>作为可核对的样卷，东湖高新区 2020–2021 八上期末共 120 分，选择 30 分（25%）、填空 18 分（15%）、解答 72 分（60%）。本站已收录第 3、12、15 题及第 18、20 题的部分小问。样卷其他题型见下方。</p>
+    <div class="compact-links"><a href="https://www.wuhan.gov.cn/zwgk/tzgg/202306/t20230630_2224457.shtml" target="_blank" rel="noopener">武汉中考政策说明</a><a href="https://dfiles.jiajiaoban.com/ohr/2021/01/19/143015_60067c77302a9.pdf" target="_blank" rel="noopener">东湖八上期末样卷</a></div></section>
+    <section class="card"><h3>拿一张历史卷给自己排练习</h3><p>下表用东湖这张八上期末卷举例，每道大题按主要任务归入一行，避免综合题被重复计分。这个比例随试卷变化，可用来理解该卷的重点。</p><div class="table-wrap"><table><thead><tr><th>样卷题型</th><th>对应题号</th><th>分值与比例</th><th>本站训练</th></tr></thead><tbody>
+    ${[['对称与坐标入门',[1,2], 'locations'],['科学记数、整式和分式',[3,4,7,8,11,13,14,17,18],'expressions'],['三角形全等与线段证明',[5,6,19,21],'segments'],['角平分线与多边形角度',[9,12,15,23],'angles'],['旋转等边与坐标综合',[10,24],'transforms'],['折纸与面积',[16],'regions'],['方格、最短路和垂线',[20],'drawings'],['分式方程、现实情境和最小费用',[22],'ranges']].map(([name,n,id])=>{const points=n.reduce((sum,q)=>sum+(q<=16?3:q<=21?8:q<=23?10:12),0);return `<tr><td>${name}</td><td>${n.join('、')}</td><td>${points} / 120 · ${(points/120*100).toFixed(1)}%</td><td>${topicLink(id)}</td></tr>`;}).join('')}</tbody></table></div></section>`;
+    wireRoutes($('workspace'));
+  }
+
+
+  ledger.onchange=reason=>{if(reason==='remote'){state=ledger.snapshots();save();if(['overview','progress','method','route','type'].includes(view))render();else if($('question-history'))renderQuestionHistory(QS.find(q=>q.id===current));}updateStats();};
   document.querySelectorAll('.topbar [data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-  $('continue').onclick=()=>{const next=QS.find(q=>dueNow(q.id))||QS.find(q=>state[q.id]?.rating!=='mastered')||QS[0];group='all';kind='all';query='';queueOnly=false;openQuestion(next.id);};$('start-review').onclick=()=>setView('progress');
+  const hasPractised=()=>ledger.events.some(e=>['attempt','rate','legacy','method'].includes(e.type));
+  $('continue').onclick=()=>{
+    if(!hasPractised()){navigate('type/angles/start');return;}
+    const recent=ledger.events.findLast(e=>e.type==='attempt'||(e.type==='method'&&e.qid.startsWith('module-type-')));
+    const currentDue=QS.find(q=>dueNow(q.id)),recentQuestion=findQuestion(recent?.qid);
+    group='all';kind='all';query='';queueOnly=false;
+    if(currentDue){openQuestion(currentDue.id);return;}
+    if(recent){navigate(topicHref(recentQuestion?.topic||recent.qid.slice(12),'check'));return;}
+    openQuestion(QS.find(q=>state[q.id]?.rating!=='mastered')?.id||QS[0].id);
+  };
+  $('start-review').onclick=()=>setView('progress');
   $('global-due').onclick=()=>setView('progress');wireRoutes($('global-toolbar'));wireRoutes($('global-map'));wireRoutes(document.querySelector('.brand').parentElement);
   if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{document.documentElement.style.setProperty('--header-height',document.querySelector('.topbar').getBoundingClientRect().height+'px');}).observe(document.querySelector('.topbar'));
   if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{document.documentElement.style.setProperty('--global-height',document.querySelector('.global-status').getBoundingClientRect().height+'px');}).observe(document.querySelector('.global-status'));
