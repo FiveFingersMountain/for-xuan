@@ -9,24 +9,30 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23173f38'/%3E%3Cpath d='M9 30L20 9L31 30Z' fill='none' stroke='%23e8b75a' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./data.js"></script>
+  <script defer src="./history.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
   <a class="skip" href="#workspace">跳到学习内容</a>
   <header class="topbar">
-    <a class="brand" href="#c1" aria-label="淘淘数学首页"><span class="brand-mark">△</span><span>淘淘<span class="brand-sub">数学错题研习室</span></span></a>
+    <a class="brand" href="#overview" data-route="overview" aria-label="淘淘数学学习总览"><span class="brand-mark">△</span><span>淘淘<span class="brand-sub">数学错题研习室</span></span></a>
     <span class="edition">武汉 · 八年级</span>
-    <nav aria-label="主导航"><button class="nav active" data-view="learn">开始研习</button><button class="nav" data-view="route">方法地图</button><button class="nav" data-view="sources">素材核对</button><button class="nav" data-view="progress">我的复习<span id="review-count"></span></button></nav>
+    <nav aria-label="主导航"><button class="nav active" data-view="overview">学习总览</button><button class="nav" data-view="learn">开始研习</button><button class="nav" data-view="originals">原始错题</button><button class="nav" data-view="exams">真题训练</button><button class="nav" data-view="route">方法地图</button><button class="nav" data-view="sources">素材核对</button><button class="nav" data-view="progress">学习档案<span id="review-count"></span></button></nav>
   </header>
+  <section class="global-status" aria-label="始终可见的学习全局">
+    <div id="global-toolbar"><a href="#overview" data-route="overview" class="global-home">我的学习全景</a><div class="global-progress"><span id="global-studied">已学习 0/20</span><progress id="global-meter" value="0" max="20" aria-label="题目学习覆盖"></progress><span id="global-mastery">已掌握 0/20</span></div><button id="global-due">待复习 0</button><span id="global-location">学习总览</span></div>
+    <details id="global-map"><summary id="global-map-label">展开全局目录</summary><div class="map-legend">未开始 · 已学习 · <span class="legend-mastered">已掌握</span> · <span class="legend-due">待复习</span>；点击题目或专题可直达</div><div class="compact-links"><a href="#originals" data-route="originals">原始错题独立目录</a><a href="#exams" data-route="exams">已标注真题与分层训练</a></div><div id="global-map-content"></div></details>
+    <p id="storage-health" class="storage-warning hidden" role="status"></p>
+  </section>
   <main>
     <section class="hero">
       <div><div class="eyebrow">TAOTAO MATH LAB / 错题再出发</div><h1>每一道错题，<br>都能成为下一次的底气。</h1><p>先自己想一想，再借一点提示。<br class="mobile-break">把“看懂了”练成“我会做”。</p><div class="hero-actions"><button class="primary" id="continue">继续我的学习</button><button class="text-button" id="start-review">打开复习队列</button></div></div>
-      <div class="hero-card"><div class="mini-label">本次研习档案</div><div class="hero-stats"><div><strong>07</strong><span>方法专题</span></div><div><strong>10<span>+10</span></strong><span>核心与扩展</span></div><div><strong>13</strong><span>照片已核对</span></div></div><div class="small-rule"></div><p>先认结构，再补条件；<br>写出依据，最后独立验证。</p><div class="progress-label"><span id="hero-progress-text">已自主掌握 0 / 20</span><span id="hero-percent">0%</span></div><progress id="hero-progress" value="0" max="20">0/20</progress></div>
+      <div class="hero-card"><div class="mini-label">本次研习档案</div><div class="hero-stats"><div><strong id="hero-method-count">08</strong><span>方法专题</span></div><div><strong id="hero-question-count">35</strong><span>持续扩充的训练</span></div><div><strong>13</strong><span>照片已核对</span></div></div><div class="small-rule"></div><p>先认结构，再补条件；<br>写出依据，最后独立验证。</p><div class="progress-label"><span id="hero-progress-text">已自主掌握 0 / 20</span><span id="hero-percent">0%</span></div><progress id="hero-progress" value="0" max="20">0/20</progress></div>
     </section>
     <section id="workspace" tabindex="-1"></section>
     <noscript><p class="notice">此网站需要启用 JavaScript 才能使用题库与交互。</p></noscript>
   </main>
-  <footer><span>淘淘 · 一题一方法，一练一验证。</span><span>进度保存在当前浏览器，可在“我的复习”导出备份。</span></footer>
+  <footer><span>淘淘 · 一题一方法，一练一验证。</span><span>个人学习档案保存在当前浏览器，可在“学习档案”导出完整备份。</span></footer>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
