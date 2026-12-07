@@ -1,17 +1,55 @@
 'use strict';
 (async () => {
   const {questions: QS, groups: GROUPS, sources: SOURCES, methods: METHODS} = window.MATH_DATA;
-  const KEY='taotao-math-v1', $=id=>document.getElementById(id);
+  const FORMAT='taotao-math-v1', LEARNERS_KEY=FORMAT+'-learners', CURRENT_KEY=FORMAT+'-current';
+  const DEFAULT_LEARNER={id:'taotao',name:'淘淘'};
+  const $=id=>document.getElementById(id);
   const esc=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const validLearnerId=id=>/^[a-z0-9][a-z0-9-]{0,23}$/.test(id);
+  const learnerKey=id=>id==='taotao'?FORMAT:FORMAT+'::'+id;
+  function loadLearners(){
+    try{
+      const raw=JSON.parse(localStorage.getItem(LEARNERS_KEY)||'[]');
+      if(!Array.isArray(raw))throw Error('格式无效');
+      const list=[];
+      for(const x of raw){
+        if(!x||!validLearnerId(x.id)||typeof x.name!=='string')continue;
+        const name=x.name.trim().slice(0,20);
+        if(name&&!list.some(l=>l.id===x.id))list.push({id:x.id,name,createdAt:Number(x.createdAt)||0});
+      }
+      if(!list.some(l=>l.id==='taotao'))list.unshift(DEFAULT_LEARNER);
+      return list;
+    }catch{return [DEFAULT_LEARNER];}
+  }
+  function storeLearners(list){try{localStorage.setItem(LEARNERS_KEY,JSON.stringify(list));}catch{}}
+  const learners=loadLearners();
+  storeLearners(learners);
+  function resolveLearner(){
+    const param=new URLSearchParams(location.search).get('learner');
+    let saved=null;try{saved=localStorage.getItem(CURRENT_KEY);}catch{}
+    const id=[param,saved].find(x=>learners.some(l=>l.id===x))||learners[0].id;
+    return learners.find(l=>l.id===id)||learners[0];
+  }
+  const learner=resolveLearner();
+  function learnerUrl(id){const url=new URL(location.href);url.searchParams.set('learner',id);return url.pathname+url.search+url.hash;}
+  function applyLearnerChrome(){
+    const name=learner.name;
+    const brand=document.getElementById('brand-name'),footer=document.getElementById('footer-name');
+    if(brand)brand.textContent=name;if(footer)footer.textContent=name;
+    document.title=name+' · 数学错题研习室';
+  }
   let state={},storageOK=true;
+  const KEY=learnerKey(learner.id);
   try{state=validateState(JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{storageOK=false;}
-  const ledger=await new window.LearningHistory().init(state);
+  const ledger=await new window.LearningHistory().init(state,learner.id);
   state=ledger.snapshots();
+  applyLearnerChrome();
+  try{history.replaceState(null,'',learnerUrl(learner.id));}catch{}
   let current='c4',view='overview',method='angle',section='',originalPhoto=null,selectedTopic='',group='all',kind='all',query='',queueOnly=false;
   let historyGroup='all',historyType='all',historyQuestion='all',historyPage=0;
   const selection={},attempts={},hintCounts={},revealed={},runIds={},runSeconds={};
   let toastTimer,noteTimer,pendingNote=null,clockQuestion=null,clockSeconds=0,lastTick=Date.now(),lastActivity=Date.now(),clockVisible=!document.hidden;
-  const EVENT_NAMES={visit:'打开题目',attempt:'提交判断',hint:'使用提示',answer:'查看解答',rate:'学习自评',note:'笔记修订',study:'有效学习',legacy:'旧版摘要',original:'查看原始错题',method:'阅读总体方法'};
+  const EVENT_NAMES={visit:'打开题目',attempt:'提交判断',hint:'使用提示',answer:'查看解答',rate:'学习自评',note:'笔记修订',study:'有效学习',legacy:'旧版摘要',original:'查看原始错题',method:'阅读总体方法','mastery-test':'提交小测或复测','mastery-paper':'纸笔步骤自检'};
 
   function validateState(raw){
     if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('备份内容无效');
@@ -57,11 +95,11 @@
   function dateLabel(at){return at?new Date(at).toLocaleString('zh-CN',{hour12:false}):'旧版未记录时间';}
   function qLink(q,label,extra=''){return `<a href="#${q.id}${extra?'/'+extra:''}" data-route="${q.id}${extra?'/'+extra:''}" class="jump-link">${esc(label||q.title)}</a>`;}
   function updateStats(){
-    const m=metrics();
+    const m=metrics(),certified=TOPICS.filter(t=>topicTests(t).review?.passed).length;
     $('continue').textContent=hasPractised()?'继续我的学习':'从一个小例子开始';
-    $('hero-progress').max=QS.length;$('global-meter').max=QS.length;$('hero-method-count').textContent=TOPICS.length;$('hero-question-count').textContent=QS.length;$('hero-photo-count').textContent=SOURCES.length;$('global-map-label').textContent=`展开全局目录 · ${TOPICS.length} 类题 / 全部 ${QS.length} 题`;
-    $('hero-progress').value=m.mastered;$('hero-progress-text').textContent=`已自主掌握 ${m.mastered} / ${QS.length}`;$('hero-percent').textContent=Math.round(m.mastered/QS.length*100)+'%';$('review-count').textContent=m.due||'';
-    if($('global-studied')){$('global-studied').textContent=`已学习 ${m.studied}/${QS.length}`;$('global-mastery').textContent=`已掌握 ${m.mastered}/${QS.length}`;$('global-meter').value=m.studied;$('global-due').textContent=`待复习 ${m.due}`;$('global-location').textContent=view==='learn'?`${current.toUpperCase()} · ${findQuestion(current)?.title}`:view==='type'?TOPICS.find(t=>t.id===selectedTopic)?.title:({overview:'学习总览',route:'题型地图',curriculum:'初中数学全景',examples:'讲解例题',practice:'专项训练',method:'方法解读',progress:'个人学习档案',sources:'素材核对',originals:'原始错题',exams:'真题训练'}[view]);}
+    $('hero-progress').max=TOPICS.length;$('global-meter').max=QS.length;$('hero-method-count').textContent=TOPICS.length;$('hero-question-count').textContent=QS.length;$('hero-photo-count').textContent=SOURCES.length;$('global-map-label').textContent=`展开全局目录 · ${TOPICS.length} 类题 / 全部 ${QS.length} 题`;
+    $('hero-progress').value=certified;$('hero-progress-text').textContent=`复测通过 ${certified} / ${TOPICS.length} 类`;$('hero-percent').textContent=Math.round(certified/TOPICS.length*100)+'%';$('review-count').textContent=m.due||'';
+    if($('global-studied')){$('global-studied').textContent=`已学习 ${m.studied}/${QS.length}`;$('global-mastery').textContent=`复测通过 ${certified}/${TOPICS.length} 类`;$('global-meter').value=m.studied;$('global-due').textContent=`待复习 ${m.due}`;$('global-location').textContent=view==='learn'?`${current.toUpperCase()} · ${findQuestion(current)?.title}`:view==='type'?TOPICS.find(t=>t.id===selectedTopic)?.title:({overview:'学习总览',route:'题型地图',curriculum:'初中数学全景',examples:'讲解例题',practice:'专项训练',method:'方法解读',progress:'个人学习档案',sources:'素材核对',originals:'原始错题',exams:'真题训练'}[view]);}
     document.querySelectorAll('[data-question-state]').forEach(a=>{const id=a.dataset.questionState;a.className='map-question '+progressClass(id);a.setAttribute('aria-label',`${id.toUpperCase()} ${QS.find(q=>q.id===id)?.title} · ${statusText(id)}`);a.querySelector('span').textContent=statusText(id);a.setAttribute('aria-current',String(view==='learn'&&id===current));});
     document.querySelectorAll('[data-group-progress]').forEach(e=>{const list=QS.filter(q=>q.topic===e.dataset.groupProgress),s=metrics(list);e.textContent=`已学 ${s.studied}/${list.length} · 独立做对 ${countPassed(list.map(q=>q.id))}`;});
     const warning=ledger.warning||(!storageOK?'当前浏览器不允许保存摘要，请导出备份。':'');
@@ -158,9 +196,15 @@
   function checkAnswer(q){
     if(selection[q.id]===undefined){toast('先选择一个判断。');return;}flushNote();tick();
     const correct=selection[q.id]===q.answer;attempts[q.id]=correct;runIds[q.id]||=crypto.randomUUID();
+    const firstIndependent=q.skill&&correct&&!hintCounts[q.id]&&!revealed[q.id]&&!skillPassed(q.id);
     log('attempt',q.id,{choice:selection[q.id],correct,hints:hintCounts[q.id]||0,revealed:!!revealed[q.id],seconds:runSeconds[q.id]||0,reason:$('error-reason').value,run:runIds[q.id],revision:q.revision});
     // Feedback itself discloses the answer. Later submissions are assisted until an explicit restart.
-    revealed[q.id]=true;runSeconds[q.id]=0;showFeedback(q,correct);renderList();renderQuestionHistory(q);
+    revealed[q.id]=true;runSeconds[q.id]=0;showFeedback(q,correct);
+    if(firstIndependent){
+      const p=topicProgress(questionType(q));
+      $('feedback').textContent+=q.role==='p'?(' 你已独立通过 '+p.core+'/'+p.total+' 项基础能力。'):(' 你已独立通过 '+p.practice+'/'+p.total+' 项换题检验。');
+    }
+    renderList();renderQuestionHistory(q);
     if(!correct){document.querySelectorAll('[data-rate]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rate==='again')));$('due-label').textContent=dueLabel(state[q.id]);}
   }
   function showFeedback(q,right){$('feedback').className='feedback'+(right?'':' error');$('feedback').textContent=right?'关键判断正确。请再检查能否写出完整依据；本次提示和解答使用情况已单独记录。':`这一步值得再试一次。看看是哪个条件用漏了。参考结论：${'ABCD'[q.answer]} · ${q.options[q.answer]}。已加入现在重做的队列。`;document.querySelectorAll('[data-choice]').forEach(b=>{const i=+b.dataset.choice;b.classList.toggle('correct',i===q.answer);b.classList.toggle('wrong',!right&&i===selection[q.id]);});}
@@ -342,6 +386,7 @@
   function eventTitle(e){return TOPICS.find(t=>'module-type-'+t.id===e.qid)?.title||QS.find(q=>q.id===e.qid)?.title||GROUPS.find(g=>'module-'+g[0]===e.qid)?.[1]||(e.qid.startsWith('photo-')?'原始错题照片 '+e.qid.slice(6):e.qid);}
   function eventDescription(e){
     const d=e.data;
+    if(e.type.startsWith('mastery-'))return assessmentHistory(e);
     if(e.type==='attempt')return `${isCurrentAttempt(e)?'':'题面修订前 · '}${d.correct?'判断正确':'判断需调整'} · 选择 ${'ABCD'[d.choice]} · ${d.hints} 层提示 · ${d.revealed?'已看解答':'提交前未看解答'}${d.reason?' · '+esc(d.reason):''} · 本次 ${duration(d.seconds)}`;
     if(e.type==='hint')return '已展开第 '+d.level+' 层提示';
     if(e.type==='answer')return '打开参考结论或标准步骤；本轮后续提交按辅助尝试统计。';
@@ -354,7 +399,7 @@
     return '打开题目开始研习；仅浏览不等于已掌握。';
   }
   function eventRows(events,{links=true}={}){
-    return events.length?events.map(e=>`<div class="timeline-event"><div class="event-heading"><span class="event-kind">${EVENT_NAMES[e.type]||'方法已读'}</span><time>${dateLabel(e.at)}</time></div><strong>${links?`<a href="#${e.type==='method'?(e.qid.startsWith('module-type-')?'type/'+e.qid.slice(12)+'/start':'methods/'+e.qid.slice(7)):e.type==='original'?'originals/'+e.qid.slice(6):e.qid}" data-route="${e.type==='method'?(e.qid.startsWith('module-type-')?'type/'+e.qid.slice(12)+'/start':'methods/'+e.qid.slice(7)):e.type==='original'?'originals/'+e.qid.slice(6):e.qid}">${esc(eventTitle(e))}</a>`:esc(eventTitle(e))}</strong><p>${eventDescription(e)}</p></div>`).join(''):'<p class="empty">尚无逐次记录。完成一次判断、自评或笔记后，会自动出现在这里。</p>';
+    return events.length?events.map(e=>`<div class="timeline-event"><div class="event-heading"><span class="event-kind">${EVENT_NAMES[e.type]||'方法已读'}</span><time>${dateLabel(e.at)}</time></div><strong>${links?`<a href="#${e.type.startsWith('mastery-')?'type/'+e.qid.slice(12)+'/assessment':e.type==='method'?(e.qid.startsWith('module-type-')?'type/'+e.qid.slice(12)+'/start':'methods/'+e.qid.slice(7)):e.type==='original'?'originals/'+e.qid.slice(6):e.qid}" data-route="${e.type.startsWith('mastery-')?'type/'+e.qid.slice(12)+'/assessment':e.type==='method'?(e.qid.startsWith('module-type-')?'type/'+e.qid.slice(12)+'/start':'methods/'+e.qid.slice(7)):e.type==='original'?'originals/'+e.qid.slice(6):e.qid}">${esc(eventTitle(e))}</a>`:esc(eventTitle(e))}</strong><p>${eventDescription(e)}</p></div>`).join(''):'<p class="empty">尚无逐次记录。完成一次判断、自评或笔记后，会自动出现在这里。</p>';
   }
   function renderQuestionHistory(q){
     if(!$('question-history'))return;const m=metrics([q]),events=ledger.events.filter(e=>e.qid===q.id&&e.type!=='study').slice(-12).reverse();
@@ -362,7 +407,7 @@
   }
   function kpis(m){return `<div class="kpi-grid"><div class="kpi"><span>学习覆盖</span><strong>${m.studied}<small> / ${QS.length}</small></strong><p>有学习活动的题目</p></div><div class="kpi"><span>自主掌握</span><strong>${m.mastered}<small> / ${QS.length}</small></strong><p>按最新一次自评</p></div><div class="kpi"><span>累计判断</span><strong>${m.tries.length}<small> 次</small></strong><p>${m.answered} 道题已提交</p></div><div class="kpi"><span>判断正确率</span><strong>${percent(m.correct,m.tries.length)}</strong><p>含使用提示后的提交</p></div><div class="kpi"><span>有效学习</span><strong>${Math.floor(m.seconds/60)}<small> 分钟</small></strong><p>前台活动累计，不含长时闲置</p></div><div class="kpi"><span>现在可复习</span><strong>${m.due}<small> 道</small></strong><p>按答错与自评安排</p></div></div>`;}
   function topicTable(){
-    return `<div class="table-wrap"><table class="topic-table"><thead><tr><th>题型与研习路线</th><th>学习覆盖</th><th>研习关卡</th><th>提交 / 正确率</th><th>累计时间</th><th>题目直达</th></tr></thead><tbody>${TOPICS.map(t=>{const list=QS.filter(q=>q.topic===t.id),m=metrics(list),p=topicProgress(t);return `<tr><td>${topicLink(t.id)}</td><td>${m.studied}/${list.length}<progress value="${m.studied}" max="${list.length}" aria-label="${t.title}学习覆盖"></progress></td><td>${p.steps.filter(Boolean).length}/4 · 独立通过 ${p.unique} 道</td><td>${m.tries.length} 次 / ${percent(m.correct,m.tries.length)}</td><td>${duration(m.seconds)}</td><td><div class="compact-links">${list.map(q=>qLink(q,q.id.toUpperCase())).join('')}</div></td></tr>`;}).join('')}</tbody></table></div>`;
+    return `<div class="table-wrap"><table class="topic-table"><thead><tr><th>题型与研习路线</th><th>学习覆盖</th><th>研习关卡</th><th>提交 / 正确率</th><th>累计时间</th><th>题目直达</th></tr></thead><tbody>${TOPICS.map(t=>{const list=QS.filter(q=>q.topic===t.id),m=metrics(list),p=topicProgress(t);return `<tr><td>${topicLink(t.id)}</td><td>${m.studied}/${list.length}<progress value="${m.studied}" max="${list.length}" aria-label="${t.title}学习覆盖"></progress></td><td>${p.steps.filter(Boolean).length}/5 · 基础 ${p.core}/${p.total} · 迁移 ${p.practice}/${p.total}</td><td>${m.tries.length} 次 / ${percent(m.correct,m.tries.length)}</td><td>${duration(m.seconds)}</td><td><div class="compact-links">${list.map(q=>qLink(q,q.id.toUpperCase())).join('')}</div></td></tr>`;}).join('')}</tbody></table></div>`;
   }
   function dayKey(date){const d=new Date(date);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
   function activityChart(){
@@ -373,7 +418,7 @@
   }
   function renderOverview(){
     const m=metrics(),next=QS.find(q=>dueNow(q.id))||QS.find(q=>!studied(q.id))||QS.find(q=>state[q.id]?.rating!=='mastered')||QS[0];
-    const latest=ledger.events.filter(e=>['attempt','rate','note','method'].includes(e.type)).slice(-5).reverse();
+    const latest=ledger.events.filter(e=>['attempt','rate','note','method','mastery-test','mastery-paper'].includes(e.type)).slice(-5).reverse();
     $('workspace').innerHTML=`<div class="workspace-head"><h2>我的学习全景</h2><p>从一条线、一个数，找到你会解释的第一步。</p></div><section class="card type-start"><h3>第一次来，可以从这里开始</h3><div class="compact-links">${topicLink('angles','看懂一条角平分线','start','button-link primary')}${topicLink('regions','看懂两块面积的关系','start','button-link')}${curriculumLink}</div></section>${kpis(m)}<section class="next-study"><div><span class="eyebrow">接下来可以做</span><h3>${next.title}</h3><p>${dueNow(next.id)?'这道题已到复习时间，先盖住答案独立尝试。':'先读所属专题的总体方法，再完成例题与扩展。'}</p></div><div><a class="button-link primary" href="#${next.id}" data-route="${next.id}">开始这道题</a>${topicLink(next.topic,'先看本类路线','start','button-link')}</div></section><section class="card"><div class="section-heading"><h3>${TOPICS.length} 类题与对应学习路线</h3><a href="#route" data-route="route">展开题型地图</a></div><div class="route-grid">${TOPICS.map(topicCard).join('')}</div></section><section class="card">${activityChart()}</section><div class="overview-columns"><section class="card"><h3>最近留下的学习足迹</h3>${eventRows(latest)}<a href="#progress" data-route="progress">打开完整个人档案</a></section><section class="card"><h3>怎样读懂这些进度？</h3><p><strong>已学习</strong>表示有过浏览或练习活动；<strong>已掌握</strong>以最新自评为准。答对一个选择题，不自动代表已经学会完整证明。</p><p>本期记录了 <strong>${m.independent}</strong> 次提交前未使用提示、未打开解答的正确判断；这项数据仅描述当次操作，不替代老师对解题过程的判断。</p><p class="small">逐次历史从本版开始累加，旧版只迁入已保存的摘要。当前为同一浏览器中的个人学习档案，换设备请导出并导入。</p></section></div>`;wireRoutes($('workspace'));
   }
   function renderRoute(){
@@ -386,19 +431,26 @@
     $('mark-method').onclick=()=>{log('method','module-'+method);toast('本次方法阅读已加入个人学习轨迹。');$('mark-method').textContent='再次确认已读，保留学习足迹';};wireRoutes($('workspace'));
   }
   function download(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+  function learnerCard(){
+    return `<section class="card learner-card"><h3>当前学习档案</h3><p class="small">当前孩子：<strong>${esc(learner.name)}</strong>（代号 ${learner.id}）。每个孩子的判断、笔记、小测与隔天复测各自独立记录，互不影响；切换或新建后页面重新载入，网址带 ?learner= 标识。</p><div class="learner-row"><label>切换孩子<select id="learner-page-select">${learners.map(l=>`<option value="${l.id}" ${l.id===learner.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label><label>重命名当前档案<input id="learner-rename" value="${esc(learner.name)}" maxlength="20"></label><button id="learner-rename-save">保存名称</button></div><div class="learner-row new"><label>新建孩子档案<input id="learner-new-name" placeholder="称呼，如：乐乐" maxlength="20"></label><label>网址代号（可选）<input id="learner-new-code" placeholder="小写字母，如 lele" pattern="[a-z0-9-]+"></label><button id="learner-new-create">新建并切换</button></div><p class="small">代号仅用于网址区分，可用拼音；不填会自动生成。新建后立即进入新档案，旧档案随时可切回。</p></section>`;
+  }
   function renderProgress(){
-    const m=metrics(),marked=QS.filter(q=>studied(q.id)),due=QS.filter(q=>dueNow(q.id));
-    $('workspace').innerHTML=`<div class="workspace-head"><h2>个人学习档案</h2><p>逐次保留，持续累加，重复导入自动去重</p></div>${kpis(m)}<section class="card"><h3>档案保存与迁移</h3><p class="memory-info">判断、自评、提示、解答查看、笔记修订与有效学习时长分别留档。数据库保存在当前浏览器；JSON 备份可跨设备合并，CSV 便于表格分析。清除浏览器站点数据会删除本机档案，请定期备份。</p><div class="toolbar"><button id="export">导出完整 JSON 备份</button><button id="export-csv">导出答题明细 CSV</button><label class="file-label" for="import">增量导入备份<input type="file" id="import" class="hidden" accept="application/json,.json"></label><button id="print">打印当前研习题</button></div><div id="import-result" role="status"></div><p class="small">历史按事件编号合并，不覆盖已有答题。相同事件重复导入只保留一份；最新状态从历史重算。旧版备份可迁入，旧版缺失的逐次时间和操作不会虚构补齐。</p></section><section class="card"><h3>现在可复习的题目</h3>${due.length?due.map(q=>progressRow(q,true)).join(''):'<p class="empty">暂时没有到期题。可以从总体方法或一组新例题开始。</p>'}</section><section class="card">${activityChart()}</section><section class="card"><h3>专题长期跟踪</h3>${topicTable()}</section><section class="card"><h3>完整学习时间线</h3><div class="history-filters"><label>专题<select id="history-group"><option value="all">全部专题</option>${TOPICS.map(t=>`<option value="${t.id}" ${historyGroup===t.id?'selected':''}>${t.title}</option>`).join('')}</select></label><label>题目<select id="history-question"><option value="all">全部题目与模块</option>${QS.map(q=>`<option value="${q.id}" ${historyQuestion===q.id?'selected':''}>${q.id.toUpperCase()} · ${q.title}</option>`).join('')}</select></label><label>活动<select id="history-type"><option value="all">全部活动</option>${Object.entries({...EVENT_NAMES,method:'总体方法已读'}).map(([id,text])=>`<option value="${id}" ${historyType===id?'selected':''}>${text}</option>`).join('')}</select></label></div><div id="history-total" class="small"></div><div id="history-events"></div><div class="toolbar"><button id="history-previous">较新的记录</button><span id="history-pages"></span><button id="history-next">更早的记录</button></div></section><section class="card"><h3>所有题目的当前状态</h3>${marked.length?marked.map(q=>progressRow(q,false)).join(''):'<p class="empty">还没有学习活动。</p>'}</section>`;
-    $('export').onclick=async()=>{flushNote();flushClock();await ledger.flush();download(JSON.stringify({format:KEY,version:2,exportedAt:new Date().toISOString(),records:ledger.snapshots(),events:ledger.events},null,2),'淘淘数学学习记录-'+new Date().toISOString().slice(0,10)+'.json','application/json');toast('完整历史已导出，包含全部累计事件。');};
-    $('export-csv').onclick=()=>{const columns=['事件编号','时间','题号','专题','题目','选择','是否正确','提示层数','已查看解答','本轮有效秒数','错误原因'];const rows=ledger.events.filter(e=>e.type==='attempt').map(e=>[e.id,new Date(e.at).toISOString(),e.qid,TOPICS.find(t=>t.id===eventGroup(e))?.title||eventGroup(e),eventTitle(e),'ABCD'[e.data.choice],e.data.correct?'是':'否',e.data.hints,e.data.revealed?'是':'否',e.data.seconds.toFixed(1),e.data.reason]);const csvValue=x=>'"'+String(x??'').replace(/^[=+@\-]/,"'").replace(/"/g,'""')+'"';download('\uFEFF'+[columns,...rows].map(r=>r.map(csvValue).join(',')).join('\r\n'),'淘淘数学答题明细.csv','text/csv;charset=utf-8');toast('答题明细已导出。');};
+    const retests=TOPICS.map(t=>({t,p:topicProgress(t)})).filter(({p})=>p.test&&!p.retest),
+      m=metrics(),marked=QS.filter(q=>studied(q.id)),due=QS.filter(q=>dueNow(q.id));
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>个人学习档案 · ${esc(learner.name)}</h2><p>逐次保留，持续累加，重复导入自动去重</p></div>${learnerCard()}${kpis(m)}<section class="card"><h3>档案保存与迁移</h3><p class="memory-info">判断、自评、提示、解答查看、笔记修订与有效学习时长分别留档。数据库保存在当前浏览器；JSON 备份可跨设备合并，CSV 便于表格分析。清除浏览器站点数据会删除本机档案，请定期备份。</p><div class="toolbar"><button id="export">导出完整 JSON 备份</button><button id="export-csv">导出答题明细 CSV</button><label class="file-label" for="import">增量导入备份<input type="file" id="import" class="hidden" accept="application/json,.json"></label><button id="print">打印当前研习题</button></div><div id="import-result" role="status"></div><p class="small">历史按事件编号合并，不覆盖已有答题。相同事件重复导入只保留一份；最新状态从历史重算。旧版备份可迁入，旧版缺失的逐次时间和操作不会虚构补齐。</p></section><section class="card"><h3>题型复测安排</h3>${retests.length?retests.map(({t,p})=>`<p>${topicLink(t.id,t.title,'assessment')} · ${p.review?.allCorrect?'待核对纸笔':p.due<=Date.now()?'已到复测时间':dateLabel(p.due)+' 开始'}</p>`).join(''):'<p class="small">通过一类小测后，这里会显示隔天复测时间。</p>'}</section><section class="card"><h3>现在可复习的题目</h3>${due.length?due.map(q=>progressRow(q,true)).join(''):'<p class="empty">暂时没有到期题。可以从总体方法或一组新例题开始。</p>'}</section><section class="card">${activityChart()}</section><section class="card"><h3>专题长期跟踪</h3>${topicTable()}</section><section class="card"><h3>完整学习时间线</h3><div class="history-filters"><label>专题<select id="history-group"><option value="all">全部专题</option>${TOPICS.map(t=>`<option value="${t.id}" ${historyGroup===t.id?'selected':''}>${t.title}</option>`).join('')}</select></label><label>题目<select id="history-question"><option value="all">全部题目与模块</option>${QS.map(q=>`<option value="${q.id}" ${historyQuestion===q.id?'selected':''}>${q.id.toUpperCase()} · ${q.title}</option>`).join('')}</select></label><label>活动<select id="history-type"><option value="all">全部活动</option>${Object.entries({...EVENT_NAMES,method:'总体方法已读'}).map(([id,text])=>`<option value="${id}" ${historyType===id?'selected':''}>${text}</option>`).join('')}</select></label></div><div id="history-total" class="small"></div><div id="history-events"></div><div class="toolbar"><button id="history-previous">较新的记录</button><span id="history-pages"></span><button id="history-next">更早的记录</button></div></section><section class="card"><h3>所有题目的当前状态</h3>${marked.length?marked.map(q=>progressRow(q,false)).join(''):'<p class="empty">还没有学习活动。</p>'}</section>`;
+    $('export').onclick=async()=>{flushNote();flushClock();await ledger.flush();download(JSON.stringify({format:FORMAT,version:2,learner:learner.id,learnerName:learner.name,exportedAt:new Date().toISOString(),records:ledger.snapshots(),events:ledger.events},null,2),learner.name+'数学学习记录-'+new Date().toISOString().slice(0,10)+'.json','application/json');toast('完整历史已导出，包含全部累计事件。');};
+    $('export-csv').onclick=()=>{const columns=['事件编号','时间','题号','专题','题目','选择','是否正确','提示层数','已查看解答','本轮有效秒数','错误原因'];const rows=ledger.events.filter(e=>e.type==='attempt').map(e=>[e.id,new Date(e.at).toISOString(),e.qid,TOPICS.find(t=>t.id===eventGroup(e))?.title||eventGroup(e),eventTitle(e),'ABCD'[e.data.choice],e.data.correct?'是':'否',e.data.hints,e.data.revealed?'是':'否',e.data.seconds.toFixed(1),e.data.reason]);const csvValue=x=>'"'+String(x??'').replace(/^[=+@\-]/,"'").replace(/"/g,'""')+'"';download('\uFEFF'+[columns,...rows].map(r=>r.map(csvValue).join(',')).join('\r\n'),learner.name+'数学答题明细.csv','text/csv;charset=utf-8');toast('答题明细已导出。');};
     $('import').onchange=async e=>{
-      try{const file=e.target.files[0];if(!file)return;if(file.size>100*1024*1024)throw Error('备份超过 100MB，请拆分后导入');const raw=JSON.parse(await file.text());if(raw.format!==KEY||![1,2].includes(raw.version))throw Error('备份格式或版本不匹配');let events;
+      try{const file=e.target.files[0];if(!file)return;if(file.size>100*1024*1024)throw Error('备份超过 100MB，请拆分后导入');const raw=JSON.parse(await file.text());const fmt=String(raw.format||'');if((fmt!==FORMAT&&!fmt.startsWith(FORMAT+'::'))||![1,2].includes(raw.version))throw Error('备份格式或版本不匹配');let events;
         if(raw.version===2){events=raw.events;if(!Array.isArray(events))throw Error('备份中缺少逐次历史');}
         else{const clean=validateState(raw.records);events=Object.entries(clean).map(([qid,s])=>ledger.legacyEvent(qid,s));}
-        const added=await ledger.merge(events);state=ledger.snapshots();save();renderProgress();$('import-result').textContent=`导入完成：新增 ${added} 条事件，相同历史已自动去重。`;toast(`新增 ${added} 条历史，已有记录保留。`);
+        const added=await ledger.merge(events);state=ledger.snapshots();save();const cross=(raw.learner&&String(raw.learner)!==learner.id)?'（来自其他孩子档案，已合并到当前档案）':'';renderProgress();$('import-result').textContent=`导入完成：新增 ${added} 条事件，相同历史已自动去重${cross}。`;toast(`新增 ${added} 条历史，已有记录保留。`);
       }catch(error){$('import-result').textContent='导入失败：'+error.message;}
     };
     $('print').onclick=()=>{setView('learn');document.querySelectorAll('#lesson details').forEach(d=>d.open=true);window.print();};
+    $('learner-page-select').onchange=e=>{const id=e.target.value;if(id&&id!==learner.id)switchLearner(id);};
+    $('learner-rename-save').onclick=()=>{try{const l=renameLearner(learner.id,$('learner-rename').value);learner.name=l.name;applyLearnerChrome();if(topLearnerSelect)populateLearnerSelect(topLearnerSelect);renderProgress();toast('当前档案已改名为 '+l.name);}catch(error){toast(error.message);}};
+    $('learner-new-create').onclick=()=>{try{const id=createLearner($('learner-new-name').value,$('learner-new-code').value);location.href=learnerUrl(id);}catch(error){toast(error.message);}};
     $('history-group').onchange=e=>{historyGroup=e.target.value;historyPage=0;renderHistoryList();};$('history-type').onchange=e=>{historyType=e.target.value;historyPage=0;renderHistoryList();};$('history-question').onchange=e=>{historyQuestion=e.target.value;historyPage=0;renderHistoryList();};
     $('history-previous').onclick=()=>{historyPage--;renderHistoryList();};$('history-next').onclick=()=>{historyPage++;renderHistoryList();};renderHistoryList();wireRoutes($('workspace'));
   }
@@ -431,13 +483,14 @@
   }
 
   const TOPICS=window.MATH_DATA.topics;
-  const TOPIC_SECTIONS=['start','original','examples','practice','exam','check'];
+  const TOPIC_SECTIONS=['start','original','examples','practice','assessment','exam','check'];
   const topicHref=(id,part='')=>`type/${id}${part?'/'+part:''}`;
   const findQuestion=id=>QS.find(q=>q.id===id);
   const questionType=q=>TOPICS.find(t=>t.id===q.topic);
   const isCurrentAttempt=e=>!findQuestion(e.qid)?.revision||e.data.revision===findQuestion(e.qid).revision;
   const isIndependent=e=>e.type==='attempt'&&e.data.correct&&!e.data.hints&&!e.data.revealed&&isCurrentAttempt(e);
   const countPassed=ids=>ids.filter(id=>ledger.events.some(e=>e.qid===id&&isIndependent(e))).length;
+  const skillPassed=id=>ledger.events.findLast(e=>e.qid===id&&e.type==='attempt'&&!e.data.hints&&!e.data.revealed&&isCurrentAttempt(e))?.data.correct===true;
   const topicLink=(id,label,part='',className='jump-link')=>`<a class="${className}" href="#${topicHref(id,part)}" data-route="${topicHref(id,part)}">${esc(label||TOPICS.find(t=>t.id===id).title)}</a>`;
   const curriculumLink='<a class="button-link" href="#curriculum" data-route="curriculum">查看初中数学全景</a>';
 
@@ -450,39 +503,36 @@
     };
   }
   function topicProgress(topic){
-    const parts=topicParts(topic),core=countPassed(topic.examples),practice=countPassed(topic.practice);
-    const unique=parts.examples.concat(parts.practice,parts.exam).filter(q=>countPassed([q.id])).length;
+    const parts=topicParts(topic),total=topic.skills.length;
+    const skills=topic.skills.map(skill=>({...skill,core:skillPassed(skill.p),transfer:skillPassed(skill.t)}));
+    const core=skills.filter(s=>s.core).length,practice=skills.filter(s=>s.transfer).length;
+    const unique=countPassed([...parts.examples,...parts.practice,...parts.exam].map(q=>q.id));
     const demo=ledger.events.some(e=>e.type==='method'&&e.qid==='module-type-'+topic.id);
-    const coreDone=core===topic.examples.length;
-    const practiceDone=practice===topic.practice.length;
-    const passedPractice=topic.practice.filter(id=>countPassed([id]));
-    const retest=passedPractice.some(id=>masteryEvidenceOf(id).retest);
-    const steps=[demo,coreDone,practiceDone,retest];
-    let title='先想一想，再看图里的第一步';
-    if(demo)title='你已经学会从题目里找第一条线索';
-    if(coreDone)title='你抓住了本类的例题精髓，接下来换道题试试';
-    if(coreDone&&practiceDone)title=`你已独立通过本类 ${practice} 道基础变式，可以试试真题`;
-    if(steps.every(Boolean))title='做得稳！本类必做例题、变式和隔天复测均已完成';
-    return {parts,core,practice,unique,demo,retest,steps,title};
+    const {checkpoint,review,due}=topicTests(topic);
+    const test=!!checkpoint?.passed,retest=!!review?.passed;
+    const steps=[demo,core===total,practice===total,test,retest];
+    let title=demo?'你已经抓住了第一条线索。挑一项，自己试一遍。':'先做一个小例子，找到能解释的第一步。';
+    if(core)title=`你已经独立通过 ${core}/${total} 项基础能力。`;
+    if(core===total)title=`基础题都能独立做了，已有 ${practice}/${total} 项换题也会。`;
+    if(core===total&&practice===total)title='条件换了，你也做对了。下一步可以试试独立小测。';
+    if(test)title='独立小测和纸笔核对都通过了。隔一天再用一套新题检验。';
+    if(review&&!retest)title=`隔天复测已经做对 ${review.score}/${total} 项。继续核对纸笔，或补练还卡住的一项。`;
+    if(retest)title=`做得稳！本类 ${total} 项能力都通过了小测和隔天复测。`;
+    return {parts,skills,total,core,practice,unique,demo,checkpoint,review,test,retest,due,steps,title};
   }
   function nextTopicStep(topic,progress){
-    if(!progress.demo)return topicLink(topic.id,'先做一个入门小例子','start','button-link primary');
-    const next=[...topic.examples,...topic.practice].find(id=>!countPassed([id]));
+    if(!progress.demo&&!progress.core&&!progress.practice)return topicLink(topic.id,'先做一个入门小例子','start','button-link primary');
+    const next=progress.skills.find(s=>!s.core)?.p||progress.skills.find(s=>!s.transfer)?.t;
     if(next)return qLink(findQuestion(next),'接着做 · '+findQuestion(next).title);
+    if(!progress.retest)return topicLink(topic.id,progress.test?(progress.due>Date.now()?'查看复测日期与薄弱项':'进入隔天复测'):'进入独立小测','assessment','button-link primary');
     const exam=progress.parts.exam.find(q=>!countPassed([q.id]));
-    if(exam)return qLink(exam,'已通过必做题，试试 · '+exam.title);
-    if(!progress.retest){
-      const attempts=ledger.events.filter(e=>topic.practice.includes(e.qid)&&isIndependent(e));
-      const first=attempts[0],available=first.at+86400000;
-      return available<=Date.now()?qLink(findQuestion(first.qid),'到复测时间了 · '+findQuestion(first.qid).title):
-        `<span class="small">从 ${dateLabel(available)} 起，独立重做这道变式可记为隔天复测。</span>${qLink(findQuestion(first.qid),'查看复测题')}`;
-    }
+    if(exam)return qLink(exam,'继续核对真题 · '+exam.title);
     const more=[...progress.parts.examples,...progress.parts.practice].find(q=>!countPassed([q.id]));
     return more?qLink(more,'继续挑战 · '+more.title):'<a href="#route" data-route="route">选择另一类题</a>';
   }
   function topicCard(topic){
     const p=topicProgress(topic);
-    return `<section class="route-card"><h3>${topicLink(topic.id)}</h3><p>${esc(topic.cue)}</p><p class="small">原始错题 ${topic.photos.length} 张 · 例题 ${p.parts.examples.length} 道 · 训练 ${p.parts.practice.length} 道 · 真题及改编 ${p.parts.exam.length} 道</p><p class="small">已独立做对 ${p.unique} 道 · 研习关卡 ${p.steps.filter(Boolean).length}/4</p>${topicLink(topic.id,'打开本类路线','','button-link')}</section>`;
+    return `<section class="route-card"><h3>${topicLink(topic.id)}</h3><p>${esc(topic.cue)}</p><p class="small">原图 ${topic.photos.length} 张 · 例题 ${p.parts.examples.length} 道 · 训练 ${p.parts.practice.length} 道 · 真题及改编 ${p.parts.exam.length} 道</p><p class="small">基础 ${p.core}/${p.total} · 迁移 ${p.practice}/${p.total} · ${p.retest?'隔天复测通过':p.test?'小测通过':'待独立小测'}</p>${topicLink(topic.id,'打开本类路线','','button-link')}</section>`;
   }
   function topicQuestionList(list,required=[]){
     if(!list.length)return '<p class="small">这类目前没有已核对的真题。可以先做同类训练。</p>';
@@ -490,24 +540,38 @@
   }
   function typeMilestones(topic){
     const p=topicProgress(topic);
-    const items=['看懂入门小例子',`必做例题 ${p.core}/${topic.examples.length}`,`必做变式 ${p.practice}/${topic.practice.length}`,'同一道变式隔 24 小时再独立做对'];
-    return `<p class="type-message">${esc(p.title)}</p><ol class="type-milestones">${items.map((label,i)=>`<li class="${p.steps[i]?'done':''}"><span>${p.steps[i]?'完成':'待完成'}</span>${label}</li>`).join('')}</ol><p class="small">本类独立做对 ${p.unique} 道。用过提示或看过解答仍会留下学习记录。纸笔证明与完整作图可以再讲一遍检验。</p><div class="compact-links">${nextTopicStep(topic,p)}</div>`;
+    const items=['能讲出入门第一步',`基础独立 ${p.core}/${p.total}`,`换题迁移 ${p.practice}/${p.total}`,
+      `限时小测 ${p.checkpoint?.score??0}/${p.total}`,`隔天复测 ${p.review?.score??0}/${p.total}`];
+    return `<p class="type-message">${esc(p.title)}</p><ol class="type-milestones">${items.map((label,i)=>`<li class="${p.steps[i]?'done':''}"><span>${p.steps[i]?'完成':[3,4].includes(i)&&((i===3?p.checkpoint:p.review)?.allCorrect)?'待核对纸笔':'待完成'}</span>${label}</li>`).join('')}</ol><p class="small">练习区已独立做对 ${p.unique} 道。每套小测覆盖本类 ${p.total} 项能力，结论正确后还要按要点核对纸笔过程。</p><div class="compact-links">${nextTopicStep(topic,p)}</div>`;
+  }
+  function refreshTopicMilestones(topic){
+    const container=$('topic-milestone-content');
+    if(container){container.innerHTML=typeMilestones(topic);wireRoutes(container);}
+    updateStats();
+  }
+  function skillPractice(topic){
+    const p=topicProgress(topic);
+    return `<div class="skill-practice">${p.skills.map(s=>`<article><h4>${esc(s.label)}</h4><p>${esc(s.method)}</p><div class="compact-links">
+      ${qLink(findQuestion(s.p),s.core?'基础已通过 · 重练':'做独立练习')}${qLink(findQuestion(s.t),s.transfer?'迁移已通过 · 重练':'换个问法试试')}</div>
+      <p class="small">基础 ${s.core?'已独立通过':'待独立验证'} · 迁移 ${s.transfer?'已独立通过':'待独立验证'}</p></article>`).join('')}</div>`;
   }
   function renderTopic(){
     const topic=TOPICS.find(t=>t.id===selectedTopic),{parts}=topicProgress(topic),d=topic.demo;
-    const lanes=[['start','入门与方法'],['original',`原始错题 ${topic.photos.length}`],['examples',`讲解例题 ${parts.examples.length}`],['practice',`专项训练 ${parts.practice.length}`],['exam',`真题与改编 ${parts.exam.length}`],['check','本类完成度']];
+    const lanes=[['start','入门与方法'],['original',`原始错题 ${topic.photos.length}`],['examples',`讲解例题 ${parts.examples.length}`],['practice',`专项训练 ${parts.practice.length}`],['assessment','小测与复测'],['exam',`真题与改编 ${parts.exam.length}`],['check','本类完成度']];
     const methodGuide=topic.methods.length?`<details><summary>这类题还可以怎样做？</summary><div class="type-guide">${topic.methods.map(id=>`<article><h4>${esc(METHODS[id].headline)}</h4><p>${esc(METHODS[id].template)}</p><a href="#methods/${id}" data-route="methods/${id}">看识别信号、步骤和使用条件</a></article>`).join('')}</div></details>`:'';
     $('workspace').innerHTML=`<div class="lesson-context"><a href="#route" data-route="route">题型地图</a><span>/</span><span>${esc(topic.title)}</span></div><div class="workspace-head"><h2>${esc(topic.title)}</h2><p>${esc(topic.cue)}</p></div><nav class="section-nav type-section-nav" aria-label="本题型各环节">${lanes.map(([part,label])=>topicLink(topic.id,label,part)).join('')}</nav>
     <section class="card" id="topic-start"><h3>先试一个小例子</h3><div class="type-demo"><p class="statement type-demo-prompt">${esc(d.text)}</p>${d.figure?`<div class="diagram">${figure(d.figure.points,d.figure.edges,d.figure)}</div>`:''}<div class="type-demo-instructions"><p class="small">${d.figure?'先指一指图里会用到的点或线。':'先圈出一个会用到的数或条件。'}想好一步后，再展开看理由。</p>${d.ways.map(([name,explanation])=>`<details><summary>${esc(name)}</summary><p>${esc(explanation)}</p></details>`).join('')}<button id="topic-demo-done">我能把这一步讲出来</button></div></div>${methodGuide}<div class="compact-links">${topic.photos.length?topicLink(topic.id,'找对应的原始错题','original'):''}${topicLink(topic.id,'接着看讲解例题','examples','button-link primary')}</div></section>
     <section class="card" id="topic-original"><h3>原始错题 · ${topic.photos.length} 张照片</h3><div class="compact-links">${topic.photos.map(n=>`<a href="#originals/${n}" data-route="originals/${n}">照片 ${n}</a>`).join('')||'<p class="small">这个题型已有入门例题和训练，个人错题照片还未收录。</p>'}</div></section>
     <section class="card" id="topic-examples"><h3>讲解例题 · ${parts.examples.length} 道</h3><p class="small">优先做本类必做题。先自己定出第一步，再展开分层提示。</p>${topicQuestionList(parts.examples,topic.examples)}</section>
-    <section class="card" id="topic-practice"><h3>专项训练 · ${parts.practice.length} 道</h3><p class="small">先做必做变式。做对后，试着说出换了哪些条件、原方法还能在哪一步用上。</p>${topicQuestionList(parts.practice,topic.practice)}</section>
+    <section class="card" id="topic-practice"><h3>专项训练 · ${parts.practice.length} 道</h3><p class="small">先做每项的独立练习，再换个问法试试。写出自己的过程，卡住了可以先只看第一层提示。</p>${skillPractice(topic)}<details><summary>展开更多同类练习</summary>${topicQuestionList(parts.practice.filter(q=>!q.skill),topic.practice)}</details></section>
+    <section class="card" id="topic-assessment"><h3>独立小测和隔天复测</h3><div id="topic-assessment-panel"></div></section>
     <section class="card" id="topic-exam"><h3>已核对真题与改编 · ${parts.exam.length} 道</h3>${topicQuestionList(parts.exam)}</section>
     <section class="card" id="topic-check"><h3>我在这类题走到哪一步了？</h3><div id="topic-milestone-content" aria-live="polite">${typeMilestones(topic)}</div></section>`;
     $('topic-demo-done').textContent=topicProgress(topic).demo?'已完成入门小例子':'我能把这一步讲出来';
     $('topic-demo-done').disabled=topicProgress(topic).demo;
-    $('topic-demo-done').onclick=()=>{log('method','module-type-'+topic.id);$('topic-demo-done').textContent='已完成入门小例子';$('topic-demo-done').disabled=true;$('topic-milestone-content').innerHTML=typeMilestones(topic);wireRoutes($('topic-milestone-content'));toast('第一步走通了。试试把刚才的理由用自己的话讲一遍。');};
+    $('topic-demo-done').onclick=()=>{log('method','module-type-'+topic.id);$('topic-demo-done').textContent='已完成入门小例子';$('topic-demo-done').disabled=true;refreshTopicMilestones(topic);renderMastery(topic);toast('第一步走通了。试试把刚才的理由用自己的话讲一遍。');};
     wireRoutes($('workspace'));
+    renderMastery(topic);
   }
   function renderTopicBank(lane){
     const example=lane==='examples',total=TOPICS.reduce((count,t)=>count+topicParts(t)[lane].length,0);
@@ -541,13 +605,169 @@
     wireRoutes($('workspace'));
   }
 
+  const ASSESSMENT=window.MATH_DATA.assessment;
+  const ASSESSMENT_VERSION=window.MATH_DATA.assessment_version;
+  const CHECK_SECONDS=12*60;
+  const RETEST_DELAY=24*60*60*1000;
+  const drafts={};
+  let testTimer;
+
+  function assessmentItems(topic,form){
+    return topic.skills.map(skill=>ASSESSMENT[skill[form]]);
+  }
+  function testSummary(topic,event){
+    if(!event)return null;
+    const items=assessmentItems(topic,event.data.form);
+    const correct=items.map((q,i)=>q.answer===event.data.choices[i]);
+    const paper=ledger.events.findLast(e=>e.type==='mastery-paper'&&e.qid===event.qid&&
+      e.data.run===event.data.run&&e.data.form===event.data.form&&e.data.version===ASSESSMENT_VERSION&&e.at>=event.at);
+    const checked=items.map((_,i)=>paper?.data.checked[i]===true);
+    const allCorrect=correct.every(Boolean);
+    return {event,paper,items,correct,checked,score:correct.filter(Boolean).length,allCorrect,
+      passed:allCorrect&&checked.every(Boolean)};
+  }
+  function topicTests(topic){
+    const all=ledger.events.filter(e=>e.type==='mastery-test'&&e.qid==='module-type-'+topic.id&&
+      e.data.version===ASSESSMENT_VERSION&&e.data.choices.length===topic.skills.length);
+    const checkpoint=testSummary(topic,all.findLast(e=>e.data.form==='c'));
+    const firstReview=checkpoint?.passed?Math.max(checkpoint.event.at,checkpoint.paper.at)+RETEST_DELAY:0;
+    const review=testSummary(topic,all.findLast(e=>e.data.form==='r'&&firstReview&&e.at>=firstReview));
+    const due=review&&!review.passed&&!review.allCorrect?review.event.at+RETEST_DELAY:firstReview;
+    return {checkpoint,review,due};
+  }
+  function remainingSkills(topic,result){
+    if(!result||result.allCorrect)return [];
+    return topic.skills.filter((skill,i)=>!result.correct[i]&&!ledger.events.some(e=>
+      (e.qid===skill.t||e.qid===skill.p)&&e.at>result.event.at&&isIndependent(e)));
+  }
+  function readDraft(topic){
+    const draftKey='taotao-mastery-draft-'+topic.id;
+    try{
+      const saved=JSON.parse(sessionStorage.getItem(draftKey)||'null');
+      if(saved?.version===ASSESSMENT_VERSION&&['c','r'].includes(saved.form)&&
+          typeof saved.run==='string'&&Number.isFinite(saved.start)&&
+          Array.isArray(saved.choices)&&saved.choices.length===topic.skills.length&&
+          saved.choices.every(x=>Number.isInteger(x)&&x>=-1&&x<=3))return saved;
+    }catch{}
+    return drafts[topic.id]||null;
+  }
+  function saveDraft(topic,draft){
+    drafts[topic.id]=draft;
+    try{
+      const key='taotao-mastery-draft-'+topic.id;
+      if(draft)sessionStorage.setItem(key,JSON.stringify(draft));else sessionStorage.removeItem(key);
+    }catch{}
+  }
+  function saveMasteryTest(topic,draft,timedOut){
+    if(ledger.events.some(e=>e.type==='mastery-test'&&e.data.run===draft.run)){
+      saveDraft(topic,null);renderMastery(topic);return;
+    }
+    log('mastery-test','module-type-'+topic.id,{
+      form:draft.form,run:draft.run,version:ASSESSMENT_VERSION,
+      elapsed:Math.max(0,Math.min(CHECK_SECONDS,(Date.now()-draft.start)/1000)),
+      timedOut,choices:draft.choices,
+    });
+    saveDraft(topic,null);refreshTopicMilestones(topic);renderMastery(topic);
+  }
+  function renderAssessmentResult(topic,result){
+    if(!result)return '';
+    const {items,correct,checked,event}=result;
+    const practiceToFix=topic.skills.filter((_,i)=>!correct[i]||!checked[i]);
+    return `<section class="mastery-result"><h4>${event.data.form==='c'?'独立小测':'隔天复测'} · 判断 ${result.score}/${items.length} · 纸笔核对 ${checked.filter(Boolean).length}/${items.length}</h4>
+      <p class="small">${dateLabel(event.at)} · ${duration(event.data.elapsed)}${event.data.timedOut?' · 到时自动交卷':''}</p>
+      <p>${result.passed?'这一关通过了。你的结论和纸笔过程都核对过了。':result.allCorrect?'结论都做对了。现在核对纸笔步骤，看看哪些理由已经写全。':`这次做对了 ${result.score} 项。先挑一个还卡住的地方，回到对应的练习。`}</p>
+      <form id="paper-check"><fieldset class="paper-items"><legend>对照自己交卷前写下的过程</legend>
+      ${items.map((q,i)=>`<details class="paper-item"><summary>${esc(topic.skills[i].label)} · ${correct[i]?'结论正确':event.data.choices[i]===-1?'尚未作答':'结论待调整'}</summary>
+      <p>题目　${esc(q.statement)}</p><p>参考结论　${esc(q.options[q.answer])}${event.data.choices[i]>=0?' · 你的答案 '+esc(q.options[event.data.choices[i]]):''}</p>
+      ${q.figure?`<div class="diagram paper-diagram">${figure(q.figure.points,q.figure.edges,q.figure)}</div>`:''}
+      <ol>${q.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ol><p>${esc(q.verify)}</p>
+      <label><input type="checkbox" name="paper" value="${i}" ${checked[i]?'checked':''}> 我在交卷前独立写出了上述关键依据和结论</label></details>`).join('')}
+      </fieldset><button type="submit">${result.paper?'更新纸笔自检记录':'保存纸笔自检'}</button></form>
+      ${practiceToFix.length?`<p class="small">回到待练项</p><div class="compact-links">${practiceToFix.map(skill=>qLink(findQuestion(skill.t),skill.label)).join('')}</div>`:''}</section>`;
+  }
+  function renderMastery(topic){
+    clearInterval(testTimer);
+    const root=$('topic-assessment-panel');
+    if(!root)return;
+    const p=topicProgress(topic),saved=readDraft(topic);
+    const draft=saved&&!ledger.events.some(e=>e.type==='mastery-test'&&e.data.run===saved.run)?saved:null;
+    if(draft){
+      const items=assessmentItems(topic,draft.form);
+      root.innerHTML=`<div class="section-heading"><h4>${draft.form==='c'?'独立小测':'隔天复测'}</h4><span id="test-countdown" class="badge" aria-live="off"></span></div>
+        <p>先在纸上写步骤，再选结论。交卷以后可以对照过程。</p><form id="mastery-quiz">
+        ${items.map((q,i)=>`<fieldset class="assessment-question"><legend>${i+1}. ${esc(topic.skills[i].label)}</legend><p>${esc(q.statement)}</p>
+        ${q.figure?`<div class="diagram paper-diagram">${figure(q.figure.points,q.figure.edges,q.figure)}</div>`:''}
+        <div class="assessment-choices">${q.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" ${draft.choices[i]===j?'checked':''}> ${'ABCD'[j]}　${esc(o)}</label>`).join('')}</div></fieldset>`).join('')}
+        <p class="small" id="test-count-answered"></p><button type="submit" class="primary" id="mastery-submit">提交并核对</button></form>`;
+      const form=$('mastery-quiz');
+      const update=()=>$('test-count-answered').textContent='已选择 '+draft.choices.filter(i=>i>=0).length+'/'+items.length+' 项';
+      form.onchange=e=>{
+        if(Date.now()>=draft.start+CHECK_SECONDS*1000){saveMasteryTest(topic,draft,true);return;}
+        if(e.target.type==='radio'){
+          draft.choices[Number(e.target.name.slice(1))]=Number(e.target.value);saveDraft(topic,draft);update();
+        }
+      };
+      form.onsubmit=e=>{
+        e.preventDefault();
+        const expired=Date.now()>=draft.start+CHECK_SECONDS*1000;
+        if(!expired&&draft.choices.includes(-1)){toast('还有题没选。可以先回到那一题。');return;}
+        saveMasteryTest(topic,draft,expired);
+      };
+      const tickAssessment=()=>{
+        if(!form.isConnected){clearInterval(testTimer);return;}
+        const seconds=Math.max(0,Math.ceil((draft.start+CHECK_SECONDS*1000-Date.now())/1000));
+        $('test-countdown').textContent=`剩余 ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+        if(seconds===0){clearInterval(testTimer);saveMasteryTest(topic,draft,true);}
+      };
+      update();testTimer=setInterval(tickAssessment,500);tickAssessment();return;
+    }
+    const latest=p.review||p.checkpoint;
+    let action='';
+    if(p.core<p.total||p.practice<p.total){
+      action=`<p>完成 ${p.total} 项独立练习与 ${p.total} 项迁移后，可以开始小测。</p>${nextTopicStep(topic,p)}`;
+    }else if(p.retest){
+      action=`<p class="type-message">本类 ${p.total} 项能力已通过独立小测和隔天复测。</p><a href="#route" data-route="route">选一类新题继续</a>`;
+    }else if(latest&&!latest.passed&&latest.allCorrect){
+      action='<p>展开下方每题，对照纸笔过程后保存勾选。</p>';
+    }else{
+      const form=p.test?'r':'c',weak=remainingSkills(topic,latest),waiting=form==='r'&&p.due>Date.now();
+      if(waiting)action=`<p>下次隔天复测从 ${dateLabel(p.due)} 开始。${latest?.event.data.form==='r'?' 先练本次没做稳的一项。':''}</p>`;
+      if(weak.length)action+=`<p>这轮先独立补练 ${weak.length} 项。</p><div class="compact-links">${weak.map(s=>qLink(findQuestion(s.t),s.label)).join('')}</div>`;
+      if(!waiting&&!weak.length)action+=`<button id="start-mastery-test" class="primary" data-form="${form}">${form==='c'?'开始 12 分钟小测':'开始隔天复测'}</button>`;
+    }
+    root.innerHTML=`<p class="small">每套 ${topic.skills.length} 道题，覆盖本类全部小能力。判断全部正确，并完成逐题纸笔自检，才通过该关。</p>${action}${renderAssessmentResult(topic,latest)}`;
+    const start=$('start-mastery-test');
+    if(start)start.onclick=()=>{
+      saveDraft(topic,{run:crypto.randomUUID(),form:start.dataset.form,version:ASSESSMENT_VERSION,
+        start:Date.now(),choices:topic.skills.map(()=>-1)});
+      renderMastery(topic);
+    };
+    const paper=$('paper-check');
+    if(paper)paper.onsubmit=e=>{
+      e.preventDefault();
+      const selected=new Set(new FormData(paper).getAll('paper').map(Number));
+      log('mastery-paper','module-type-'+topic.id,{form:latest.event.data.form,run:latest.event.data.run,
+        version:ASSESSMENT_VERSION,checked:topic.skills.map((_,i)=>selected.has(i))});
+      refreshTopicMilestones(topic);renderMastery(topic);toast('这次纸笔核对已加入学习档案。');
+    };
+    wireRoutes(root);
+  }
+
+  function assessmentHistory(e){
+    const topic=TOPICS.find(t=>'module-type-'+t.id===e.qid);
+    if(!topic||e.data.version!==ASSESSMENT_VERSION)return '旧版达标记录。';
+    if(e.type==='mastery-paper')return '已自行核对纸笔步骤 '+e.data.checked.filter(Boolean).length+'/'+topic.skills.length+' 项。';
+    const result=testSummary(topic,e);
+    return `${e.data.form==='c'?'独立小测':'隔天复测'} · 判断 ${result.score}/${result.items.length} · ${duration(e.data.elapsed)}${e.data.timedOut?' · 到时交卷':''}`;
+  }
+
 
   ledger.onchange=reason=>{if(reason==='remote'){state=ledger.snapshots();save();if(['overview','progress','method','route','type'].includes(view))render();else if($('question-history'))renderQuestionHistory(QS.find(q=>q.id===current));}updateStats();};
   document.querySelectorAll('.topbar [data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
   const hasPractised=()=>ledger.events.some(e=>['attempt','rate','legacy','method'].includes(e.type));
   $('continue').onclick=()=>{
     if(!hasPractised()){navigate('type/angles/start');return;}
-    const recent=ledger.events.findLast(e=>e.type==='attempt'||(e.type==='method'&&e.qid.startsWith('module-type-')));
+    const recent=ledger.events.findLast(e=>e.type==='attempt'||(['method','mastery-test','mastery-paper'].includes(e.type)&&e.qid.startsWith('module-type-')));
     const currentDue=QS.find(q=>dueNow(q.id)),recentQuestion=findQuestion(recent?.qid);
     group='all';kind='all';query='';queueOnly=false;
     if(currentDue){openQuestion(currentDue.id);return;}
@@ -563,6 +783,40 @@
   document.addEventListener('visibilitychange',()=>{flushClock();flushNote();clockVisible=!document.hidden;lastTick=Date.now();if(clockVisible)lastActivity=Date.now();});
   window.addEventListener('pagehide',()=>{flushNote();flushClock();ledger.flush();});
   window.addEventListener('hashchange',()=>navigate(location.hash,{write:false}));window.addEventListener('popstate',()=>navigate(location.hash,{write:false}));
+  function populateLearnerSelect(select){
+    select.innerHTML=learners.map(l=>`<option value="${l.id}" ${l.id===learner.id?'selected':''}>${esc(l.name)}</option>`).join('')+'<option value="__new__">＋ 新建孩子档案</option>';
+  }
+  async function switchLearner(id){
+    if(!learners.some(l=>l.id===id)||id===learner.id)return;
+    flushNote();flushClock();await ledger.flush();
+    try{localStorage.setItem(CURRENT_KEY,id);}catch{}
+    location.href=learnerUrl(id);
+  }
+  function createLearner(name,code){
+    const n=String(name||'').trim().slice(0,20);
+    if(!n)throw Error('请填写孩子称呼');
+    let id=String(code||'').trim().toLowerCase();
+    if(id){if(!validLearnerId(id)||id.length<2)throw Error('代号需 2–24 位小写字母/数字/连字符');}
+    else id='kid'+Date.now().toString(36);
+    if(learners.some(l=>l.id===id))throw Error('代号已被使用，换一个');
+    learners.push({id,name:n,createdAt:Date.now()});storeLearners(learners);
+    try{localStorage.setItem(CURRENT_KEY,id);}catch{}
+    return id;
+  }
+  function renameLearner(id,name){
+    const l=learners.find(x=>x.id===id);if(!l)throw Error('档案不存在');
+    const n=String(name||'').trim().slice(0,20);if(!n)throw Error('称呼不能为空');
+    l.name=n;storeLearners(learners);return l;
+  }
+  const topLearnerSelect=document.getElementById('learner-select');
+  if(topLearnerSelect){
+    populateLearnerSelect(topLearnerSelect);
+    topLearnerSelect.onchange=async e=>{
+      const id=e.target.value;
+      if(id==='__new__'){navigate('progress');setTimeout(()=>{const input=document.getElementById('learner-new-name');if(input)input.focus();},150);return;}
+      await switchLearner(id);
+    };
+  }
   buildGlobalMap();navigate(location.hash||'overview',{scroll:false,replace:true});save();
   document.documentElement.dataset.appReady='true';
 })();

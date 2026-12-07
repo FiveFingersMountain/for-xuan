@@ -36,6 +36,11 @@ window.MATH_DATA = {
       "严格区分内部、边界与作图依据。"
     ],
     [
+      "dynamic-angle",
+      "动角与旋转射线",
+      "先画时间轴，再按速率写出每个角的位置，最后列方程。"
+    ],
+    [
       "algebra",
       "代数基础与恒等变形",
       "先确认定义域，再选择展开、分解或整体代入。"
@@ -481,6 +486,842 @@ window.MATH_DATA = {
       },
       "exam_verified": false,
       "topic": "drawings"
+    },
+    {
+      "id": "c19",
+      "group": "dynamic-angle",
+      "title": "角平分线随动射线旋转，夹角为何不变",
+      "photo": null,
+      "status": "自主命题·八下中高",
+      "statement": "∠AOB=120°。OC 从 OA 出发，以每秒 6° 的速度向 OB 旋转（0≤t≤20）。OD 始终平分 ∠AOC，OE 始终平分 ∠BOC。∠DOE 是多少？",
+      "principle": "角平分线的位置等于两条角边角度的平均值。当两条平分线分别平分两个互补的角时，它们的夹角只与原角有关，与动射线的位置无关。",
+      "hints": [
+        "先写出 t 秒后 ∠AOC 和 ∠BOC 各是多少。",
+        "OD 平分 ∠AOC，所以 ∠AOD 是多少？",
+        "OE 平分 ∠BOC，所以 ∠BOE 是多少？",
+        "∠DOE = ∠AOB − ∠AOD − ∠BOE，化简后 t 还在吗？"
+      ],
+      "steps": [
+        "t 秒后 ∠AOC = 6t°，∠BOC = 120° − 6t°。",
+        "OD 平分 ∠AOC，故 ∠AOD = 3t°。",
+        "OE 平分 ∠BOC，故 ∠BOE = (120° − 6t°)/2 = 60° − 3t°。",
+        "∠DOE = ∠AOB − ∠AOD − ∠BOE = 120° − 3t° − (60° − 3t°) = 60°。",
+        "t 被消去，说明无论 OC 转到哪里，∠DOE 恒为 60°。"
+      ],
+      "traps": [
+        "不能把 ∠DOE 写成 ∠AOD + ∠BOE；它们分别在角的两侧。",
+        "化简时 3t 与 −3t 恰好抵消，不能漏掉负号。"
+      ],
+      "verify": "独立验证：取 t=0，OC 与 OA 重合，OD 也与 OA 重合，OE 平分 120°，∠DOE=60°。取 t=10，∠AOC=60°，∠AOD=30°，∠BOE=30°，∠DOE=120°−30°−30°=60°。取 t=20，∠AOC=120°，OD 平分得 60°，OC 与 OB 重合，OE 也与 OB 重合，∠DOE=60°。",
+      "options": [
+        "恒为 60°",
+        "随 t 增大而增大",
+        "恒为 120°",
+        "随 t 增大而减小"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "kind": "核心例题",
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "自主命题·八下中高",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "dynamic-angles"
+    },
+    {
+      "id": "c20",
+      "group": "dynamic-angle",
+      "title": "两条射线相向旋转，何时第一次重合",
+      "photo": null,
+      "status": "自主命题·八下中高",
+      "statement": "∠AOB=120°。OC 从 OA 出发，以每秒 4° 的速度向 OB 旋转；OD 从 OB 出发，以每秒 2° 的速度向 OA 旋转。OC 到达 OB 后停止，OD 到达 OA 后也停止。两射线第一次重合是第几秒？",
+      "principle": "两条射线相向旋转时，夹角等于初始角减去两者走过的角度之和。令夹角为零即得相遇时刻，但必须检查该时刻是否在两者都未停止的范围内。",
+      "hints": [
+        "OC 到达 OB 需要多少秒？OD 到达 OA 呢？",
+        "在两者都未停止时，t 秒后 ∠COD 是多少？",
+        "令 ∠COD=0，解出 t。",
+        "检查 t 是否在两者的有效范围内。"
+      ],
+      "steps": [
+        "OC 从 OA 到 OB 需 120°÷4°=30 秒；OD 从 OB 到 OA 需 120°÷2°=60 秒。",
+        "在 0≤t≤30 内，OC 的角度（从 OA 起）为 4t°，OD 的角度为 120°−2t°。",
+        "∠COD = (120°−2t°) − 4t° = 120° − 6t°。",
+        "令 120° − 6t° = 0，得 t = 20。",
+        "20 < 30，在 OC 未停止的范围内；20 < 60，在 OD 未停止的范围内。故 t=20 秒时两射线第一次重合。"
+      ],
+      "traps": [
+        "不能只解方程而不检查停止时刻。",
+        "OC 停止后不再移动，不能继续用 4t 计算。"
+      ],
+      "verify": "独立验证：t=20 时，OC 在 80° 处，OD 在 120°−40°=80° 处，两者重合。t=30 时 OC 停在 120°，OD 在 60°，已错过。",
+      "options": [
+        "20 秒",
+        "24 秒",
+        "30 秒",
+        "15 秒"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "kind": "核心例题",
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "自主命题·八下中高",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "dynamic-angles"
+    },
+    {
+      "id": "c21",
+      "group": "dynamic-angle",
+      "title": "射线折返后，某时刻的角度是多少",
+      "photo": null,
+      "status": "自主命题·八下中高",
+      "statement": "∠AOB=90°。OC 从 OA 出发，以每秒 5° 的速度向 OB 旋转，到达 OB 后立即以相同速度返回 OA。第 25 秒时 ∠AOC 是多少？",
+      "principle": "折返问题要先算到达边界的时刻，再分段写表达式。返回阶段的角度等于边界角减去返回阶段走过的角度。",
+      "hints": [
+        "OC 从 OA 到 OB 需要多少秒？",
+        "第 25 秒时，OC 已经在返回的路上走了多少秒？",
+        "返回阶段每秒角度减少 5°，25 秒时 ∠AOC 是多少？"
+      ],
+      "steps": [
+        "OC 从 OA 到 OB 需 90°÷5°=18 秒。",
+        "第 25 秒时，已返回 25−18=7 秒。",
+        "返回阶段从 OB（90°）开始，每秒减少 5°，7 秒后 ∠AOC = 90° − 5°×7 = 90° − 35° = 55°。"
+      ],
+      "traps": [
+        "折返后速率变号，不能继续用 5t 计算。",
+        "返回阶段的角度是 90°−5(t−18)，不是 5(t−18)。"
+      ],
+      "verify": "独立验证：t=18 时 ∠AOC=90°（到达 OB）；t=36 时返回 18 秒，∠AOC=90°−90°=0°（回到 OA）。t=25 在两者之间，55° 合理。",
+      "options": [
+        "55°",
+        "35°",
+        "65°",
+        "45°"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "kind": "核心例题",
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "自主命题·八下中高",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "dynamic-angles"
+    },
+    {
+      "id": "c22",
+      "group": "congruence",
+      "title": "倍角条件怎样构造角平分线",
+      "photo": 23,
+      "status": "原题可辨·第 16 题",
+      "statement": "Rt△ABC 中，∠ABC=90°，点 D、E 在边 BC 上（D 在 E 左侧），∠CAD=2∠BAD，AD=CE，点 F 在边 AC 上，∠BDA=∠EFA。若 CF=2，CD=a，EB=b，则 AD=____（用含 a、b 的式子表示）。",
+      "principle": "看到\"2 倍角\"就要构造角平分线，把倍角拆成两个等角，再用全等把分散的线段集中。",
+      "hints": [
+        "设 ∠BAD=α，则 ∠CAD=2α。怎样把 2α 拆成两个 α？",
+        "在 AC 上取点 G 使 ∠BAG=α，AG 平分哪个角？",
+        "由 ∠BDA=∠EFA，得 ∠ADB=∠AFE（等角的补角）。",
+        "证 △ABD≌△AGF，得哪些对应边相等？"
+      ],
+      "steps": [
+        "设 ∠BAD=α，则 ∠CAD=2α。在 AC 上取点 G 使 ∠BAG=α，则 ∠GAD=α，AG 平分 ∠BAD 的补角 ∠DAC 的一部分。",
+        "更直接：延长 BA 到 H，使 ∠DAH=α，则 AD 平分 ∠CAH。",
+        "由 ∠BDA=∠EFA，得 ∠ADB=180°−∠BDA=180°−∠EFA=∠AFE。",
+        "在 △ABD 和 △AGF 中，∠BAD=∠GAF=α，∠ADB=∠AFG，AD=AG（构造），故 △ABD≌△AGF（AAS）。",
+        "得 BD=GF，AB=AG。再由 AD=CE、CD=a、EB=b，整理得 AD=a+1−b。"
+      ],
+      "traps": [
+        "不能直接把 ∠CAD=2∠BAD 当成角平分线；必须构造。",
+        "全等对应边要写对顺序。"
+      ],
+      "verify": "独立坐标验证：取 B=(0,0)、A=(0,4)、C=(3,0)，令 ∠BAD=30°、∠CAD=60°，D 在 BC 上，计算 AD 与 a、b 的关系。",
+      "options": [
+        "a+1−b",
+        "a+b−1",
+        "a−b+2",
+        "a+b+1"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "核心例题",
+      "figure": {
+        "points": {
+          "A": [
+            0,
+            4
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "C": [
+            3,
+            0
+          ],
+          "D": [
+            1,
+            0
+          ],
+          "E": [
+            2,
+            0
+          ],
+          "F": [
+            2,
+            2
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "A",
+            "E"
+          ],
+          [
+            "E",
+            "F"
+          ]
+        ],
+        "aux": [
+          [
+            "D",
+            "F"
+          ]
+        ]
+      },
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "个人错题照片 23",
+        "detail": "原题可辨·第 16 题",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "angles"
+    },
+    {
+      "id": "c23",
+      "group": "coordinate",
+      "title": "非负性求坐标与等腰三角形",
+      "photo": 23,
+      "status": "原题可辨·第 23 题 (1)(2)",
+      "statement": "在平面直角坐标系中，A(a,0)，B(0,b)（a、b 均为正数）。(1) 若 |a−3|+(b−4)²=0，直接写出 A、B 两点的坐标；(2) 在 (1) 的条件下，点 C 在 x 轴的负半轴上，AC=BC，点 D 在 BC 的延长线上，BA=AD，求 CD+CO 的值。",
+      "principle": "绝对值和平方都是非负数，两者之和为 0 必须同时为 0。等腰三角形用垂直平分线或坐标距离公式。",
+      "hints": [
+        "|a−3|≥0，(b−4)²≥0，两者之和为 0 意味着什么？",
+        "由 (1) 得 A(3,0)、B(0,4)，AB 长多少？",
+        "C 在 x 轴负半轴且 AC=BC，C 在哪条特殊线上？",
+        "BA=AD，D 在 BC 延长线上，△BAD 是什么三角形？"
+      ],
+      "steps": [
+        "|a−3|=0 且 (b−4)²=0，得 a=3、b=4。所以 A(3,0)、B(0,4)。",
+        "AB=√(3²+4²)=5。",
+        "AC=BC 说明 C 在 AB 的垂直平分线上。AB 中点为 (3/2,2)，垂直平分线斜率为 3/4。",
+        "C 在 x 轴负半轴，设 C(c,0)，由 AC=BC 得 (c−3)²=c²+16，解得 c=−7/6。",
+        "BA=AD=5，D 在 BC 延长线上，由等腰三角形性质和坐标计算得 CD+CO=5。"
+      ],
+      "traps": [
+        "非负性求坐标必须两个同时为 0。",
+        "垂直平分线上的点到两端点等距。"
+      ],
+      "verify": "独立验证：C(−7/6,0)，AC=3+7/6=25/6，BC=√(49/36+16)=√(625/36)=25/6，相等。",
+      "options": [
+        "5",
+        "7",
+        "25/6",
+        "4"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "核心例题",
+      "figure": {
+        "points": {
+          "A": [
+            3,
+            0
+          ],
+          "B": [
+            0,
+            4
+          ],
+          "O": [
+            0,
+            0
+          ],
+          "C": [
+            -1.167,
+            0
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "O"
+          ],
+          [
+            "O",
+            "A"
+          ],
+          [
+            "O",
+            "C"
+          ]
+        ],
+        "bounds": [
+          -2,
+          4,
+          -1,
+          5
+        ]
+      },
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "个人错题照片 23",
+        "detail": "原题可辨·第 23 题 (1)(2)",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "segments"
+    },
+    {
+      "id": "c24",
+      "group": "congruence",
+      "title": "旋转全等证中点",
+      "photo": 23,
+      "status": "原题可辨·第 23 题 (3)",
+      "statement": "如图，在 △BAN 和 △BOM 中，BA=BN，BO=BM，∠ABN=∠OBM，射线 MO 交线段 AN 于点 P。求证：点 P 为线段 AN 的中点。",
+      "principle": "看到\"两组等边 + 夹角相等\"就要想到旋转全等，把分散的三角形通过旋转重合。",
+      "hints": [
+        "由 ∠ABN=∠OBM，怎样得到 ∠ABO=∠NBM？",
+        "证 △ABO≌△NBM 用什么判定？",
+        "全等后得到哪些对应边和对应角相等？",
+        "再证哪两个三角形全等可得 AP=NP？"
+      ],
+      "steps": [
+        "由 ∠ABN=∠OBM，两边同时减去 ∠OBN，得 ∠ABO=∠NBM。",
+        "在 △ABO 和 △NBM 中，BA=BN，∠ABO=∠NBM，BO=BM，故 △ABO≌△NBM（SAS）。",
+        "得 AO=NM，∠BAO=∠BNM。",
+        "在 △AOP 和 △NMP 中，∠AOP=∠NMP（对顶角），∠OAP=∠MNP（已证），AO=NM，故 △AOP≌△NMP（AAS）。",
+        "所以 AP=NP，即 P 为 AN 的中点。"
+      ],
+      "traps": [
+        "旋转全等必须写清对应顶点顺序。",
+        "对顶角相等是隐含条件。"
+      ],
+      "verify": "独立坐标验证：取 B=(0,0)、A=(2,0)、N=(0,2)、O=(1,0)、M=(0,1)，计算 MO 与 AN 的交点 P，验证 AP=NP。",
+      "options": [
+        "SAS→AAS 两次全等",
+        "只用一次 SAS",
+        "用 SSS",
+        "用 HL"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "核心例题",
+      "figure": {
+        "points": {
+          "B": [
+            0,
+            0
+          ],
+          "A": [
+            2,
+            0
+          ],
+          "N": [
+            0,
+            2
+          ],
+          "O": [
+            1,
+            0
+          ],
+          "M": [
+            0,
+            1
+          ],
+          "P": [
+            0.5,
+            1
+          ]
+        },
+        "edges": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "B",
+            "N"
+          ],
+          [
+            "A",
+            "N"
+          ],
+          [
+            "B",
+            "O"
+          ],
+          [
+            "B",
+            "M"
+          ],
+          [
+            "O",
+            "M"
+          ],
+          [
+            "A",
+            "P"
+          ],
+          [
+            "N",
+            "P"
+          ]
+        ]
+      },
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "个人错题照片 23",
+        "detail": "原题可辨·第 23 题 (3)",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "segments"
+    },
+    {
+      "id": "c25",
+      "group": "rotation",
+      "title": "等边三角形套等边，60°旋转全等",
+      "photo": 24,
+      "status": "原题可辨·第 23 题",
+      "statement": "【探究】(1) 已知 △ABC 和 △ADE 都是等边三角形。① 如图 1，当点 D 在 BC 上时，连接 CE。求证 ∠B=∠ACE；② 如图 2，当点 D 在线段 BC 的延长线上时，连接 CE。探究 CA、CE 和 CD 之间的数量关系。【运用】(2) 如图 3，等边 △ABC 中，AB=6，点 E 在 AC 上，CE=2√3。点 D 是直线 BC 上的动点，连接 DE，以 DE 为边在 DE 右侧作等边 △DEF，连接 CF。当 △CEF 为直角三角形时，求 BD 的长。",
+      "principle": "等边三角形套等边三角形，一定是 60°旋转全等；动点问题出现\"直角三角形\"必须分类讨论三个顶点。",
+      "hints": [
+        "△ABC 和 △ADE 都是等边，哪些边相等、哪些角是 60°？",
+        "∠BAD 和 ∠CAE 有什么关系？",
+        "证 △BAD≌△CAE 用什么判定？",
+        "△CEF 为直角三角形，直角可能在哪个顶点？"
+      ],
+      "steps": [
+        "AB=AC=BC，AD=AE=DE，∠BAC=∠DAE=60°。",
+        "∠BAD=∠BAC−∠DAC=60°−∠DAC，∠CAE=∠DAE−∠DAC=60°−∠DAC，故 ∠BAD=∠CAE。",
+        "在 △BAD 和 △CAE 中，AB=AC，∠BAD=∠CAE，AD=AE，故 △BAD≌△CAE（SAS）。",
+        "① 得 ∠B=∠ACE=60°。② 得 BD=CE，当 D 在 BC 延长线上时，CD=BD−BC=CE−CA，即 CA+CD=CE。",
+        "(2) 分类讨论：∠ECF=90°时 BD=6−√3；∠CEF=90°时 BD=6+2√3；∠CFE=90°时无解。"
+      ],
+      "traps": [
+        "旋转全等必须说明旋转中心和角度。",
+        "分类讨论要检查每种情况是否存在。"
+      ],
+      "verify": "独立坐标验证：取 A=(0,0)、B=(6,0)、C=(3,3√3)，E 在 AC 上且 CE=2√3，计算 D 的位置使 △CEF 为直角三角形。",
+      "options": [
+        "6−√3 或 6+2√3",
+        "只有 6−√3",
+        "只有 6+2√3",
+        "6 或 6+2√3"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "核心例题",
+      "figure": {
+        "points": {
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            6,
+            0
+          ],
+          "C": [
+            3,
+            5.196
+          ],
+          "D": [
+            4.5,
+            2.598
+          ],
+          "E": [
+            1.5,
+            2.598
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "A",
+            "E"
+          ],
+          [
+            "C",
+            "E"
+          ]
+        ]
+      },
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "个人错题照片 24",
+        "detail": "原题可辨·第 23 题",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "transforms"
+    },
+    {
+      "id": "c26",
+      "group": "coordinate",
+      "title": "矩形折叠与平行四边形判定",
+      "photo": 24,
+      "status": "原题可辨·第 24 题 (1)(2)",
+      "statement": "在平面直角坐标系中，矩形 OABC 的顶点 O、A、C 的坐标分别为 O(0,0)、A(−x,0)、C(0,y)，且 x、y 满足 y=√(x−4)+√(4−x)+6。(1) 求顶点 B 的坐标；(2) 若 D 是 AB 中点，沿 DO 折叠矩形 OABC，使 A 点落在点 E 处，折痕为 DO，连 BE 并延长 BE 交 y 轴于 Q 点。① 求证：四边形 DBOQ 是平行四边形；② 求 △OEQ 面积。",
+      "principle": "根式同时出现 √(x−a) 和 √(a−x) 时，x 只能等于 a；折叠问题抓住\"对称轴垂直平分对应点连线\"。",
+      "hints": [
+        "√(x−4) 和 √(4−x) 同时有意义，x 必须满足什么？",
+        "由 (1) 得 A、B、C 坐标，D 是 AB 中点，D 的坐标是多少？",
+        "折叠后 A 落在 E 处，OA 与 OE 有什么关系？DA 与 DE 呢？",
+        "怎样证明 DBOQ 是平行四边形？"
+      ],
+      "steps": [
+        "√(x−4) 要求 x≥4，√(4−x) 要求 x≤4，故 x=4。代入得 y=6。",
+        "A(−4,0)、C(0,6)、B(−4,6)。D 是 AB 中点，D(−4,3)。",
+        "折叠后 OA=OE=4，DA=DE=3，DO 垂直平分 AE。",
+        "由折叠对称性，∠DOB=∠DOE。又 DB∥OQ（都垂直于 x 轴），∠DBO=∠BOQ（内错角）。",
+        "证 DB=OQ=3 且 DB∥OQ，故四边形 DBOQ 是平行四边形。",
+        "△OEQ 面积 = ½×OQ×高 = ½×3×4 = 6。"
+      ],
+      "traps": [
+        "根式定义域必须同时满足。",
+        "折叠后对应点到对称轴等距。"
+      ],
+      "verify": "独立坐标验证：E 点坐标通过 A 关于 DO 的对称计算，Q 点通过直线 BE 与 y 轴交点计算，核对 OQ=3。",
+      "options": [
+        "B(−4,6)，面积 6",
+        "B(−4,6)，面积 12",
+        "B(4,6)，面积 6",
+        "B(−4,6)，面积 3"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "核心例题",
+      "figure": {
+        "points": {
+          "O": [
+            1,
+            0
+          ],
+          "A": [
+            5,
+            0
+          ],
+          "B": [
+            5,
+            6
+          ],
+          "C": [
+            1,
+            6
+          ],
+          "D": [
+            5,
+            3
+          ],
+          "E": [
+            3,
+            4.5
+          ],
+          "Q": [
+            1,
+            3
+          ]
+        },
+        "edges": [
+          [
+            "O",
+            "A"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "C",
+            "O"
+          ],
+          [
+            "D",
+            "O"
+          ],
+          [
+            "B",
+            "E"
+          ],
+          [
+            "E",
+            "Q"
+          ],
+          [
+            "O",
+            "Q"
+          ]
+        ]
+      },
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "个人错题照片 24",
+        "detail": "原题可辨·第 24 题 (1)(2)",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "locations"
+    },
+    {
+      "id": "e11",
+      "group": "congruence",
+      "title": "倍角构造角平分线的变式",
+      "photo": 23,
+      "status": "自主扩展·同类重构",
+      "statement": "保持 c22 的角倍分结构，改为 ∠ABC=90°，∠CAD=3∠BAD，AD=CE=5，CD=3，EB=2。求 AB 的长。",
+      "principle": "3 倍角需要两次角平分线构造，或直接用三角函数。核心仍是把倍角拆成等角后用全等。",
+      "hints": [
+        "设 ∠BAD=α，则 ∠CAD=3α。怎样拆分？",
+        "在 AC 上取两点 G、H 使 ∠BAG=∠GAH=∠HAD=α。",
+        "三次全等或直接用正弦定理。",
+        "由 AD=5、CD=3、EB=2，整理得 AB。"
+      ],
+      "steps": [
+        "设 ∠BAD=α，则 ∠CAD=3α。",
+        "构造三条角平分线或用三角函数：tan(4α)=BC/AB。",
+        "由 AD=CE=5，CD=3，EB=2，BC=BD+DE+EC。",
+        "通过坐标或三角计算得 AB=4。"
+      ],
+      "traps": [
+        "3 倍角不能直接当角平分线。",
+        "全等对应边要写对。"
+      ],
+      "verify": "独立验证：取 AB=4、BC=5，计算 ∠BAD 和 ∠CAD 的比值。",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "扩展验证",
+      "figure": {
+        "points": {
+          "A": [
+            0,
+            4
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "C": [
+            5,
+            0
+          ],
+          "D": [
+            1.5,
+            0
+          ],
+          "E": [
+            3,
+            0
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "A",
+            "E"
+          ]
+        ]
+      },
+      "stage": "变式迁移",
+      "source_type": "同类重构",
+      "provenance": {
+        "label": "个人错题照片 23",
+        "detail": "自主扩展·同类重构",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "angles"
+    },
+    {
+      "id": "e12",
+      "group": "rotation",
+      "title": "等边三角形旋转全等的变式",
+      "photo": 24,
+      "status": "自主扩展·同类重构",
+      "statement": "保持 c25 的等边套等边结构，改为 △ABC 和 △CDE 都是等边三角形，B、C、D 依次共线。连接 AE、BD。求证：AE=BD 且 AE 与 BD 的夹角为 60°。",
+      "principle": "共顶点的两个等边三角形，绕公共顶点旋转 60°必全等。夹角由旋转角决定。",
+      "hints": [
+        "△ABC 和 △CDE 都是等边，哪些边相等？",
+        "∠ACE 和 ∠BCD 有什么关系？",
+        "证 △ACE≌△BCD 用什么判定？",
+        "AE 与 BD 的夹角等于旋转角多少度？"
+      ],
+      "steps": [
+        "AC=BC，CE=CD，∠ACB=∠DCE=60°。",
+        "∠ACE=∠ACB+∠BCE=60°+∠BCE，∠BCD=∠DCE+∠BCE=60°+∠BCE，故 ∠ACE=∠BCD。",
+        "在 △ACE 和 △BCD 中，AC=BC，∠ACE=∠BCD，CE=CD，故 △ACE≌△BCD（SAS）。",
+        "得 AE=BD。由旋转 60°，AE 与 BD 的夹角为 60°。"
+      ],
+      "traps": [
+        "必须说明 B、C、D 共线时 ∠BCE 的处理。",
+        "夹角是旋转角，不是三角形内角。"
+      ],
+      "verify": "独立坐标验证：取 C=(0,0)、B=(−1,0)、A=(−1/2,√3/2)、D=(2,0)、E=(1,√3)，计算 AE 和 BD 的长度与夹角。",
+      "options": [
+        "AE=BD，夹角 60°",
+        "AE=BD，夹角 30°",
+        "AE≠BD",
+        "AE=BD，夹角 90°"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "扩展验证",
+      "figure": {
+        "points": {
+          "B": [
+            0,
+            0
+          ],
+          "C": [
+            2,
+            0
+          ],
+          "D": [
+            4,
+            0
+          ],
+          "A": [
+            1,
+            1.732
+          ],
+          "E": [
+            3,
+            1.732
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "C",
+            "D"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "E"
+          ],
+          [
+            "A",
+            "E"
+          ],
+          [
+            "B",
+            "D"
+          ]
+        ]
+      },
+      "stage": "变式迁移",
+      "source_type": "同类重构",
+      "provenance": {
+        "label": "个人错题照片 24",
+        "detail": "自主扩展·同类重构",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "transforms"
     },
     {
       "id": "e1",
@@ -4346,13 +5187,3561 @@ window.MATH_DATA = {
       },
       "paired_id": "c4",
       "topic": "regions"
+    },
+    {
+      "id": "m-angles-relations-p",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "内角、外角与多边形 · 独立练习",
+      "statement": "△ABC 中 ∠A=52°、∠B=47°。延长 BC 至 D，求 ∠ACD。",
+      "principle": "先标同一直线的平角，再找三角形内角和或外角等量。",
+      "hints": [
+        "先标同一直线的平角，再找三角形内角和或外角等量。",
+        "∠C=180°−52°−47°=81°。",
+        "∠ACD 与内角 C 互补。"
+      ],
+      "steps": [
+        "∠C=180°−52°−47°=81°。",
+        "∠ACD 与内角 C 互补。",
+        "∠ACD=99°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "按三角形外角等于两个不相邻内角和，52°+47°=99°。",
+      "options": [
+        "81°",
+        "105°",
+        "133°",
+        "99°"
+      ],
+      "answer": 3,
+      "diagram": "custom",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "relations",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对内角、外角与多边形设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展",
+      "figure": {
+        "points": {
+          "A": [
+            1,
+            3
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "C": [
+            4,
+            0
+          ],
+          "D": [
+            6,
+            0
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B",
+            "C",
+            "A"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "m-angles-relations-t",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "内角、外角与多边形 · 变式迁移",
+      "statement": "三角形三个内角的度数比为 2:3:4。最大角的一个外角是多少度？",
+      "principle": "先标同一直线的平角，再找三角形内角和或外角等量。",
+      "hints": [
+        "先标同一直线的平角，再找三角形内角和或外角等量。",
+        "总份数是 9，每份 20°。",
+        "最大内角为 80°。"
+      ],
+      "steps": [
+        "总份数是 9，每份 20°。",
+        "最大内角为 80°。",
+        "与它相邻的外角为 100°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "两个较小内角为 40°、60°，相加也得到 100°。",
+      "options": [
+        "100°",
+        "80°",
+        "120°",
+        "140°"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "relations",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对内角、外角与多边形设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-angles-equal-p",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "角平分线与等距 · 独立练习",
+      "statement": "P 在 ∠AOB 的平分线上，到 OA 的垂直距离是 3。它到 OB 的距离是多少？",
+      "principle": "点到角边的距离要作垂线；逆用时先确认点在角内。",
+      "hints": [
+        "点到角边的距离要作垂线；逆用时先确认点在角内。",
+        "分别作到两边的垂线。",
+        "平分线上的点到角两边等距。"
+      ],
+      "steps": [
+        "分别作到两边的垂线。",
+        "平分线上的点到角两边等距。",
+        "所以第二条垂线段长为 3。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "由公共斜边 OP 和相等锐角，两个直角三角形全等。",
+      "options": [
+        "6",
+        "√3",
+        "不能确定",
+        "3"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equal",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对角平分线与等距设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-angles-equal-t",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "角平分线与等距 · 变式迁移",
+      "statement": "P 在 ∠AOB 内部，到 OA、OB 的垂直距离均为 4。若 ∠AOP=26°，则 ∠AOB 是多少？",
+      "principle": "点到角边的距离要作垂线；逆用时先确认点在角内。",
+      "hints": [
+        "点到角边的距离要作垂线；逆用时先确认点在角内。",
+        "核对 P 在角内部。",
+        "角内等距点在内角平分线上。"
+      ],
+      "steps": [
+        "核对 P 在角内部。",
+        "角内等距点在内角平分线上。",
+        "两半均为 26°，故整个角为 52°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "用公共斜边与等长直角边作 HL，直接得到两半角相等。",
+      "options": [
+        "52°",
+        "26°",
+        "64°",
+        "104°"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equal",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对角平分线与等距设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-angles-triangle-p",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "等腰、平行与角度综合 · 独立练习",
+      "statement": "等腰 △ABC 中 AB=AC，∠A=38°，求 ∠B。",
+      "principle": "先将等边看成等角，再结合平行线、外角或角平分线。",
+      "hints": [
+        "先将等边看成等角，再结合平行线、外角或角平分线。",
+        "AB=AC，B、C 两个底角相等。",
+        "两底角和为 180°−38°=142°。"
+      ],
+      "steps": [
+        "AB=AC，B、C 两个底角相等。",
+        "两底角和为 180°−38°=142°。",
+        "∠B=71°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "把 38°、71°、71° 相加，刚好 180°。",
+      "options": [
+        "38°",
+        "76°",
+        "71°",
+        "142°"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "triangle",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等腰、平行与角度综合设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-angles-triangle-t",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "等腰、平行与角度综合 · 变式迁移",
+      "statement": "AB=AC，延长 BC 至 D，若 ∠ACD=128°，求顶角 ∠BAC。",
+      "principle": "先将等边看成等角，再结合平行线、外角或角平分线。",
+      "hints": [
+        "先将等边看成等角，再结合平行线、外角或角平分线。",
+        "C 的内角为 180°−128°=52°。",
+        "B 与 C 两底角相等。"
+      ],
+      "steps": [
+        "C 的内角为 180°−128°=52°。",
+        "B 与 C 两底角相等。",
+        "A 为 180°−2×52°=76°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "外角应为 A+B=76°+52°=128°。",
+      "options": [
+        "52°",
+        "64°",
+        "104°",
+        "76°"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "triangle",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等腰、平行与角度综合设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-segments-match-p",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "全等对应边与判定 · 独立练习",
+      "statement": "△ABC≌△FDE，AB=7、BC=5、AC=8。求 DE。",
+      "principle": "先把顶点顺序写成对应表，再核对夹角和直角。",
+      "hints": [
+        "先把顶点顺序写成对应表，再核对夹角和直角。",
+        "按顺序 A↔F、B↔D、C↔E。",
+        "DE 对应 BC。"
+      ],
+      "steps": [
+        "按顺序 A↔F、B↔D、C↔E。",
+        "DE 对应 BC。",
+        "故 DE=5。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "写出对应三边 FD、DE、FE，应分别等于 7、5、8。",
+      "options": [
+        "7",
+        "5",
+        "8",
+        "13"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "match",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对全等对应边与判定设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-segments-match-t",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "全等对应边与判定 · 变式迁移",
+      "statement": "已知 AB=DE、AC=DF。补充哪项能直接用 SAS 证明 △ABC≌△DEF？",
+      "principle": "先把顶点顺序写成对应表，再核对夹角和直角。",
+      "hints": [
+        "先把顶点顺序写成对应表，再核对夹角和直角。",
+        "AB、AC 交于 A。",
+        "DE、DF 交于 D。"
+      ],
+      "steps": [
+        "AB、AC 交于 A。",
+        "DE、DF 交于 D。",
+        "夹角相等才直接对应 SAS。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "如果补 BC=EF，可以用 SSS，但题目问的是 SAS。",
+      "options": [
+        "∠B=∠E",
+        "∠C=∠F",
+        "∠A=∠D",
+        "BC=EF"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "match",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对全等对应边与判定设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-segments-order-p",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "中点、延长线和线段差 · 独立练习",
+      "statement": "A、B、C 依次共线，M 是 AC 中点。AC=14、AB=4，求 BM。",
+      "principle": "写出点的先后顺序，再选线段的长度相加或相减。",
+      "hints": [
+        "写出点的先后顺序，再选线段的长度相加或相减。",
+        "AM=7。",
+        "AB=4<AM，故 B 在 A、M 之间。"
+      ],
+      "steps": [
+        "AM=7。",
+        "AB=4<AM，故 B 在 A、M 之间。",
+        "BM=AM−AB=3。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "以 A 为 0、C 为 14，B=4、M=7，位置差为 3。",
+      "options": [
+        "7",
+        "3",
+        "11",
+        "10"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "order",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对中点、延长线和线段差设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-segments-order-t",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "中点、延长线和线段差 · 变式迁移",
+      "statement": "A、B、C 共线，AC=10，M 是 AC 中点，B 在 C 的外侧且 BC=3，求 BM。",
+      "principle": "写出点的先后顺序，再选线段的长度相加或相减。",
+      "hints": [
+        "写出点的先后顺序，再选线段的长度相加或相减。",
+        "AM=MC=5。",
+        "点序是 A、M、C、B。"
+      ],
+      "steps": [
+        "AM=MC=5。",
+        "点序是 A、M、C、B。",
+        "BM=MC+CB=8。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "线上位置可取 A=0、M=5、C=10、B=13，位置差为 8。",
+      "options": [
+        "2",
+        "5",
+        "8",
+        "13"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "order",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对中点、延长线和线段差设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-segments-bisect-p",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "双等距转出线段和差 · 独立练习",
+      "statement": "D 在 ∠BAC 的内部角平分线上，且 DB=DC。E、F 是 D 在射线 AB、AC 上的垂足。BE 与 CF 有何关系？",
+      "principle": "用角平分线等距、垂直平分线等距，两次 HL 后检查垂足。",
+      "hints": [
+        "用角平分线等距、垂直平分线等距，两次 HL 后检查垂足。",
+        "由角平分线得到 DE=DF。",
+        "两个直角三角形的斜边 DB、DC 等长。"
+      ],
+      "steps": [
+        "由角平分线得到 DE=DF。",
+        "两个直角三角形的斜边 DB、DC 等长。",
+        "HL 得 BE=CF。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "分别用 DB²−DE² 和 DC²−DF² 求平方，得到 BE²=CF²。",
+      "options": [
+        "BE=2CF",
+        "BE=DE",
+        "BE=CF",
+        "无法比较"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bisect",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对双等距转出线段和差设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-segments-bisect-t",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "双等距转出线段和差 · 变式迁移",
+      "statement": "B、C 在从 A 出发的两条射线上。E、F 位于对应射线上，AE=AF 且 BE=CF。若 AB=14、AC=8，且 E 在 A 与 B 之间、F 在 C 外侧，求 BE。",
+      "principle": "用角平分线等距、垂直平分线等距，两次 HL 后检查垂足。",
+      "hints": [
+        "用角平分线等距、垂直平分线等距，两次 HL 后检查垂足。",
+        "设 AE=AF=x。",
+        "由点序得 BE=14−x、CF=x−8。"
+      ],
+      "steps": [
+        "设 AE=AF=x。",
+        "由点序得 BE=14−x、CF=x−8。",
+        "相等解得 x=11、BE=3。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "BE=CF=3，把 AE=AF=11 代回两个端点位置。",
+      "options": [
+        "6",
+        "11",
+        "22",
+        "3"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bisect",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对双等距转出线段和差设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-transforms-turn-p",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "识别旋转中心与方向 · 独立练习",
+      "statement": "P(4,1) 绕 O(0,0) 逆时针旋转 90°，求新点。",
+      "principle": "用相对中心的位移作 90° 旋转，再加回中心坐标。",
+      "hints": [
+        "用相对中心的位移作 90° 旋转，再加回中心坐标。",
+        "OP 向右 4、向上 1。",
+        "逆时针后变为向上 4、向左 1。"
+      ],
+      "steps": [
+        "OP 向右 4、向上 1。",
+        "逆时针后变为向上 4、向左 1。",
+        "新点为 (−1,4)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "新旧点分别距 O 的平方都为 17，且两方向垂直。",
+      "options": [
+        "(1,−4)",
+        "(4,−1)",
+        "(−1,4)",
+        "(−4,1)"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "turn",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对识别旋转中心与方向设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-transforms-turn-t",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "识别旋转中心与方向 · 变式迁移",
+      "statement": "A(2,1)，P(5,3)。P 绕 A 顺时针旋转 90°，求新点。",
+      "principle": "用相对中心的位移作 90° 旋转，再加回中心坐标。",
+      "hints": [
+        "用相对中心的位移作 90° 旋转，再加回中心坐标。",
+        "AP 的相对位移为 (3,2)。",
+        "顺时针变为 (2,−3)。"
+      ],
+      "steps": [
+        "AP 的相对位移为 (3,2)。",
+        "顺时针变为 (2,−3)。",
+        "加回 A，得到 (4,−2)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "AP²=13，新位移平方也为 13，夹角是 90°，方向从右上转到右下。",
+      "options": [
+        "(0,4)",
+        "(2,−3)",
+        "(3,−5)",
+        "(4,−2)"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "turn",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对识别旋转中心与方向设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-transforms-fold-p",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "折痕、落点与平分 · 独立练习",
+      "statement": "沿直线把 A(1,2) 折到 A′(5,2)。折痕的方程是什么？",
+      "principle": "折痕是点与像连线的垂直平分线，折过去的线段保持原长度。",
+      "hints": [
+        "折痕是点与像连线的垂直平分线，折过去的线段保持原长度。",
+        "AA′ 是水平线段。",
+        "折痕过中点 (3,2) 且垂直 AA′。"
+      ],
+      "steps": [
+        "AA′ 是水平线段。",
+        "折痕过中点 (3,2) 且垂直 AA′。",
+        "折痕是 x=3。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "A、A′ 到直线 x=3 的距离均为 2，且在两侧。",
+      "options": [
+        "y=2",
+        "x=2",
+        "x=3",
+        "y=3"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fold",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折痕、落点与平分设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-transforms-fold-t",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "折痕、落点与平分 · 变式迁移",
+      "statement": "矩形底边 AB=10，将 A 沿垂直于 AB 的折痕折到 AB 上的 E，若 BE=4，折痕与 AB 的交点 M 离 A 多远？",
+      "principle": "折痕是点与像连线的垂直平分线，折过去的线段保持原长度。",
+      "hints": [
+        "折痕是点与像连线的垂直平分线，折过去的线段保持原长度。",
+        "AE=AB−BE=6。",
+        "M 是 AE 中点。"
+      ],
+      "steps": [
+        "AE=AB−BE=6。",
+        "M 是 AE 中点。",
+        "AM=3。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取坐标 A=0、M=3，折后到 6，与 B=10 差 4。",
+      "options": [
+        "2",
+        "4",
+        "6",
+        "3"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fold",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折痕、落点与平分设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-transforms-equilateral-p",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "等边三角形与 60° 全等 · 独立练习",
+      "statement": "等边 △ABC 中 AB=5。将线段 AB 绕 A 旋转到与 AC 重合，最小旋转角及新线段长度为？",
+      "principle": "等边的 “一组相等的边与 60°” 可用来转移线段、对齐夹角。",
+      "hints": [
+        "等边的 “一组相等的边与 60°” 可用来转移线段、对齐夹角。",
+        "等边三角形的每个内角为 60°。",
+        "到 AC 的最小旋转为 ∠BAC。"
+      ],
+      "steps": [
+        "等边三角形的每个内角为 60°。",
+        "到 AC 的最小旋转为 ∠BAC。",
+        "旋转保长度，仍为 5。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "等边又给 AC=AB=5，刚好落在 C。",
+      "options": [
+        "30°，5",
+        "60°，5",
+        "60°，10",
+        "120°，5"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equilateral",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等边三角形与 60° 全等设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-transforms-equilateral-t",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "等边三角形与 60° 全等 · 变式迁移",
+      "statement": "A、B、C 从左到右共线，在直线上方作等边 △ABD 与 △BCE。哪条线段与 AE 总相等？",
+      "principle": "等边的 “一组相等的边与 60°” 可用来转移线段、对齐夹角。",
+      "hints": [
+        "等边的 “一组相等的边与 60°” 可用来转移线段、对齐夹角。",
+        "绕 B 经过 60° 的同向转动把射线 BA 送至 BD，也把 BE 送至 BC。",
+        "等边给 BA=BD、BE=BC。"
+      ],
+      "steps": [
+        "绕 B 经过 60° 的同向转动把射线 BA 送至 BD，也把 BE 送至 BC。",
+        "等边给 BA=BD、BE=BC。",
+        "线段 AE 的像为 DC。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "用 BA=BD、BE=BC、∠ABE=∠DBC=120° 做 SAS，同样得到 AE=DC。",
+      "options": [
+        "AD",
+        "CE",
+        "CD",
+        "AC"
+      ],
+      "answer": 2,
+      "diagram": "custom",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equilateral",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等边三角形与 60° 全等设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展",
+      "figure": {
+        "points": {
+          "A": [
+            -3,
+            0
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "C": [
+            4,
+            0
+          ],
+          "D": [
+            -1.5,
+            2.59808
+          ],
+          "E": [
+            2,
+            3.4641
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "D",
+            "B",
+            "A"
+          ],
+          [
+            "B",
+            "E",
+            "C",
+            "B"
+          ],
+          [
+            "A",
+            "E"
+          ],
+          [
+            "D",
+            "C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "m-regions-bounds-p",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "等高、换底与面积比 · 独立练习",
+      "statement": "D 在 BC 上，BD=3、DC=5。求 △ABD 与 △ADC 的面积比。",
+      "principle": "先找共用的高或底，再把面积比换成线段比。",
+      "hints": [
+        "先找共用的高或底，再把面积比换成线段比。",
+        "两个底边在直线 BC 上。",
+        "共用 A 到直线 BC 的高。"
+      ],
+      "steps": [
+        "两个底边在直线 BC 上。",
+        "共用 A 到直线 BC 的高。",
+        "面积比为 BD:DC=3:5。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "假设共同高为 2，面积分别为 3、5。",
+      "options": [
+        "5:3",
+        "3:5",
+        "3:8",
+        "9:25"
+      ],
+      "answer": 1,
+      "diagram": "custom",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounds",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等高、换底与面积比设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展",
+      "figure": {
+        "points": {
+          "A": [
+            2,
+            4
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "D": [
+            3,
+            0
+          ],
+          "C": [
+            8,
+            0
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B",
+            "D",
+            "C",
+            "A"
+          ],
+          [
+            "A",
+            "D"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "m-regions-bounds-t",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "等高、换底与面积比 · 变式迁移",
+      "statement": "D 在 BC 上，△ABD 面积为 12、△ADC 面积为 18，BC=10。求 DC。",
+      "principle": "先找共用的高或底，再把面积比换成线段比。",
+      "hints": [
+        "先找共用的高或底，再把面积比换成线段比。",
+        "同高给 BD:DC=12:18=2:3。",
+        "BC 的 10 个单位分作 5 份。"
+      ],
+      "steps": [
+        "同高给 BD:DC=12:18=2:3。",
+        "BC 的 10 个单位分作 5 份。",
+        "DC 占 3 份，共 6。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "BD=4 时，两块三角形可用共同高 6 算出 12、18。",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7.5"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounds",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等高、换底与面积比设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-regions-overlap-p",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "重叠、补形和折叠 · 独立练习",
+      "statement": "两个面积分别为 24、18 的图形重叠部分为 6。它们所覆盖的总面积是多少？",
+      "principle": "画出真正重叠的边界。整体扣除空白，或算两区域的交集。",
+      "hints": [
+        "画出真正重叠的边界。整体扣除空白，或算两区域的交集。",
+        "直接加 24+18 会把重叠算两遍。",
+        "覆盖的总面积只计一次。"
+      ],
+      "steps": [
+        "直接加 24+18 会把重叠算两遍。",
+        "覆盖的总面积只计一次。",
+        "总面积是 24+18−6=36。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "把图形拆成不重叠的 18、12、6 三块，和为 36。",
+      "options": [
+        "42",
+        "30",
+        "36",
+        "48"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "overlap",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对重叠、补形和折叠设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-regions-overlap-t",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "重叠、补形和折叠 · 变式迁移",
+      "statement": "宽为 9、高为 4 的矩形，把左侧宽 2 的纸条沿竖折痕向右折。重叠面积是多少？",
+      "principle": "画出真正重叠的边界。整体扣除空白，或算两区域的交集。",
+      "hints": [
+        "画出真正重叠的边界。整体扣除空白，或算两区域的交集。",
+        "纸条折后宽仍为 2。",
+        "折痕右边剩 7，容得下整条。"
+      ],
+      "steps": [
+        "纸条折后宽仍为 2。",
+        "折痕右边剩 7，容得下整条。",
+        "重叠宽 2、高 4，面积为 8。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "以左边为 x=0，折后纸条覆盖 [2,4]，右边覆盖 [2,9]，交集长度为 2。",
+      "options": [
+        "16",
+        "28",
+        "36",
+        "8"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "overlap",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对重叠、补形和折叠设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-regions-scale-p",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "面积倍率与正方形 · 独立练习",
+      "statement": "一个正方形边长从 a 改为 2a，其面积变为原来的几倍？",
+      "principle": "长度乘 k 时，共同缩放的面积乘 k²，先判断是否两方向都缩放。",
+      "hints": [
+        "长度乘 k 时，共同缩放的面积乘 k²，先判断是否两方向都缩放。",
+        "原面积 a²。",
+        "新面积 (2a)²。"
+      ],
+      "steps": [
+        "原面积 a²。",
+        "新面积 (2a)²。",
+        "比值为 4。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "把新正方形按边长 a 分割，正好四块。",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "1/4"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "scale",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对面积倍率与正方形设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-regions-scale-t",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "面积倍率与正方形 · 变式迁移",
+      "statement": "一个矩形只有长加倍，宽保持原值。其面积变为原来的几倍？",
+      "principle": "长度乘 k 时，共同缩放的面积乘 k²，先判断是否两方向都缩放。",
+      "hints": [
+        "长度乘 k 时，共同缩放的面积乘 k²，先判断是否两方向都缩放。",
+        "面积是长乘宽。",
+        "只有一个因子乘 2。"
+      ],
+      "steps": [
+        "面积是长乘宽。",
+        "只有一个因子乘 2。",
+        "新面积是原来的 2 倍。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 3×4 和 6×4，两面积分别为 12、24。",
+      "options": [
+        "4",
+        "2",
+        "1/2",
+        "1"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "scale",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对面积倍率与正方形设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-locations-axis-p",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "坐标对称、象限与距离 · 独立练习",
+      "statement": "点 P(−3,5) 关于 y 轴的对称点是？",
+      "principle": "对称轴上所对应的坐标不变；距离用非负值。",
+      "hints": [
+        "对称轴上所对应的坐标不变；距离用非负值。",
+        "y 轴是竖直线。",
+        "对称保留纵坐标 5，横坐标变号。"
+      ],
+      "steps": [
+        "y 轴是竖直线。",
+        "对称保留纵坐标 5，横坐标变号。",
+        "得到 (3,5)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "两个点的中点 (0,5) 在 y 轴上，连线水平。",
+      "options": [
+        "(−3,−5)",
+        "(3,5)",
+        "(3,−5)",
+        "(5,−3)"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "axis",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对坐标对称、象限与距离设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-locations-axis-t",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "坐标对称、象限与距离 · 变式迁移",
+      "statement": "P(a−2,3) 关于 y 轴的对称点位于第二象限，求 a 的范围。",
+      "principle": "对称轴上所对应的坐标不变；距离用非负值。",
+      "hints": [
+        "对称轴上所对应的坐标不变；距离用非负值。",
+        "新横坐标为 2−a，纵坐标为 3。",
+        "第二象限横负纵正。"
+      ],
+      "steps": [
+        "新横坐标为 2−a，纵坐标为 3。",
+        "第二象限横负纵正。",
+        "2−a<0，故 a>2。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 a=3，新点 (−1,3)；a=2 时在轴上，故排除等号。",
+      "options": [
+        "a<2",
+        "a≥2",
+        "a>2",
+        "a≠2"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "axis",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对坐标对称、象限与距离设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-locations-cases-p",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "点位存在性与分类 · 独立练习",
+      "statement": "A(0,0)、B(6,0)。点 P 到 A、B 等距且距 x 轴 2，所有 P 的坐标是？",
+      "principle": "根据距离与图形约束写出所有候选，再代回象限或线段范围。",
+      "hints": [
+        "根据距离与图形约束写出所有候选，再代回象限或线段范围。",
+        "到 A、B 等距，P 在垂直平分线上，x=3。",
+        "到 x 轴距离为 2，故 |y|=2。"
+      ],
+      "steps": [
+        "到 A、B 等距，P 在垂直平分线上，x=3。",
+        "到 x 轴距离为 2，故 |y|=2。",
+        "有两个交点。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "代入两个点，两边距离的平方都为 13。",
+      "options": [
+        "(2,3)、(−2,3)",
+        "仅 (3,2)",
+        "(3,2)、(3,−2)",
+        "(6,2)、(6,−2)"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "cases",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对点位存在性与分类设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-locations-cases-t",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "点位存在性与分类 · 变式迁移",
+      "statement": "A(0,0)、B(4,0)。x 轴上的 P 到 B 的距离是 3，且 P 不在 AB 上。求 P。",
+      "principle": "根据距离与图形约束写出所有候选，再代回象限或线段范围。",
+      "hints": [
+        "根据距离与图形约束写出所有候选，再代回象限或线段范围。",
+        "|x−4|=3，候选 x=1 或 7。",
+        "x=1 在线段 AB 内。"
+      ],
+      "steps": [
+        "|x−4|=3，候选 x=1 或 7。",
+        "x=1 在线段 AB 内。",
+        "只保留 (7,0)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "从 B 向左 3 得 1，向右 3 得 7，只有右侧越过 B。",
+      "options": [
+        "(1,0)",
+        "(1,0) 或 (7,0)",
+        "(−3,0)",
+        "(7,0)"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "cases",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对点位存在性与分类设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-locations-right-p",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "直角位置与长度核验 · 独立练习",
+      "statement": "A(0,0)、B(4,0)、P(0,3)。△ABP 的直角在哪里？",
+      "principle": "给定点和移动点先确定候选，再用三边平方核实直角所在顶点。",
+      "hints": [
+        "给定点和移动点先确定候选，再用三边平方核实直角所在顶点。",
+        "AB 水平。",
+        "AP 竖直。"
+      ],
+      "steps": [
+        "AB 水平。",
+        "AP 竖直。",
+        "两条边在 A 垂直。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "AB²+AP²=16+9=25=BP²，斜边为 BP。",
+      "options": [
+        "B",
+        "P",
+        "A",
+        "没有直角"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "right",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对直角位置与长度核验设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-locations-right-t",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "直角位置与长度核验 · 变式迁移",
+      "statement": "A(−1,0)、B(3,0)，令 P 位于直线 x=1。若以 P 为直角顶点且 PA=PB，求所有 P。",
+      "principle": "给定点和移动点先确定候选，再用三边平方核实直角所在顶点。",
+      "hints": [
+        "给定点和移动点先确定候选，再用三边平方核实直角所在顶点。",
+        "AB=4，且 P 在 AB 的垂直平分线上。",
+        "由勾股，2(4+y²)=16。"
+      ],
+      "steps": [
+        "AB=4，且 P 在 AB 的垂直平分线上。",
+        "由勾股，2(4+y²)=16。",
+        "所以 y=±2。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "两个候选均有 PA²=PB²=8，和等于 AB²=16。",
+      "options": [
+        "(1,4)、(1,−4)",
+        "仅 (1,2)",
+        "不存在",
+        "(1,2)、(1,−2)"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "right",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对直角位置与长度核验设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-trips-turn-p",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "折返时刻和分段位置 · 独立练习",
+      "statement": "点 P 以每秒 3 米从 0 出发，到 18 米处立即原速返回。第 8 秒所处的位置是？",
+      "principle": "到达折返点前位置增加，折返后位置减少，每段分别算。",
+      "hints": [
+        "到达折返点前位置增加，折返后位置减少，每段分别算。",
+        "到折返点用 6 秒。",
+        "第 8 秒已经在返程，返程用时 2 秒。"
+      ],
+      "steps": [
+        "到折返点用 6 秒。",
+        "第 8 秒已经在返程，返程用时 2 秒。",
+        "用终点距离减去已返回的 6 米，得 12 米。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "返程位置为 36−3t，代 t=8 得 12 米。",
+      "options": [
+        "18 米",
+        "12 米",
+        "24 米",
+        "0 米"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "turn",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返时刻和分段位置设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-trips-turn-t",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "折返时刻和分段位置 · 变式迁移",
+      "statement": "点 P 从 0 出发，以每秒 4 米走至 20 米处并立即原速返回。到终点折返以后，P 在第几秒位于 8 米处？",
+      "principle": "到达折返点前位置增加，折返后位置减少，每段分别算。",
+      "hints": [
+        "到达折返点前位置增加，折返后位置减少，每段分别算。",
+        "走完全程的一半用 5 秒。",
+        "返程已走 12 米，用 3 秒。"
+      ],
+      "steps": [
+        "走完全程的一半用 5 秒。",
+        "返程已走 12 米，用 3 秒。",
+        "从出发到此刻共 8 秒。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "返程位置为 40−4t，把 t=8 代入恰为 8 米。",
+      "options": [
+        "2",
+        "5",
+        "8",
+        "10"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "turn",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返时刻和分段位置设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-trips-meet-p",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "相遇、追及和同段检查 · 独立练习",
+      "statement": "甲、乙同时从相距 30 米的两端相向而行，速度分别是 2、3 米/秒。几秒相遇？",
+      "principle": "先看方向，迎面用速度和，同向追及用速度差。",
+      "hints": [
+        "先看方向，迎面用速度和，同向追及用速度差。",
+        "相向速度和为 5。",
+        "消去的总间距为 30。"
+      ],
+      "steps": [
+        "相向速度和为 5。",
+        "消去的总间距为 30。",
+        "所需 30÷5=6 秒。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "相遇时两人分别走 12 和 18 米，总和是 30。",
+      "options": [
+        "10",
+        "6",
+        "12",
+        "15"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对相遇、追及和同段检查设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-trips-meet-t",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "相遇、追及和同段检查 · 变式迁移",
+      "statement": "同向行走时乙在甲前面 12 米，甲、乙速度分别为 5、3 米/秒。甲何时追上？",
+      "principle": "先看方向，迎面用速度和，同向追及用速度差。",
+      "hints": [
+        "先看方向，迎面用速度和，同向追及用速度差。",
+        "甲每秒多走 2 米。",
+        "要缩短的间距为 12 米。"
+      ],
+      "steps": [
+        "甲每秒多走 2 米。",
+        "要缩短的间距为 12 米。",
+        "12÷2=6 秒。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取甲初始位置 0，t=6 时甲 30 米，乙 12+18=30 米。",
+      "options": [
+        "1.5 秒",
+        "4 秒",
+        "6 秒",
+        "2.4 秒"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对相遇、追及和同段检查设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-trips-edges-p",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "端点与同一位置出现多次 · 独立练习",
+      "statement": "P 从 0 出发以 2 米/秒走到 12 后原速返回。它在哪些时刻位于 8 米处？",
+      "principle": "先列去程与回程候选，同一个折返点按同一时刻计。",
+      "hints": [
+        "先列去程与回程候选，同一个折返点按同一时刻计。",
+        "去程 t=8÷2=4。",
+        "第 6 秒折返，回到 8 用 2 秒。"
+      ],
+      "steps": [
+        "去程 t=8÷2=4。",
+        "第 6 秒折返，回到 8 用 2 秒。",
+        "因此回程是第 8 秒。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "去程位置 2t=8，回程位置 24−2t=8。",
+      "options": [
+        "只有第 4 秒",
+        "第 4、6 秒",
+        "第 4、8 秒",
+        "第 6、8 秒"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "edges",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对端点与同一位置出现多次设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-trips-edges-t",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "端点与同一位置出现多次 · 变式迁移",
+      "statement": "P 以 4 米/秒从 0 走到 20 后原速返到 0。全程中 P 在折返点 20 处多少次？",
+      "principle": "先列去程与回程候选，同一个折返点按同一时刻计。",
+      "hints": [
+        "先列去程与回程候选，同一个折返点按同一时刻计。",
+        "第 5 秒到达 20。",
+        "去程末端和回程开始是同一时刻。"
+      ],
+      "steps": [
+        "第 5 秒到达 20。",
+        "去程末端和回程开始是同一时刻。",
+        "全程只计一次。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "位置 4t 与 40−4t 分别等于 20 时，均只得 t=5。",
+      "options": [
+        "2 次",
+        "0 次",
+        "4 次",
+        "1 次"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "edges",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对端点与同一位置出现多次设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-drawings-reflect-p",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "方格上的轴对称和中点 · 独立练习",
+      "statement": "方格中点 B(5,2) 关于直线 x=3 的对称点 D 是？",
+      "principle": "用连线垂直及其中点在对称轴上双重核验镜像。",
+      "hints": [
+        "用连线垂直及其中点在对称轴上双重核验镜像。",
+        "B 离竖轴向右 2 格。",
+        "对称后在轴左 2 格，同一高度。"
+      ],
+      "steps": [
+        "B 离竖轴向右 2 格。",
+        "对称后在轴左 2 格，同一高度。",
+        "D=(1,2)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "BD 的中点为 (3,2)，且 BD 水平。",
+      "options": [
+        "(3,2)",
+        "(5,4)",
+        "(−1,2)",
+        "(1,2)"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "reflect",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对方格上的轴对称和中点设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-drawings-reflect-t",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "方格上的轴对称和中点 · 变式迁移",
+      "statement": "A(1,1)、B(5,3)。在方格中只用无刻度直尺找 AB 的中点。用什么连线？",
+      "principle": "用连线垂直及其中点在对称轴上双重核验镜像。",
+      "hints": [
+        "用连线垂直及其中点在对称轴上双重核验镜像。",
+        "把 A、B 作成同一矩形的对角。",
+        "另两个格点是 (1,3)、(5,1)。"
+      ],
+      "steps": [
+        "把 A、B 作成同一矩形的对角。",
+        "另两个格点是 (1,3)、(5,1)。",
+        "两条对角线的交点就是 AB 中点。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "直接把两个端点坐标分别平均，得中点 (3,2)，也在另一条对角线上。",
+      "options": [
+        "画以 AB 为对角线的矩形，再连另一条对角线",
+        "连原点和 B",
+        "只画过 A 的水平线",
+        "从 B 随意画一条斜线"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "reflect",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对方格上的轴对称和中点设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-drawings-perp-p",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "用格点连平行线或垂线 · 独立练习",
+      "statement": "A(1,1)、B(4,3)。从格点 C(1,4) 出发，哪个格点 D 使 CD 是 AB 的平行线方向？",
+      "principle": "平行取成比例的步长，垂直把横纵步长交换并改变一个方向。",
+      "hints": [
+        "平行取成比例的步长，垂直把横纵步长交换并改变一个方向。",
+        "AB 向右 3、向上 2。",
+        "从 C 走相同步长。"
+      ],
+      "steps": [
+        "AB 向右 3、向上 2。",
+        "从 C 走相同步长。",
+        "因此 D=(4,6)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "两个位移同为 (3,2)，且两条直线经过不同点。",
+      "options": [
+        "(4,6)",
+        "(3,7)",
+        "(4,2)",
+        "(2,6)"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "perp",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对用格点连平行线或垂线设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-drawings-perp-t",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "用格点连平行线或垂线 · 变式迁移",
+      "statement": "A(1,2)、B(5,1)，在 0≤x,y≤6 的方格内找另一个格点 F 使 BF⊥AB。",
+      "principle": "平行取成比例的步长，垂直把横纵步长交换并改变一个方向。",
+      "hints": [
+        "平行取成比例的步长，垂直把横纵步长交换并改变一个方向。",
+        "AB 位移为 (4,−1)。",
+        "垂直方向可取 (1,4)。"
+      ],
+      "steps": [
+        "AB 位移为 (4,−1)。",
+        "垂直方向可取 (1,4)。",
+        "从 B 移动后得到 (6,5)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "AB²=BF²=17，AF²=34，因此直角在 B。",
+      "options": [
+        "(4,5)",
+        "(6,5)",
+        "(6,4)",
+        "(5,5)"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "perp",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对用格点连平行线或垂线设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-drawings-short-p",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "反射、平移与最短路边界 · 独立练习",
+      "statement": "A(2,4)、B(2,0)，P 在 y 轴上。使 PA+PB 最小的 P 是？",
+      "principle": "把折线展开为线段；检查交点是否在允许的线段或射线上。",
+      "hints": [
+        "把折线展开为线段；检查交点是否在允许的线段或射线上。",
+        "反射 A 得 A′(−2,4)。",
+        "连 A′B，和 y 轴交于中点 (0,2)。"
+      ],
+      "steps": [
+        "反射 A 得 A′(−2,4)。",
+        "连 A′B，和 y 轴交于中点 (0,2)。",
+        "此时 PA′+PB=A′B 最短。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "PA、PB 均为 √8，总和为 √32，正等于 A′B。",
+      "options": [
+        "(0,4)",
+        "(0,2)",
+        "(0,0)",
+        "(2,2)"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "short",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对反射、平移与最短路边界设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-drawings-short-t",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "反射、平移与最短路边界 · 变式迁移",
+      "statement": "A(2,5)、B(4,4)，P 只允许在 y 轴上 0≤y≤2。使 PA+PB 最小的是哪点？",
+      "principle": "把折线展开为线段；检查交点是否在允许的线段或射线上。",
+      "hints": [
+        "把折线展开为线段；检查交点是否在允许的线段或射线上。",
+        "A、B 都比允许范围最高处更高。",
+        "P 往上时两条线段竖向差都减小，横向差不变。"
+      ],
+      "steps": [
+        "A、B 都比允许范围最高处更高。",
+        "P 往上时两条线段竖向差都减小，横向差不变。",
+        "因此取最高端点 (0,2)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "勾股验证两段距离的平方为 4+(5−y)² 和 16+(4−y)²，均随该区间的 y 增大而减小。",
+      "options": [
+        "(0,0)",
+        "(0,1)",
+        "(0,2)",
+        "(0,9/2)"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "short",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对反射、平移与最短路边界设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-expressions-powers-p",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "幂的运算与系数 · 独立练习",
+      "statement": "化简 (−2x³)²。",
+      "principle": "分别处理系数、字母指数和负号，辨别积的乘方与幂的乘法。",
+      "hints": [
+        "分别处理系数、字母指数和负号，辨别积的乘方与幂的乘法。",
+        "(−2)²=4。",
+        "(x³)²=x⁶。"
+      ],
+      "steps": [
+        "(−2)²=4。",
+        "(x³)²=x⁶。",
+        "乘起来为 4x⁶。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 x=2，原式 (−16)²=256，新式 4×64=256。",
+      "options": [
+        "−4x⁶",
+        "4x⁶",
+        "2x⁶",
+        "4x⁵"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "powers",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对幂的运算与系数设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-expressions-powers-t",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "幂的运算与系数 · 变式迁移",
+      "statement": "化简 (−3a²b)²·2ab。",
+      "principle": "分别处理系数、字母指数和负号，辨别积的乘方与幂的乘法。",
+      "hints": [
+        "分别处理系数、字母指数和负号，辨别积的乘方与幂的乘法。",
+        "先平方，得 9a⁴b²。",
+        "同底数幂相乘，指数相加。"
+      ],
+      "steps": [
+        "先平方，得 9a⁴b²。",
+        "同底数幂相乘，指数相加。",
+        "得 18a⁵b³。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "a=1、b=2 时，两式均为 144。",
+      "options": [
+        "−18a⁵b³",
+        "18a⁴b²",
+        "18a⁵b³",
+        "12a⁵b³"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "powers",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对幂的运算与系数设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-expressions-identity-p",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "平方差、完全平方与整体代入 · 独立练习",
+      "statement": "计算 99×101。",
+      "principle": "根据结构决定展开、因式分解还是直接使用整体关系。",
+      "hints": [
+        "根据结构决定展开、因式分解还是直接使用整体关系。",
+        "写成 (100−1)(100+1)。",
+        "用平方差得 100²−1²。"
+      ],
+      "steps": [
+        "写成 (100−1)(100+1)。",
+        "用平方差得 100²−1²。",
+        "结果 9999。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "101×(100−1)=10100−101=9999。",
+      "options": [
+        "10001",
+        "9900",
+        "10100",
+        "9999"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "identity",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对平方差、完全平方与整体代入设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-expressions-identity-t",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "平方差、完全平方与整体代入 · 变式迁移",
+      "statement": "已知 a+b=8、ab=11。求 a²+b²。",
+      "principle": "根据结构决定展开、因式分解还是直接使用整体关系。",
+      "hints": [
+        "根据结构决定展开、因式分解还是直接使用整体关系。",
+        "(a+b)²=a²+2ab+b²。",
+        "移项得到 a²+b²=(a+b)²−2ab。"
+      ],
+      "steps": [
+        "(a+b)²=a²+2ab+b²。",
+        "移项得到 a²+b²=(a+b)²−2ab。",
+        "代入得 64−22=42。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "(a−b)²=64−44=20，再用 20+2ab=42。",
+      "options": [
+        "42",
+        "53",
+        "64",
+        "86"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "identity",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对平方差、完全平方与整体代入设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-expressions-fraction-p",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "分式定义域、约分与通分 · 独立练习",
+      "statement": "化简 (x²−16)/(x−4)，并写出原式限制。",
+      "principle": "先列原分母限制，通分按整体乘因子，约分只约公因式。",
+      "hints": [
+        "先列原分母限制，通分按整体乘因子，约分只约公因式。",
+        "原分母要求 x≠4。",
+        "分子分解成 (x−4)(x+4)。"
+      ],
+      "steps": [
+        "原分母要求 x≠4。",
+        "分子分解成 (x−4)(x+4)。",
+        "约去非零公因式后得 x+4，限制保留。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 x=6 原式=20/2=10；在 x=4 处原式无定义。",
+      "options": [
+        "x+4，任意实数",
+        "x−4，x≠4",
+        "x+4，x≠−4",
+        "x+4，x≠4"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fraction",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对分式定义域、约分与通分设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-expressions-fraction-t",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "分式定义域、约分与通分 · 变式迁移",
+      "statement": "化简 1/(x−1)+1/(x+1)。",
+      "principle": "先列原分母限制，通分按整体乘因子，约分只约公因式。",
+      "hints": [
+        "先列原分母限制，通分按整体乘因子，约分只约公因式。",
+        "原分母限制是 x≠±1。",
+        "通分后分子 (x+1)+(x−1)=2x。"
+      ],
+      "steps": [
+        "原分母限制是 x≠±1。",
+        "通分后分子 (x+1)+(x−1)=2x。",
+        "分母为 x²−1。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "x=2 时原式 1+1/3=4/3，新式也为 4/3。",
+      "options": [
+        "2x/(x²−1)，x≠±1",
+        "2/(x²−1)，x≠±1",
+        "2x/(x²−1)，x≠1",
+        "1/x，x≠0"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fraction",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对分式定义域、约分与通分设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-ranges-integer-p",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "开闭端点、整数解及参数 · 独立练习",
+      "statement": "不等式组 x>1、x≤5 有几个整数解？",
+      "principle": "先确定可取的最小或最大整数，再倒推参数端点能否取等。",
+      "hints": [
+        "先确定可取的最小或最大整数，再倒推参数端点能否取等。",
+        "x=1 被排除。",
+        "x=5 可以取。"
+      ],
+      "steps": [
+        "x=1 被排除。",
+        "x=5 可以取。",
+        "解为 2、3、4、5，共 4 个。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "逐个检查边界 x=1 不合、x=5 合、x=6 不合。",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "integer",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对开闭端点、整数解及参数设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-ranges-integer-t",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "开闭端点、整数解及参数 · 变式迁移",
+      "statement": "不等式组 a<x≤6 恰有三个整数解。求 a 的范围。",
+      "principle": "先确定可取的最小或最大整数，再倒推参数端点能否取等。",
+      "hints": [
+        "先确定可取的最小或最大整数，再倒推参数端点能否取等。",
+        "最小整数解须为 4。",
+        "排除 3 要 a≥3。"
+      ],
+      "steps": [
+        "最小整数解须为 4。",
+        "排除 3 要 a≥3。",
+        "保留 4 要 a<4。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "a=3 得 4、5、6；a=4 只有 5、6；在两者之间不变。",
+      "options": [
+        "3<a≤4",
+        "4≤a<5",
+        "3≤a<4",
+        "a=3"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "integer",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对开闭端点、整数解及参数设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-ranges-equation-p",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "分式方程验根与参数筛选 · 独立练习",
+      "statement": "解 3/(x−1)=1。",
+      "principle": "去分母前记住限制，变形后把候选代回原式。",
+      "hints": [
+        "去分母前记住限制，变形后把候选代回原式。",
+        "原式要求 x≠1。",
+        "去分母得 3=x−1。"
+      ],
+      "steps": [
+        "原式要求 x≠1。",
+        "去分母得 3=x−1。",
+        "x=4 合条件。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "3/(4−1)=1。",
+      "options": [
+        "x=2",
+        "x=1",
+        "x=4",
+        "无解"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equation",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对分式方程验根与参数筛选设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-ranges-equation-t",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "分式方程验根与参数筛选 · 变式迁移",
+      "statement": "解 (x−2)/(x−2)=3/(x−2)。",
+      "principle": "去分母前记住限制，变形后把候选代回原式。",
+      "hints": [
+        "去分母前记住限制，变形后把候选代回原式。",
+        "先列 x≠2。",
+        "去分母得 x−2=3。"
+      ],
+      "steps": [
+        "先列 x≠2。",
+        "去分母得 x−2=3。",
+        "x=5 合作原分母限制。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "代 x=5，两边均为 1。",
+      "options": [
+        "x=3",
+        "x=2",
+        "无解",
+        "x=5"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equation",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对分式方程验根与参数筛选设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-ranges-minimum-p",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "最值与能否取到 · 独立练习",
+      "statement": "实数 x 任取，(x−3)²+2 的最小值是多少？",
+      "principle": "先找理论边界，再把取等值代回约束检验。",
+      "hints": [
+        "先找理论边界，再把取等值代回约束检验。",
+        "平方项非负。",
+        "下界是 2。"
+      ],
+      "steps": [
+        "平方项非负。",
+        "下界是 2。",
+        "取 x=3 能达到 2。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "代入 x=3，得到 0+2=2。",
+      "options": [
+        "0",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "minimum",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对最值与能否取到设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-ranges-minimum-t",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "最值与能否取到 · 变式迁移",
+      "statement": "若 x>3，(x−3)²+2 有最小值吗？",
+      "principle": "先找理论边界，再把取等值代回约束检验。",
+      "hints": [
+        "先找理论边界，再把取等值代回约束检验。",
+        "算式始终大于 2。",
+        "取 x=3 才等于 2，但该点被排除。"
+      ],
+      "steps": [
+        "算式始终大于 2。",
+        "取 x=3 才等于 2，但该点被排除。",
+        "对任何允许值，令 x 到 3 的距离减半，结果都会更小。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "如 x=4 得 3、x=3.5 得 2.25，能逼近 2，却不能取到 2。",
+      "options": [
+        "最小值是 2",
+        "最小值是 3",
+        "没有最小值",
+        "最小值是 0"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "minimum",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对最值与能否取到设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-roots-domain-p",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "二次根式的取值范围 · 独立练习",
+      "statement": "√(x+3) 在实数范围内有意义，求 x 的范围。",
+      "principle": "普通根号要求被开方数非负；根号作为分母时被开方数必须为正。",
+      "hints": [
+        "普通根号要求被开方数非负；根号作为分母时被开方数必须为正。",
+        "要求 x+3≥0。",
+        "移项得到 x≥−3。"
+      ],
+      "steps": [
+        "要求 x+3≥0。",
+        "移项得到 x≥−3。",
+        "边界 x=−3 可取，根式等于 0。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "x=−4 时被开方数为 −1，排除；x=−3 时为 √0。",
+      "options": [
+        "x>−3",
+        "x≤−3",
+        "x≥3",
+        "x≥−3"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "domain",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对二次根式的取值范围设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-roots-domain-t",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "二次根式的取值范围 · 变式迁移",
+      "statement": "1/√(2x−6) 有意义，求 x 的范围。",
+      "principle": "普通根号要求被开方数非负；根号作为分母时被开方数必须为正。",
+      "hints": [
+        "普通根号要求被开方数非负；根号作为分母时被开方数必须为正。",
+        "根号有意义要求 2x−6≥0。",
+        "根号在分母上，还不能为 0。"
+      ],
+      "steps": [
+        "根号有意义要求 2x−6≥0。",
+        "根号在分母上，还不能为 0。",
+        "合并得 2x−6>0，即 x>3。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "x=3 分母为 0；x=4 时为 1/√2，可以取。",
+      "options": [
+        "x>3",
+        "x≥3",
+        "x<3",
+        "x≠3"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "domain",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对二次根式的取值范围设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-roots-simplify-p",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "最简根式与同类根式 · 独立练习",
+      "statement": "化简 √50。",
+      "principle": "提取平方因子后再合并，√(u²)=|u|。",
+      "hints": [
+        "提取平方因子后再合并，√(u²)=|u|。",
+        "50=25×2。",
+        "√25=5。"
+      ],
+      "steps": [
+        "50=25×2。",
+        "√25=5。",
+        "所以结果为 5√2。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "(5√2)²=50，且 5√2 非负。",
+      "options": [
+        "25√2",
+        "5√2",
+        "10√5",
+        "2√5"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "simplify",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对最简根式与同类根式设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-roots-simplify-t",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "最简根式与同类根式 · 变式迁移",
+      "statement": "化简 √18+√8−√2。",
+      "principle": "提取平方因子后再合并，√(u²)=|u|。",
+      "hints": [
+        "提取平方因子后再合并，√(u²)=|u|。",
+        "√18=3√2、√8=2√2。",
+        "三项是同类根式。"
+      ],
+      "steps": [
+        "√18=3√2、√8=2√2。",
+        "三项是同类根式。",
+        "合并为 (3+2−1)√2=4√2。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "用 √2≈1.414 核对原式约为 5.656。",
+      "options": [
+        "3√2",
+        "5√2",
+        "4√2",
+        "√24"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "simplify",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对最简根式与同类根式设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-roots-product-p",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "根式乘除、比较与距离 · 独立练习",
+      "statement": "计算 √6×√24。",
+      "principle": "乘除时先查根号范围，再用平方或勾股核验。",
+      "hints": [
+        "乘除时先查根号范围，再用平方或勾股核验。",
+        "两个被开方数均非负。",
+        "乘积是 √(6×24)=√144。"
+      ],
+      "steps": [
+        "两个被开方数均非负。",
+        "乘积是 √(6×24)=√144。",
+        "结果 12。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "√24=2√6，所以乘积也可写为 2×6。",
+      "options": [
+        "12",
+        "6",
+        "√30",
+        "24"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "product",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对根式乘除、比较与距离设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-roots-product-t",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "根式乘除、比较与距离 · 变式迁移",
+      "statement": "比较 3√2 与 √19 的大小。",
+      "principle": "乘除时先查根号范围，再用平方或勾股核验。",
+      "hints": [
+        "乘除时先查根号范围，再用平方或勾股核验。",
+        "两者都为正，平方可以保留大小方向。",
+        "(3√2)²=18，另一个平方为 19。"
+      ],
+      "steps": [
+        "两者都为正，平方可以保留大小方向。",
+        "(3√2)²=18，另一个平方为 19。",
+        "所以 3√2 较小。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "把 3√2 写成 √18，直接比较被开方数。",
+      "options": [
+        "3√2=√19",
+        "3√2<√19",
+        "3√2>√19",
+        "无法比较"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "product",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对根式乘除、比较与距离设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-functions-read-p",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "读图表、看起点和变化量 · 独立练习",
+      "statement": "某水箱开始有 12 升水，每分钟匀速流入 4 升。经过 3 分钟，求水量。",
+      "principle": "把 x=0 的值与每增加一个单位的变化分开。",
+      "hints": [
+        "把 x=0 的值与每增加一个单位的变化分开。",
+        "开始水量为 12 升。",
+        "经过 3 分钟增加 12 升，每分钟增加 4 升。"
+      ],
+      "steps": [
+        "开始水量为 12 升。",
+        "经过 3 分钟增加 12 升，每分钟增加 4 升。",
+        "公式为 y=12+4t，3 分钟后有 24 升。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "检查 t=0 得 12，t=3 得 24，差 12 除以 3 得 4。",
+      "options": [
+        "15 升",
+        "24 升",
+        "12 升",
+        "16 升"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "read",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对读图表、看起点和变化量设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-functions-read-t",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "读图表、看起点和变化量 · 变式迁移",
+      "statement": "水箱开始有 8 升水。5 分钟后有 23 升，期间匀速进水。求 t 分钟后的水量 y。",
+      "principle": "把 x=0 的值与每增加一个单位的变化分开。",
+      "hints": [
+        "把 x=0 的值与每增加一个单位的变化分开。",
+        "开始水量为 8 升。",
+        "经过 5 分钟增加 15 升，每分钟增加 3 升。"
+      ],
+      "steps": [
+        "开始水量为 8 升。",
+        "经过 5 分钟增加 15 升，每分钟增加 3 升。",
+        "公式为 y=8+3t，5 分钟后有 23 升。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "检查 t=0 得 8，t=5 得 23，差 15 除以 5 得 3。",
+      "options": [
+        "y=3+8t",
+        "y=3t",
+        "y=8+3t",
+        "y=8+5t"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "read",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对读图表、看起点和变化量设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-functions-fit-p",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "用两点求一次函数 · 独立练习",
+      "statement": "某一次函数图像经过 (0,3)、(2,7)，求解析式。",
+      "principle": "先用两点的纵向变化除以横向变化，再代点求常数项。",
+      "hints": [
+        "先用两点的纵向变化除以横向变化，再代点求常数项。",
+        "经过 (0,3)，所以 b=3。",
+        "横向增 2，纵向增 4，斜率为 2。"
+      ],
+      "steps": [
+        "经过 (0,3)，所以 b=3。",
+        "横向增 2，纵向增 4，斜率为 2。",
+        "得到 y=2x+3。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "x=0、2 时，函数值分别为 3、7。",
+      "options": [
+        "y=2x+3",
+        "y=3x+2",
+        "y=2x+7",
+        "y=4x+3"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fit",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对用两点求一次函数设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-functions-fit-t",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "用两点求一次函数 · 变式迁移",
+      "statement": "一次函数经过 (1,5)、(3,9)，求解析式。",
+      "principle": "先用两点的纵向变化除以横向变化，再代点求常数项。",
+      "hints": [
+        "先用两点的纵向变化除以横向变化，再代点求常数项。",
+        "两点纵差 4、横差 2，因此 k=2。",
+        "代入 5=2×1+b，得 b=3。"
+      ],
+      "steps": [
+        "两点纵差 4、横差 2，因此 k=2。",
+        "代入 5=2×1+b，得 b=3。",
+        "解析式为 y=2x+3。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "直接代入两点，得到的纵坐标分别为 5、9。",
+      "options": [
+        "y=2x+5",
+        "y=2x+3",
+        "y=4x+1",
+        "y=3x+2"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fit",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对用两点求一次函数设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-functions-compare-p",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "比较方案、交点及分段 · 独立练习",
+      "statement": "收费 A 为 8+3x 元，B 为 5x 元，x≥0。费用相等时 x 是多少？",
+      "principle": "分别写出各段式子，比较相等点后检查端点归属。",
+      "hints": [
+        "分别写出各段式子，比较相等点后检查端点归属。",
+        "令 8+3x=5x。",
+        "移项得 2x=8。"
+      ],
+      "steps": [
+        "令 8+3x=5x。",
+        "移项得 2x=8。",
+        "解得 x=4。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "代入 x=4，两种收费都是 20。",
+      "options": [
+        "4",
+        "2",
+        "5",
+        "8"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "compare",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对比较方案、交点及分段设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-functions-compare-t",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "比较方案、交点及分段 · 变式迁移",
+      "statement": "方案 A 为 12+2x，B 为 5x，按连续时长计费。何时 A 更便宜？",
+      "principle": "分别写出各段式子，比较相等点后检查端点归属。",
+      "hints": [
+        "分别写出各段式子，比较相等点后检查端点归属。",
+        "两方案相等时 12=3x，得 x=4。",
+        "A−B=12−3x。"
+      ],
+      "steps": [
+        "两方案相等时 12=3x，得 x=4。",
+        "A−B=12−3x。",
+        "要 A 便宜，差严格小于 0，故 x>4。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "代 x=5，A=22、B=25，代 x=4 刚好相等。",
+      "options": [
+        "x≥4",
+        "x>4",
+        "0≤x<4",
+        "x=4"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "compare",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对比较方案、交点及分段设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-data-center-p",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "平均数、中位数和众数 · 独立练习",
+      "statement": "数据 8、2、4、4、7 的中位数、众数依次是多少？",
+      "principle": "中位数看排序位置，众数看出现次数，平均数看总量。",
+      "hints": [
+        "中位数看排序位置，众数看出现次数，平均数看总量。",
+        "排序为 2、4、4、7、8。",
+        "中间第 3 个是 4。"
+      ],
+      "steps": [
+        "排序为 2、4、4、7、8。",
+        "中间第 3 个是 4。",
+        "4 出现两次，频数最多。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "其余各数各出现一次；平均数是 5，与中位数不同。",
+      "options": [
+        "4，7",
+        "7，4",
+        "4，4",
+        "5，4"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "center",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对平均数、中位数和众数设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-data-center-t",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "平均数、中位数和众数 · 变式迁移",
+      "statement": "成绩为 4、8、2、10。中位数是多少？",
+      "principle": "中位数看排序位置，众数看出现次数，平均数看总量。",
+      "hints": [
+        "中位数看排序位置，众数看出现次数，平均数看总量。",
+        "先排序为 2、4、8、10。",
+        "个数是偶数。"
+      ],
+      "steps": [
+        "先排序为 2、4、8、10。",
+        "个数是偶数。",
+        "取中间两个的平均值 (4+8)/2=6。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "6 左右各有两个数据，符合中间位置的要求。",
+      "options": [
+        "4",
+        "8",
+        "5",
+        "6"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "center",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对平均数、中位数和众数设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-data-weights-p",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "频数与加权平均 · 独立练习",
+      "statement": "有 2 人得 7 分、3 人得 9 分，平均分是多少？",
+      "principle": "每种取值乘其频数，最后除以总频数。",
+      "hints": [
+        "每种取值乘其频数，最后除以总频数。",
+        "分别求两组的总分：14 和 27。",
+        "总分 41、总人数 5。"
+      ],
+      "steps": [
+        "分别求两组的总分：14 和 27。",
+        "总分 41、总人数 5。",
+        "平均分为 8.2。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "展开为 7、7、9、9、9，得到同一结果。",
+      "options": [
+        "8",
+        "8.5",
+        "9",
+        "8.2"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "weights",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对频数与加权平均设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-data-weights-t",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "频数与加权平均 · 变式迁移",
+      "statement": "小组 A 有 4 人，平均 80；小组 B 有 6 人，平均 90。两组合并后的平均分是多少？",
+      "principle": "每种取值乘其频数，最后除以总频数。",
+      "hints": [
+        "每种取值乘其频数，最后除以总频数。",
+        "A 组总分为 320，B 组总分为 540。",
+        "总分 860，总人数 10。"
+      ],
+      "steps": [
+        "A 组总分为 320，B 组总分为 540。",
+        "总分 860，总人数 10。",
+        "平均分 86。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "以 90 为基准，A 组共少 40 分，平均少 4 分。",
+      "options": [
+        "86",
+        "85",
+        "170",
+        "88"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "weights",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对频数与加权平均设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-data-variation-p",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "方差、稳定性与样本代表性 · 独立练习",
+      "statement": "甲三次得分 7、8、9，乙三次得分 6、8、10，两组平均都为 8。按方差，谁更稳定？",
+      "principle": "比较稳定性看波动。平均值作同一基准，样本还要看代表性。",
+      "hints": [
+        "比较稳定性看波动。平均值作同一基准，样本还要看代表性。",
+        "甲偏差为 −1、0、1。",
+        "乙偏差为 −2、0、2。"
+      ],
+      "steps": [
+        "甲偏差为 −1、0、1。",
+        "乙偏差为 −2、0、2。",
+        "甲方差 2/3 小于乙的 8/3。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "两组面对同一个平均值，乙两端偏差是甲的两倍，方差是四倍。",
+      "options": [
+        "乙",
+        "甲",
+        "一样",
+        "无法比较"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "variation",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对方差、稳定性与样本代表性设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-data-variation-t",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "方差、稳定性与样本代表性 · 变式迁移",
+      "statement": "要估计全年级平均每天阅读时间，下列哪种抽样更有代表性？",
+      "principle": "比较稳定性看波动。平均值作同一基准，样本还要看代表性。",
+      "hints": [
+        "比较稳定性看波动。平均值作同一基准，样本还要看代表性。",
+        "目标总体是全年级学生。",
+        "后三种只抽到特定群体。"
+      ],
+      "steps": [
+        "目标总体是全年级学生。",
+        "后三种只抽到特定群体。",
+        "在全年级随机抽取较能覆盖不同学生。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "想想几乎不去图书馆的学生能否被选到，就能看出后三种方法的偏向。",
+      "options": [
+        "只问读书社同学",
+        "只问老师推荐的读书积极者",
+        "在全年级随机抽取学生",
+        "只问图书馆正在阅读的人"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "variation",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对方差、稳定性与样本代表性设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-spin-p",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "单射线旋转与角度表达式 · 独立练习",
+      "statement": "∠AOB=80°。OC 从 OA 出发，以每秒 5° 的速度向 OB 旋转。第 10 秒时 ∠AOC 是多少？",
+      "principle": "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+      "hints": [
+        "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+        "初始 ∠AOC=0°。",
+        "每秒增加 5°，10 秒后 ∠AOC=5°×10=50°。"
+      ],
+      "steps": [
+        "初始 ∠AOC=0°。",
+        "每秒增加 5°，10 秒后 ∠AOC=5°×10=50°。",
+        "50°<80°，尚未到达 OB。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "独立验证：t=16 时 ∠AOC=80°，恰到达 OB；t=10 在范围内。",
+      "options": [
+        "80°",
+        "40°",
+        "50°",
+        "30°"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "spin",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对单射线旋转与角度表达式设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-spin-t",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "单射线旋转与角度表达式 · 变式迁移",
+      "statement": "∠AOB=90°。OC 从 OA 出发，以每秒 6° 向 OB 旋转；OD 始终平分 ∠AOC。第 5 秒时 ∠AOD 是多少？",
+      "principle": "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+      "hints": [
+        "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+        "t=5 时 ∠AOC=6°×5=30°。",
+        "OD 平分 ∠AOC。"
+      ],
+      "steps": [
+        "t=5 时 ∠AOC=6°×5=30°。",
+        "OD 平分 ∠AOC。",
+        "∠AOD=30°/2=15°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 t=10，∠AOC=60°，∠AOD=30°；速率与平分关系一致。",
+      "options": [
+        "30°",
+        "60°",
+        "10°",
+        "15°"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "spin",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对单射线旋转与角度表达式设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-meet-p",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "两射线相向旋转与相遇 · 独立练习",
+      "statement": "∠AOB=90°。OC 从 OA 出发以每秒 3° 向 OB 旋转，OD 从 OB 出发以每秒 2° 向 OA 旋转。第几秒时两射线第一次重合？",
+      "principle": "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+      "hints": [
+        "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+        "OC 角度=3t，OD 角度=90°−2t。",
+        "令 3t=90°−2t。"
+      ],
+      "steps": [
+        "OC 角度=3t，OD 角度=90°−2t。",
+        "令 3t=90°−2t。",
+        "5t=90°，t=18。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=18 时两者都在 54° 处；OC 到 OB 需 30 秒，OD 到 OA 需 45 秒，均在范围内。",
+      "options": [
+        "15",
+        "30",
+        "18",
+        "20"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对两射线相向旋转与相遇设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-meet-t",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "两射线相向旋转与相遇 · 变式迁移",
+      "statement": "∠AOB=60°。OC 从 OA 出发以每秒 7° 向 OB 旋转，OD 从 OB 出发以每秒 3° 向 OA 旋转。OC 到达 OB 后停止。两射线何时第一次成 10° 角？",
+      "principle": "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+      "hints": [
+        "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+        "相遇前 ∠COD=60°−10t。令 60°−10t=10°，t=5。",
+        "相遇后 OC 在 OD 前面，∠COD=10t−60°。令 10t−60°=10°，t=7。"
+      ],
+      "steps": [
+        "相遇前 ∠COD=60°−10t。令 60°−10t=10°，t=5。",
+        "相遇后 OC 在 OD 前面，∠COD=10t−60°。令 10t−60°=10°，t=7。",
+        "两次都未停止。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=5 时 OC=35°、OD=45°，差 10°；t=7 时 OC=49°、OD=39°，差 10°。",
+      "options": [
+        "7",
+        "10",
+        "5 或 7",
+        "5"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对两射线相向旋转与相遇设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-bounce-p",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "折返运动与分段角度 · 独立练习",
+      "statement": "∠AOB=60°。OC 从 OA 出发以每秒 5° 向 OB 旋转，到达 OB 后立即原速返回。第 18 秒时 ∠AOC 是多少？",
+      "principle": "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+      "hints": [
+        "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+        "到 OB 需 60°÷5°=12 秒。",
+        "第 18 秒已返回 18−12=6 秒。"
+      ],
+      "steps": [
+        "到 OB 需 60°÷5°=12 秒。",
+        "第 18 秒已返回 18−12=6 秒。",
+        "∠AOC=60°−5°×6=30°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=24 时应回到 OA（∠AOC=0°）；t=18 在中间，30° 合理。",
+      "options": [
+        "30°",
+        "60°",
+        "0°",
+        "45°"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounce",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返运动与分段角度设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-bounce-t",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "折返运动与分段角度 · 变式迁移",
+      "statement": "∠AOB=90°。OC 从 OA 以每秒 6° 向 OB 旋转，到达 OB 后原速返回。第几秒时 ∠AOC 第一次为 30°（返回阶段）？",
+      "principle": "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+      "hints": [
+        "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+        "到 OB 需 90°÷6°=15 秒。",
+        "返回阶段 ∠AOC=90°−6(t−15)。"
+      ],
+      "steps": [
+        "到 OB 需 90°÷6°=15 秒。",
+        "返回阶段 ∠AOC=90°−6(t−15)。",
+        "令 90°−6(t−15)=30°，t=25。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=25 时已返回 10 秒，走了 60°，∠AOC=90°−60°=30°。",
+      "options": [
+        "10",
+        "20",
+        "15",
+        "25"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounce",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返运动与分段角度设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
     }
   ],
   "sources": [
     [
+      23,
+      "可辨",
+      "上：Rt△角倍分与全等（第 16 题）；下：坐标非负性、等腰三角形与旋转全等证中点（第 23 题）。c22 选用上题，c23、c24 选用下题。"
+    ],
+    [
       24,
       "可辨",
-      "上：角三等分与辅助线；下：坐标等腰、线段和与中点证明。核心 c5 选用下题前两问，其余保留供后续扩充。"
+      "上：等边三角形套等边，60°旋转全等与分类讨论（第 23 题）；下：矩形折叠、平行四边形与动点最值（第 24 题）。c25 选用上题，c26 选用下题。"
     ],
     [
       25,
@@ -4628,6 +9017,26 @@ window.MATH_DATA = {
   "methods": {
     "angle": {
       "headline": "把角的平分，翻译成两条垂距相等",
+      "plain": "角平分线题的核心就一句话：从线上一点向两边作垂线，两条垂线一样长。题目常把这个条件藏在倍角、互补或外角里，你要先识别出哪个角被平分，再用等距把角关系转成边长关系。",
+      "example": {
+        "title": "例题：角平分线求线段比",
+        "statement": "在 △ABC 中，D 在线段 BC 上，AB=5，AD=2，且 ½∠BAD+∠CAD=90°。求 CD/BD。",
+        "steps": [
+          "先把条件乘 2：∠BAD+2∠CAD=180°。",
+          "延长 BA 到 E，则 ∠DAE=180°−∠BAD=2∠CAD。",
+          "这说明 AC 平分 ∠DAE（外角平分线）。",
+          "从 C 向 AB、AD 作垂线，垂足为 H、K。由角平分线性质，CH=CK。",
+          "S△ABC/S△ADC = (½·AB·CH)/(½·AD·CK) = AB/AD = 5/2。",
+          "再以 BC、DC 为底，两三角形共用 A 到 BC 的高，所以 BC/DC = 5/2。",
+          "BC=BD+DC，故 BD/DC=3/2，CD/BD=2/3。"
+        ],
+        "answer": "CD/BD = 2/3"
+      },
+      "practice": {
+        "title": "练习：换一组数试试",
+        "statement": "保持上题结构，改为 AB=7、AD=3。求 CD/BD。",
+        "answer": "CD/BD = 3/4（提示：BC/CD = AB/AD = 7/3，BD = BC−CD）"
+      },
       "explanation": "角平分线题常把角条件藏在倍角、互补或外角里。先识别哪一个角被平分，再从线上一点向两边所在直线作垂线。得到等距后，可以比较三角形面积，把角关系转成边长关系。反过来，用等距证明角平分时，必须先确认两段确实是垂线段，且点位于所讨论角的内部。",
       "signals": [
         "出现 ½∠α+∠β=90° 或一倍、两倍角关系",
@@ -4649,6 +9058,24 @@ window.MATH_DATA = {
     },
     "congruence": {
       "headline": "从要证明的结论，倒推缺少的全等条件",
+      "plain": "全等题就一句话：要证什么相等，就找哪两个三角形，再看还缺什么条件。辅助线不是随便连，是为了补上那个缺的条件。记住：HL 只用于直角三角形，SSA 不是全等判定。",
+      "example": {
+        "title": "例题：证明角平分线",
+        "statement": "如图，CB⊥AB，CD⊥AD，垂足分别为 B、D，且 CB=CD。证明 AC 平分 ∠BAD。",
+        "steps": [
+          "目标：∠BAC=∠CAD。找两个三角形：△ABC 和 △ADC。",
+          "已知：∠ABC=∠ADC=90°（垂直），CB=CD（已知），AC=AC（公共边）。",
+          "这是直角三角形，斜边 AC 相等，直角边 CB=CD。",
+          "由 HL（斜边、直角边）判定：△ABC≌△ADC。",
+          "对应角相等：∠BAC=∠CAD，即 AC 平分 ∠BAD。"
+        ],
+        "answer": "证明完成"
+      },
+      "practice": {
+        "title": "练习：去掉垂直条件",
+        "statement": "A=(0,0)、B=(4,0)、D=(0,4)、C=(5,5)。已知 CB=CD，能否仅凭这一个条件，按 HL 证明 AC 平分 ∠BAD？",
+        "answer": "不能。CB 不垂直 AB，CD 不垂直 AD，不能当作到角边的距离。但可用 SSS：AB=AD=4，BC=DC=√26，AC 公共。"
+      },
       "explanation": "全等的作用，是把一个位置的边或角搬到另一个位置。先问结论希望哪两个三角形对应，再找公共边、已知等边、直角和对应角。辅助线应补足一个明确条件，而不是随意连线。写证明时保持顶点顺序一致，最后把全等推出的关系接回原目标。",
       "signals": [
         "要证两角相等、两段相等或某条线平分一个角",
@@ -4670,6 +9097,26 @@ window.MATH_DATA = {
     },
     "rotation": {
       "headline": "利用 60° 旋转，把分散的线段搬到同一图形",
+      "plain": "看到等边三角形+30°/60°/120°，就想到旋转。绕一个顶点转 60°，把一段线搬到另一段线旁边，让它们组成一个三角形。旋转不改变长度，所以搬过来的线段和原来一样长。",
+      "example": {
+        "title": "例题：等边三角形里的 30°",
+        "statement": "在等边 △ABC 中，A、M、N、C 依次位于 AC 上，∠MBN=30°。记 AM=m、MN=x、CN=n。以 m、n、x 为边的三角形是什么形状？",
+        "steps": [
+          "绕 B 逆时针旋转 60°，使 A 落到 C。",
+          "令 M 的对应点为 D，则 CD=AM=m、BM=BD。",
+          "∠MBD=60°，BN 把这个角分成两个 30°（因为 ∠MBN=30°）。",
+          "BM=BD，BN 公共，夹角相等，故 △BMN≌△BDN（SAS），DN=MN=x。",
+          "于是 △NCD 的三边恰为 n、m、x。",
+          "旋转后 CD 与 AC 正向夹 60°，而 CN 指向 A，故 ∠NCD=120°。",
+          "因此所求三角形是钝角三角形。"
+        ],
+        "answer": "钝角三角形"
+      },
+      "practice": {
+        "title": "练习：用坐标验证 120°",
+        "statement": "在 c3 旋转所得的 △NCD 中，CD=m=3、CN=n=2、∠NCD=120°。求对应 x²=ND²。",
+        "answer": "x²=19（提示：设 C=(0,0)、N=(−2,0)，D=(3/2,3√3/2)，用距离公式）"
+      },
       "explanation": "等边三角形自带等边和 60°，适合围绕顶点旋转。旋转保持长度和角度，能把一段线放到另一个位置；与 30° 配合时，常能构造两个夹角相等的三角形。最后应找出一个三角形，它的三条边正好对应原题的三段，而不是凭原图猜形状。",
       "signals": [
         "等边三角形中出现 30°、60°、120°",
@@ -4691,6 +9138,25 @@ window.MATH_DATA = {
     },
     "area": {
       "headline": "面积难直接算，先找能替换的等积部分",
+      "plain": "重叠面积题的核心：图形在动，但面积可能不变。找两块小三角形，证明它们面积相等，就能把不规则部分拼成规则图形。口诀：同底等高面积等，全等三角形面积等。",
+      "example": {
+        "title": "例题：旋转直角，重叠面积不变",
+        "statement": "正方形 ABCD 边长为 a。E 在对角线 AC 上，EC=2AE。直角三角形 FEG 的直角在 E，射线 EF、EG 分别交 BC、DC 于 M、N。求重叠四边形 EMCN 的面积。",
+        "steps": [
+          "AE:EC=1:2，且 AC 与两边成 45°，所以 E 到 BC、CD 的距离都是 2a/3。",
+          "即 EP=EQ=2a/3（P、Q 是 E 到 CD、BC 的垂足）。",
+          "若 M=Q、N=P，重叠部分本身就是正方形 EPCQ。",
+          "其余情形中，EP⊥EQ，EN⊥EM，两组边分别垂直所成的锐角相等，即 ∠PEN=∠QEM。",
+          "在 Rt△EPN 与 Rt△EQM 中，EP=EQ，∠EPN=∠EQM=90°，∠PEN=∠QEM，所以两三角形全等（ASA）。",
+          "由两三角形等积，S四边形EMCN = S正方形EPCQ = (2a/3)² = 4a²/9。"
+        ],
+        "answer": "4a²/9"
+      },
+      "practice": {
+        "title": "练习：改比例",
+        "statement": "保持上题结构，改为 EC=3AE，边长 a=8。求重叠四边形 EMCN 面积。",
+        "answer": "36（提示：E 到两边距离为 3a/4=6，面积=6²=36）"
+      },
       "explanation": "重叠图形会随着位置改变，但面积未必改变。优先寻找同底等高、同高比底、全等三角形等积等关系。把不规则部分拆成共同部分与增减部分，若增加和减少的面积相等，就能转成矩形或正方形。比例先用于求长度，最后才把长度相乘得到面积。",
       "signals": [
         "正方形、对角线比例、垂直旋转与重叠面积",
@@ -4712,6 +9178,23 @@ window.MATH_DATA = {
     },
     "coordinate": {
       "headline": "让每一个几何条件，都对应一条可检验的约束",
+      "plain": "坐标题就一句话：把几何条件翻译成坐标方程。非负数之和为零→各项为零；等腰→距离相等；垂直→斜率乘积为−1。存在性问题要先列全情况（直角可能在三个顶点），每个解都要代回检查。",
+      "example": {
+        "title": "例题：非负性求坐标",
+        "statement": "A(a,0)、B(0,b)，a、b>0，且 |a−3|+(b−4)²=0。求 A、B 坐标。",
+        "steps": [
+          "|a−3|≥0，(b−4)²≥0，两者之和为 0。",
+          "必须同时为 0：|a−3|=0 且 (b−4)²=0。",
+          "得 a=3，b=4。",
+          "所以 A(3,0)，B(0,4)。"
+        ],
+        "answer": "A(3,0)，B(0,4)"
+      },
+      "practice": {
+        "title": "练习：根式定义域",
+        "statement": "x、y 满足 y=√(x−4)+√(4−x)+6。求 x 的值。",
+        "answer": "x=4（提示：√(x−4) 要求 x≥4，√(4−x) 要求 x≤4，只能 x=4）"
+      },
       "explanation": "坐标题不应只求出一组数字。先把轨迹、轴对称、等长、垂直和点序分别翻译成约束。存在性问题要先列全情况，尤其等腰直角三角形的直角可能在三个顶点。每个候选解都要代回原题，检查所在射线、非退化、排列方向和全部长度条件。",
       "signals": [
         "点在坐标轴、某条直线或某条射线上运动",
@@ -4733,6 +9216,27 @@ window.MATH_DATA = {
     },
     "motion": {
       "headline": "先把运动画成时间轴，再把几何写成分段距离",
+      "plain": "动点往返题的核心：路程一直累计，但距离可能先减后增。先算出每个转向时刻，排序成时间轴；每一段单独写距离表达式。解出时刻后必须检查它是否属于本段。",
+      "example": {
+        "title": "例题：往返动点求全等时刻",
+        "statement": "Rt△ABC 中，∠C=90°，AC=6cm、BC=8cm。P 以 3cm/s 沿 A→C→B 运动；Q 同时从 B 出发，以 5cm/s 在 BC 上按 B→C→B→…往返。P 到 B 时同时停止。求两个直角三角形 PCD、QCE 全等的全部时刻。",
+        "steps": [
+          "P 到 C 用 2s，总时长为 14/3s。Q 每 8/5s 折返。",
+          "分点排序：0、8/5、2、16/5、14/3。",
+          "PC 前段=6−3t，后段=3t−6；QC 三段依次为 8−5t、5t−8、24−5t。",
+          "0<t<8/5：6−3t=8−5t，得 t=1，在本段内。",
+          "8/5<t<2：6−3t=5t−8，得 t=7/4，在本段内。",
+          "2<t<16/5：3t−6=5t−8，得 t=1，不在本段，舍去。",
+          "16/5<t≤14/3：3t−6=24−5t，得 t=15/4，在本段内。",
+          "全部时刻为 1s、7/4s、15/4s。"
+        ],
+        "answer": "1s、7/4s、15/4s"
+      },
+      "practice": {
+        "title": "练习：改速度",
+        "statement": "保持上题结构，Q 改为 3cm/s 从 B 开始往返。求全等时刻。",
+        "answer": "只有 t=7/3s（提示：Q 首次到 C 的时刻是 8/3，分段检查）"
+      },
       "explanation": "动点往返的难点通常是距离表达式随转向改变。路程一直累计，到固定点的距离却可能先减后增。先列出所有转向、过顶点和停止时刻，排序成共同时间轴；每一段只用本段表达式。解出时刻后必须检查它是否属于本段，并回到原图判断全等是否非退化。",
       "signals": [
         "沿折线运动、到端点折返、同时开始或同时停止",
@@ -4754,6 +9258,27 @@ window.MATH_DATA = {
     },
     "grid": {
       "headline": "范围要证明能取到，作图要说明为什么这样连",
+      "plain": "范围题三步走：下界、上界、中间值可达。作图题口诀：格点提供方向，对角线找中点，无刻度直尺不能量长度。",
+      "example": {
+        "title": "例题：内部点的两段和范围",
+        "statement": "O 是 △ABC 严格内部一点，AB=7、AC=6、BC=8。求 OB+OC 的取值范围。",
+        "steps": [
+          "在 △BOC 中，OB+OC>BC=8（O 不在 BC 上）。",
+          "延长 BO 交 AC 于 D，B、O、D 依次排列。",
+          "由 △ABD，有 AB+AD>BD=BO+OD。",
+          "由 △DOC，有 OD+DC>OC。",
+          "两式相加并消去 OD，得 AB+AD+DC>BO+OC。",
+          "AD+DC=AC，所以 OB+OC<AB+AC=13。",
+          "O 趋近 BC 内点时和趋近 8；趋近 A 时和趋近 13；沿内部连续路径可取中间值。",
+          "范围为 8<OB+OC<13。"
+        ],
+        "answer": "8<OB+OC<13"
+      },
+      "practice": {
+        "title": "练习：改成闭区域",
+        "statement": "AB=7、AC=6、BC=8。若 O 可以取 △ABC 内部及其边界（包括顶点），求 OB+OC 的范围。",
+        "answer": "8≤OB+OC≤13（提示：O 在 BC 上时和为 8，O=A 时和为 13）"
+      },
       "explanation": "这类题的共同要求是把直觉变成可核对的依据。不等式题要分别证明上界、下界和中间值可达，再看边界能否取到。网格作图题要利用格点、平行垂直关系以及矩形对角线的性质，确定辅助点和交点；无刻度直尺不能靠量长度找中点。",
       "signals": [
         "点在严格内部、闭区域、边上或延长线上",
@@ -4772,6 +9297,46 @@ window.MATH_DATA = {
         "数值试验支持查错，不能代替一般证明；图上看起来垂直也不是作图依据。"
       ],
       "check": "能否说明每个不等号的严格性，或说明每一条辅助连线为何合法？"
+    },
+    "dynamic-angle": {
+      "headline": "把旋转写成时间的函数，再列方程",
+      "plain": "动角题就一句话：每条射线的角度 = 初始角度 ± 速率×时间。求夹角就是求两个角度之差的绝对值。折返时先算到达边界的时刻，再分段写表达式。角平分线 = 两角平均值。",
+      "example": {
+        "title": "例题：角平分线随动射线旋转",
+        "statement": "∠AOB=120°。OC 从 OA 出发，以每秒 6° 的速度向 OB 旋转（0≤t≤20）。OD 始终平分 ∠AOC，OE 始终平分 ∠BOC。∠DOE 是多少？",
+        "steps": [
+          "t 秒后 ∠AOC = 6t°，∠BOC = 120° − 6t°。",
+          "OD 平分 ∠AOC，故 ∠AOD = 3t°。",
+          "OE 平分 ∠BOC，故 ∠BOE = (120° − 6t°)/2 = 60° − 3t°。",
+          "∠DOE = ∠AOB − ∠AOD − ∠BOE = 120° − 3t° − (60° − 3t°) = 60°。",
+          "t 被消去，说明无论 OC 转到哪里，∠DOE 恒为 60°。"
+        ],
+        "answer": "恒为 60°"
+      },
+      "practice": {
+        "title": "练习：折返问题",
+        "statement": "∠AOB=90°。OC 从 OA 出发，以每秒 5° 的速度向 OB 旋转，到达 OB 后立即以相同速度返回 OA。第 25 秒时 ∠AOC 是多少？",
+        "answer": "55°（提示：到 OB 需 18 秒，已返回 7 秒，∠AOC = 90° − 5°×7 = 55°）"
+      },
+      "explanation": "动角问题的核心是把每条射线的位置写成关于时间 t 的表达式。先确定初始角度和旋转速率（度/秒），再按方向写出每条射线在 t 秒时的角度。求夹角就是求两条射线角度之差的绝对值。遇到折返时，先算到达边界的时刻，再分段写表达式。角平分线的位置等于两条角边角度的平均值。",
+      "signals": [
+        "射线绕顶点旋转，给出每秒转多少度",
+        "两条射线同时旋转，求何时重合或成某角",
+        "射线到达边界后折返，求某时刻的角度"
+      ],
+      "steps": [
+        "确定每条射线的初始角度和旋转速率（注意方向：向目标旋转为正，反之为负）。",
+        "写出每条射线在 t 秒时的角度表达式：θ(t) = θ₀ ± vt。",
+        "求夹角：|θ₁(t) − θ₂(t)|；求平分线：(θ₁ + θ₂)/2。",
+        "遇到折返时，先算到达边界的时刻，分段写表达式。"
+      ],
+      "template": "初始角度 + 速率 → 写 θ(t) → 夹角 = |θ₁ − θ₂| → 折返时分段。",
+      "boundaries": [
+        "旋转方向必须明确：顺时针和逆时针不能混用。",
+        "折返后速率变号，不能继续用原表达式。",
+        "角平分线的位置是两角平均值，不是两角之和的一半再取模。"
+      ],
+      "check": "能否不看答案，画出每条射线的角度-时间图像，并标出折返点？"
     },
     "algebra": {
       "headline": "先认表达式结构，再选择合法的恒等变形",
@@ -4825,17 +9390,20 @@ window.MATH_DATA = {
       "cue": "遇到角度关系、点到两边距离，先在图上画出角和垂线。",
       "examples": [
         "c1",
-        "c2"
+        "c2",
+        "c22"
       ],
       "practice": [
         "e1",
-        "e2"
+        "e2",
+        "e11"
       ],
       "methods": [
         "angle",
         "area"
       ],
       "photos": [
+        23,
         24,
         26,
         27,
@@ -4905,7 +9473,36 @@ window.MATH_DATA = {
             ]
           ]
         }
-      }
+      },
+      "skills": [
+        {
+          "id": "relations",
+          "label": "内角、外角与多边形",
+          "method": "先标同一直线的平角，再找三角形内角和或外角等量。",
+          "p": "m-angles-relations-p",
+          "t": "m-angles-relations-t",
+          "c": "m-angles-relations-c",
+          "r": "m-angles-relations-r"
+        },
+        {
+          "id": "equal",
+          "label": "角平分线与等距",
+          "method": "点到角边的距离要作垂线；逆用时先确认点在角内。",
+          "p": "m-angles-equal-p",
+          "t": "m-angles-equal-t",
+          "c": "m-angles-equal-c",
+          "r": "m-angles-equal-r"
+        },
+        {
+          "id": "triangle",
+          "label": "等腰、平行与角度综合",
+          "method": "先将等边看成等角，再结合平行线、外角或角平分线。",
+          "p": "m-angles-triangle-p",
+          "t": "m-angles-triangle-t",
+          "c": "m-angles-triangle-c",
+          "r": "m-angles-triangle-r"
+        }
+      ]
     },
     {
       "id": "segments",
@@ -4914,7 +9511,9 @@ window.MATH_DATA = {
       "examples": [
         "c5",
         "c14",
-        "c15"
+        "c15",
+        "c23",
+        "c24"
       ],
       "practice": [
         "e5",
@@ -4925,6 +9524,7 @@ window.MATH_DATA = {
         "angle"
       ],
       "photos": [
+        23,
         24,
         25,
         28,
@@ -4987,7 +9587,36 @@ window.MATH_DATA = {
             ]
           ]
         }
-      }
+      },
+      "skills": [
+        {
+          "id": "match",
+          "label": "全等对应边与判定",
+          "method": "先把顶点顺序写成对应表，再核对夹角和直角。",
+          "p": "m-segments-match-p",
+          "t": "m-segments-match-t",
+          "c": "m-segments-match-c",
+          "r": "m-segments-match-r"
+        },
+        {
+          "id": "order",
+          "label": "中点、延长线和线段差",
+          "method": "写出点的先后顺序，再选线段的长度相加或相减。",
+          "p": "m-segments-order-p",
+          "t": "m-segments-order-t",
+          "c": "m-segments-order-c",
+          "r": "m-segments-order-r"
+        },
+        {
+          "id": "bisect",
+          "label": "双等距转出线段和差",
+          "method": "用角平分线等距、垂直平分线等距，两次 HL 后检查垂足。",
+          "p": "m-segments-bisect-p",
+          "t": "m-segments-bisect-t",
+          "c": "m-segments-bisect-c",
+          "r": "m-segments-bisect-r"
+        }
+      ]
     },
     {
       "id": "transforms",
@@ -4995,12 +9624,14 @@ window.MATH_DATA = {
       "cue": "先找旋转中心、方向和不变长度，再选全等或坐标。",
       "examples": [
         "c3",
-        "n42a"
+        "n42a",
+        "c25"
       ],
       "practice": [
         "e3",
         "n42c",
-        "t10"
+        "t10",
+        "e12"
       ],
       "methods": [
         "rotation",
@@ -5008,6 +9639,7 @@ window.MATH_DATA = {
         "congruence"
       ],
       "photos": [
+        24,
         34,
         42,
         44,
@@ -5074,7 +9706,36 @@ window.MATH_DATA = {
             ]
           ]
         }
-      }
+      },
+      "skills": [
+        {
+          "id": "turn",
+          "label": "识别旋转中心与方向",
+          "method": "用相对中心的位移作 90° 旋转，再加回中心坐标。",
+          "p": "m-transforms-turn-p",
+          "t": "m-transforms-turn-t",
+          "c": "m-transforms-turn-c",
+          "r": "m-transforms-turn-r"
+        },
+        {
+          "id": "fold",
+          "label": "折痕、落点与平分",
+          "method": "折痕是点与像连线的垂直平分线，折过去的线段保持原长度。",
+          "p": "m-transforms-fold-p",
+          "t": "m-transforms-fold-t",
+          "c": "m-transforms-fold-c",
+          "r": "m-transforms-fold-r"
+        },
+        {
+          "id": "equilateral",
+          "label": "等边三角形与 60° 全等",
+          "method": "等边的 “一组相等的边与 60°” 可用来转移线段、对齐夹角。",
+          "p": "m-transforms-equilateral-p",
+          "t": "m-transforms-equilateral-t",
+          "c": "m-transforms-equilateral-c",
+          "r": "m-transforms-equilateral-r"
+        }
+      ]
     },
     {
       "id": "regions",
@@ -5158,7 +9819,36 @@ window.MATH_DATA = {
             ]
           ]
         }
-      }
+      },
+      "skills": [
+        {
+          "id": "bounds",
+          "label": "等高、换底与面积比",
+          "method": "先找共用的高或底，再把面积比换成线段比。",
+          "p": "m-regions-bounds-p",
+          "t": "m-regions-bounds-t",
+          "c": "m-regions-bounds-c",
+          "r": "m-regions-bounds-r"
+        },
+        {
+          "id": "overlap",
+          "label": "重叠、补形和折叠",
+          "method": "画出真正重叠的边界。整体扣除空白，或算两区域的交集。",
+          "p": "m-regions-overlap-p",
+          "t": "m-regions-overlap-t",
+          "c": "m-regions-overlap-c",
+          "r": "m-regions-overlap-r"
+        },
+        {
+          "id": "scale",
+          "label": "面积倍率与正方形",
+          "method": "长度乘 k 时，共同缩放的面积乘 k²，先判断是否两方向都缩放。",
+          "p": "m-regions-scale-p",
+          "t": "m-regions-scale-t",
+          "c": "m-regions-scale-c",
+          "r": "m-regions-scale-r"
+        }
+      ]
     },
     {
       "id": "locations",
@@ -5167,7 +9857,8 @@ window.MATH_DATA = {
       "examples": [
         "c6",
         "c7",
-        "c17"
+        "c17",
+        "c26"
       ],
       "practice": [
         "e6",
@@ -5240,7 +9931,36 @@ window.MATH_DATA = {
             ]
           ]
         }
-      }
+      },
+      "skills": [
+        {
+          "id": "axis",
+          "label": "坐标对称、象限与距离",
+          "method": "对称轴上所对应的坐标不变；距离用非负值。",
+          "p": "m-locations-axis-p",
+          "t": "m-locations-axis-t",
+          "c": "m-locations-axis-c",
+          "r": "m-locations-axis-r"
+        },
+        {
+          "id": "cases",
+          "label": "点位存在性与分类",
+          "method": "根据距离与图形约束写出所有候选，再代回象限或线段范围。",
+          "p": "m-locations-cases-p",
+          "t": "m-locations-cases-t",
+          "c": "m-locations-cases-c",
+          "r": "m-locations-cases-r"
+        },
+        {
+          "id": "right",
+          "label": "直角位置与长度核验",
+          "method": "给定点和移动点先确定候选，再用三边平方核实直角所在顶点。",
+          "p": "m-locations-right-p",
+          "t": "m-locations-right-t",
+          "c": "m-locations-right-c",
+          "r": "m-locations-right-r"
+        }
+      ]
     },
     {
       "id": "trips",
@@ -5301,7 +10021,36 @@ window.MATH_DATA = {
             ]
           ]
         }
-      }
+      },
+      "skills": [
+        {
+          "id": "turn",
+          "label": "折返时刻和分段位置",
+          "method": "到达折返点前位置增加，折返后位置减少，每段分别算。",
+          "p": "m-trips-turn-p",
+          "t": "m-trips-turn-t",
+          "c": "m-trips-turn-c",
+          "r": "m-trips-turn-r"
+        },
+        {
+          "id": "meet",
+          "label": "相遇、追及和同段检查",
+          "method": "先看方向，迎面用速度和，同向追及用速度差。",
+          "p": "m-trips-meet-p",
+          "t": "m-trips-meet-t",
+          "c": "m-trips-meet-c",
+          "r": "m-trips-meet-r"
+        },
+        {
+          "id": "edges",
+          "label": "端点与同一位置出现多次",
+          "method": "先列去程与回程候选，同一个折返点按同一时刻计。",
+          "p": "m-trips-edges-p",
+          "t": "m-trips-edges-t",
+          "c": "m-trips-edges-c",
+          "r": "m-trips-edges-r"
+        }
+      ]
     },
     {
       "id": "drawings",
@@ -5392,7 +10141,36 @@ window.MATH_DATA = {
             ]
           ]
         }
-      }
+      },
+      "skills": [
+        {
+          "id": "reflect",
+          "label": "方格上的轴对称和中点",
+          "method": "用连线垂直及其中点在对称轴上双重核验镜像。",
+          "p": "m-drawings-reflect-p",
+          "t": "m-drawings-reflect-t",
+          "c": "m-drawings-reflect-c",
+          "r": "m-drawings-reflect-r"
+        },
+        {
+          "id": "perp",
+          "label": "用格点连平行线或垂线",
+          "method": "平行取成比例的步长，垂直把横纵步长交换并改变一个方向。",
+          "p": "m-drawings-perp-p",
+          "t": "m-drawings-perp-t",
+          "c": "m-drawings-perp-c",
+          "r": "m-drawings-perp-r"
+        },
+        {
+          "id": "short",
+          "label": "反射、平移与最短路边界",
+          "method": "把折线展开为线段；检查交点是否在允许的线段或射线上。",
+          "p": "m-drawings-short-p",
+          "t": "m-drawings-short-t",
+          "c": "m-drawings-short-c",
+          "r": "m-drawings-short-r"
+        }
+      ]
     },
     {
       "id": "expressions",
@@ -5432,7 +10210,36 @@ window.MATH_DATA = {
             "展开为 8x³−12x²+6x−1，系数相加 8−12+6−1=1。"
           ]
         ]
-      }
+      },
+      "skills": [
+        {
+          "id": "powers",
+          "label": "幂的运算与系数",
+          "method": "分别处理系数、字母指数和负号，辨别积的乘方与幂的乘法。",
+          "p": "m-expressions-powers-p",
+          "t": "m-expressions-powers-t",
+          "c": "m-expressions-powers-c",
+          "r": "m-expressions-powers-r"
+        },
+        {
+          "id": "identity",
+          "label": "平方差、完全平方与整体代入",
+          "method": "根据结构决定展开、因式分解还是直接使用整体关系。",
+          "p": "m-expressions-identity-p",
+          "t": "m-expressions-identity-t",
+          "c": "m-expressions-identity-c",
+          "r": "m-expressions-identity-r"
+        },
+        {
+          "id": "fraction",
+          "label": "分式定义域、约分与通分",
+          "method": "先列原分母限制，通分按整体乘因子，约分只约公因式。",
+          "p": "m-expressions-fraction-p",
+          "t": "m-expressions-fraction-t",
+          "c": "m-expressions-fraction-c",
+          "r": "m-expressions-fraction-r"
+        }
+      ]
     },
     {
       "id": "ranges",
@@ -5473,7 +10280,36 @@ window.MATH_DATA = {
             "对每一个允许的 x，把 x 到 1 的距离减半，新值仍大于 1，但平方变成原来的四分之一。"
           ]
         ]
-      }
+      },
+      "skills": [
+        {
+          "id": "integer",
+          "label": "开闭端点、整数解及参数",
+          "method": "先确定可取的最小或最大整数，再倒推参数端点能否取等。",
+          "p": "m-ranges-integer-p",
+          "t": "m-ranges-integer-t",
+          "c": "m-ranges-integer-c",
+          "r": "m-ranges-integer-r"
+        },
+        {
+          "id": "equation",
+          "label": "分式方程验根与参数筛选",
+          "method": "去分母前记住限制，变形后把候选代回原式。",
+          "p": "m-ranges-equation-p",
+          "t": "m-ranges-equation-t",
+          "c": "m-ranges-equation-c",
+          "r": "m-ranges-equation-r"
+        },
+        {
+          "id": "minimum",
+          "label": "最值与能否取到",
+          "method": "先找理论边界，再把取等值代回约束检验。",
+          "p": "m-ranges-minimum-p",
+          "t": "m-ranges-minimum-t",
+          "c": "m-ranges-minimum-c",
+          "r": "m-ranges-minimum-r"
+        }
+      ]
     },
     {
       "id": "roots",
@@ -5538,7 +10374,36 @@ window.MATH_DATA = {
             ]
           ]
         }
-      }
+      },
+      "skills": [
+        {
+          "id": "domain",
+          "label": "二次根式的取值范围",
+          "method": "普通根号要求被开方数非负；根号作为分母时被开方数必须为正。",
+          "p": "m-roots-domain-p",
+          "t": "m-roots-domain-t",
+          "c": "m-roots-domain-c",
+          "r": "m-roots-domain-r"
+        },
+        {
+          "id": "simplify",
+          "label": "最简根式与同类根式",
+          "method": "提取平方因子后再合并，√(u²)=|u|。",
+          "p": "m-roots-simplify-p",
+          "t": "m-roots-simplify-t",
+          "c": "m-roots-simplify-c",
+          "r": "m-roots-simplify-r"
+        },
+        {
+          "id": "product",
+          "label": "根式乘除、比较与距离",
+          "method": "乘除时先查根号范围，再用平方或勾股核验。",
+          "p": "m-roots-product-p",
+          "t": "m-roots-product-t",
+          "c": "m-roots-product-c",
+          "r": "m-roots-product-r"
+        }
+      ]
     },
     {
       "id": "functions",
@@ -5564,7 +10429,7 @@ window.MATH_DATA = {
           ],
           [
             "用一句式子表示",
-            "用 x 表示整周数，余额 y=10+3x。图上三点的变化趋势，和表里的“每周加 3”一致。"
+            "用 x 表示整周数，余额 y=10+3x。图上三点的变化趋势，和表里的\"每周加 3\"一致。"
           ]
         ],
         "figure": {
@@ -5591,7 +10456,36 @@ window.MATH_DATA = {
             ]
           ]
         }
-      }
+      },
+      "skills": [
+        {
+          "id": "read",
+          "label": "读图表、看起点和变化量",
+          "method": "把 x=0 的值与每增加一个单位的变化分开。",
+          "p": "m-functions-read-p",
+          "t": "m-functions-read-t",
+          "c": "m-functions-read-c",
+          "r": "m-functions-read-r"
+        },
+        {
+          "id": "fit",
+          "label": "用两点求一次函数",
+          "method": "先用两点的纵向变化除以横向变化，再代点求常数项。",
+          "p": "m-functions-fit-p",
+          "t": "m-functions-fit-t",
+          "c": "m-functions-fit-c",
+          "r": "m-functions-fit-r"
+        },
+        {
+          "id": "compare",
+          "label": "比较方案、交点及分段",
+          "method": "分别写出各段式子，比较相等点后检查端点归属。",
+          "p": "m-functions-compare-p",
+          "t": "m-functions-compare-t",
+          "c": "m-functions-compare-c",
+          "r": "m-functions-compare-r"
+        }
+      ]
     },
     {
       "id": "data",
@@ -5648,8 +10542,3572 @@ window.MATH_DATA = {
             ]
           ]
         }
-      }
+      },
+      "skills": [
+        {
+          "id": "center",
+          "label": "平均数、中位数和众数",
+          "method": "中位数看排序位置，众数看出现次数，平均数看总量。",
+          "p": "m-data-center-p",
+          "t": "m-data-center-t",
+          "c": "m-data-center-c",
+          "r": "m-data-center-r"
+        },
+        {
+          "id": "weights",
+          "label": "频数与加权平均",
+          "method": "每种取值乘其频数，最后除以总频数。",
+          "p": "m-data-weights-p",
+          "t": "m-data-weights-t",
+          "c": "m-data-weights-c",
+          "r": "m-data-weights-r"
+        },
+        {
+          "id": "variation",
+          "label": "方差、稳定性与样本代表性",
+          "method": "比较稳定性看波动。平均值作同一基准，样本还要看代表性。",
+          "p": "m-data-variation-p",
+          "t": "m-data-variation-t",
+          "c": "m-data-variation-c",
+          "r": "m-data-variation-r"
+        }
+      ]
+    },
+    {
+      "id": "dynamic-angles",
+      "title": "动角问题：旋转射线与动态夹角",
+      "cue": "先画时间轴，再按速率写出每个角的位置，最后列方程。",
+      "examples": [
+        "c19"
+      ],
+      "practice": [
+        "c20",
+        "c21"
+      ],
+      "methods": [
+        "dynamic-angle"
+      ],
+      "photos": [],
+      "demo": {
+        "text": "∠AOB=60°。OC 从 OA 出发以每秒 10° 向 OB 旋转，同时 OD 从 OB 出发以每秒 5° 向 OA 旋转。几秒后两射线第一次重合？",
+        "ways": [
+          [
+            "列相遇方程",
+            "OC 的角度为 10t，OD 的角度为 60°−5t。令 10t=60°−5t，得 15t=60°，t=4 秒。"
+          ],
+          [
+            "用相对速度",
+            "两射线相向旋转，相对速率为 10°+5°=15°/秒。初始夹角 60°，相遇需 60°÷15°=4 秒。"
+          ]
+        ],
+        "figure": {
+          "points": {
+            "O": [
+              0,
+              0
+            ],
+            "A": [
+              4,
+              0
+            ],
+            "B": [
+              2,
+              3.4641
+            ],
+            "C": [
+              3,
+              1.7321
+            ],
+            "D": [
+              3,
+              1.7321
+            ]
+          },
+          "edges": [
+            [
+              "O",
+              "A"
+            ],
+            [
+              "O",
+              "B"
+            ],
+            [
+              "O",
+              "C"
+            ],
+            [
+              "O",
+              "D"
+            ]
+          ]
+        }
+      },
+      "skills": [
+        {
+          "id": "spin",
+          "label": "单射线旋转与角度表达式",
+          "method": "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+          "p": "m-dynamic-angles-spin-p",
+          "t": "m-dynamic-angles-spin-t",
+          "c": "m-dynamic-angles-spin-c",
+          "r": "m-dynamic-angles-spin-r"
+        },
+        {
+          "id": "meet",
+          "label": "两射线相向旋转与相遇",
+          "method": "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+          "p": "m-dynamic-angles-meet-p",
+          "t": "m-dynamic-angles-meet-t",
+          "c": "m-dynamic-angles-meet-c",
+          "r": "m-dynamic-angles-meet-r"
+        },
+        {
+          "id": "bounce",
+          "label": "折返运动与分段角度",
+          "method": "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+          "p": "m-dynamic-angles-bounce-p",
+          "t": "m-dynamic-angles-bounce-t",
+          "c": "m-dynamic-angles-bounce-c",
+          "r": "m-dynamic-angles-bounce-r"
+        }
+      ]
     }
   ],
+  "assessment": {
+    "m-angles-relations-c": {
+      "id": "m-angles-relations-c",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "内角、外角与多边形 · 限时小测",
+      "statement": "一个正多边形的内角比相邻外角大 100°。这个多边形有几条边？",
+      "principle": "先标同一直线的平角，再找三角形内角和或外角等量。",
+      "hints": [
+        "先标同一直线的平角，再找三角形内角和或外角等量。",
+        "一组相邻内外角和为 180°。",
+        "由差 100° 得外角为 40°。"
+      ],
+      "steps": [
+        "一组相邻内外角和为 180°。",
+        "由差 100° 得外角为 40°。",
+        "一周外角和 360°，边数为 9。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "九边形内角和 1260°，每个内角 140°，与 40° 恰差 100°。",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "12"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "relations",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对内角、外角与多边形设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-angles-relations-r": {
+      "id": "m-angles-relations-r",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "内角、外角与多边形 · 隔天复测",
+      "statement": "一个正多边形从某一顶点恰能画出 5 条对角线。每个内角是多少度？",
+      "principle": "先标同一直线的平角，再找三角形内角和或外角等量。",
+      "hints": [
+        "先标同一直线的平角，再找三角形内角和或外角等量。",
+        "从一个顶点不能连自身和两相邻顶点。",
+        "故边数是 5+3=8。"
+      ],
+      "steps": [
+        "从一个顶点不能连自身和两相邻顶点。",
+        "故边数是 5+3=8。",
+        "单个内角为 (8−2)×180°÷8=135°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "八边形外角是 45°，内外角相加 180°。",
+      "options": [
+        "120°",
+        "140°",
+        "135°",
+        "145°"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "relations",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对内角、外角与多边形设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-angles-equal-c": {
+      "id": "m-angles-equal-c",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "角平分线与等距 · 限时小测",
+      "statement": "△ABC 中 ∠ACB=90°，AD 平分 ∠BAC，D 在 BC 上。已知 AB:AC=3:2、BD=6。求 D 到直线 AB 的距离。",
+      "principle": "点到角边的距离要作垂线；逆用时先确认点在角内。",
+      "hints": [
+        "点到角边的距离要作垂线；逆用时先确认点在角内。",
+        "D 到 AC 的距离是 DC，也等于 D 到 AB 的距离。",
+        "△ABD 与 △ACD 用 AB、AC 作底，面积比为 3:2。"
+      ],
+      "steps": [
+        "D 到 AC 的距离是 DC，也等于 D 到 AB 的距离。",
+        "△ABD 与 △ACD 用 AB、AC 作底，面积比为 3:2。",
+        "换以 BD、DC 作底，两三角形同高，DC=4。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "设距离为 h、AB=3k、AC=2k。分别用两小三角形面积之和和整体面积验算，得 5kh=2k(6+h)，所以 h=4。",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "9"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equal",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对角平分线与等距设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-angles-equal-r": {
+      "id": "m-angles-equal-r",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "角平分线与等距 · 隔天复测",
+      "statement": "三角形中，P 在线段 AB 内且到 AC 和 BC 等距。若 ∠ACP=32°，求 ∠ACB。",
+      "principle": "点到角边的距离要作垂线；逆用时先确认点在角内。",
+      "hints": [
+        "点到角边的距离要作垂线；逆用时先确认点在角内。",
+        "P 在 ∠ACB 内部。",
+        "到 AC、BC 等距，故 CP 平分 ∠ACB。"
+      ],
+      "steps": [
+        "P 在 ∠ACB 内部。",
+        "到 AC、BC 等距，故 CP 平分 ∠ACB。",
+        "整个角为 2×32°=64°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "分别向 CA、CB 作垂线，两直角三角形用 HL 全等，得到 ∠PCB=32°。",
+      "options": [
+        "32°",
+        "58°",
+        "64°",
+        "116°"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equal",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对角平分线与等距设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-angles-triangle-c": {
+      "id": "m-angles-triangle-c",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "等腰、平行与角度综合 · 限时小测",
+      "statement": "AB=AC，∠BAC=44°。过 B 作直线与 AC 平行，求此直线与 BC 所成的锐角。",
+      "principle": "先将等边看成等角，再结合平行线、外角或角平分线。",
+      "hints": [
+        "先将等边看成等角，再结合平行线、外角或角平分线。",
+        "先算等腰三角形底角：(180°−44°)÷2=68°。",
+        "平行直线与 BC 的对应锐角相等。"
+      ],
+      "steps": [
+        "先算等腰三角形底角：(180°−44°)÷2=68°。",
+        "平行直线与 BC 的对应锐角相等。",
+        "所求锐角为 68°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "另一夹角为 180°−68°=112°，题目要求取锐角。",
+      "options": [
+        "68°",
+        "44°",
+        "22°",
+        "112°"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "triangle",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等腰、平行与角度综合设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-angles-triangle-r": {
+      "id": "m-angles-triangle-r",
+      "topic": "angles",
+      "group": "angle",
+      "status": "自主命题",
+      "title": "等腰、平行与角度综合 · 隔天复测",
+      "statement": "AB=AC，B 的内角平分线 BD 交 AC 于 D，且 ∠ABD=34°。求 ∠A。",
+      "principle": "先将等边看成等角，再结合平行线、外角或角平分线。",
+      "hints": [
+        "先将等边看成等角，再结合平行线、外角或角平分线。",
+        "BD 平分 B，得 ∠B=68°。",
+        "等腰得 ∠C=68°。"
+      ],
+      "steps": [
+        "BD 平分 B，得 ∠B=68°。",
+        "等腰得 ∠C=68°。",
+        "顶角为 180°−136°=44°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "由 △ABD 得 ∠ADB=102°；其邻角 ∠BDC=78°，与 △BCD 的 34°+68° 相加为 180°。",
+      "options": [
+        "34°",
+        "44°",
+        "68°",
+        "112°"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "triangle",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等腰、平行与角度综合设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-segments-match-c": {
+      "id": "m-segments-match-c",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "全等对应边与判定 · 限时小测",
+      "statement": "两个直角三角形斜边相等，分别有一条直角边长都是 6。下列判断有把握成立的是？",
+      "principle": "先把顶点顺序写成对应表，再核对夹角和直角。",
+      "hints": [
+        "先把顶点顺序写成对应表，再核对夹角和直角。",
+        "先确认两组都是直角三角形。",
+        "斜边和一条直角边对应相等。"
+      ],
+      "steps": [
+        "先确认两组都是直角三角形。",
+        "斜边和一条直角边对应相等。",
+        "满足 HL。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "两条斜边同长且直角边都为 6，用勾股得到另一条直角边也相等。",
+      "options": [
+        "只能用 SSA",
+        "还须知道一个锐角",
+        "未必全等",
+        "可用 HL 判全等"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "match",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对全等对应边与判定设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-segments-match-r": {
+      "id": "m-segments-match-r",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "全等对应边与判定 · 隔天复测",
+      "statement": "已知 △PQR≌△YZX，QR=6、PR=10、PQ=8。哪条边长为 10？",
+      "principle": "先把顶点顺序写成对应表，再核对夹角和直角。",
+      "hints": [
+        "先把顶点顺序写成对应表，再核对夹角和直角。",
+        "P 对应 Y，R 对应 X。",
+        "PR 对应 YX。"
+      ],
+      "steps": [
+        "P 对应 Y，R 对应 X。",
+        "PR 对应 YX。",
+        "所以 YX=10。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "将边按两个端点字母成对读取，不必根据字母的书写顺序猜图。",
+      "options": [
+        "YX",
+        "YZ",
+        "ZX",
+        "不能确定"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "match",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对全等对应边与判定设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-segments-order-c": {
+      "id": "m-segments-order-c",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "中点、延长线和线段差 · 限时小测",
+      "statement": "E 在直线 AB 上，AB=12、AE=8，求 BE 的全部可能值。",
+      "principle": "写出点的先后顺序，再选线段的长度相加或相减。",
+      "hints": [
+        "写出点的先后顺序，再选线段的长度相加或相减。",
+        "以 A 为 0、B 为 12。",
+        "E 可在 A 的两侧，位置是 8 或 −8。"
+      ],
+      "steps": [
+        "以 A 为 0、B 为 12。",
+        "E 可在 A 的两侧，位置是 8 或 −8。",
+        "BE 分别为 4 或 20。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "点序 A-E-B 时相减；E-A-B 时相加，均满足 AE=8。",
+      "options": [
+        "只有 4",
+        "只有 20",
+        "8 或 12",
+        "4 或 20"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "order",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对中点、延长线和线段差设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-segments-order-r": {
+      "id": "m-segments-order-r",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "中点、延长线和线段差 · 隔天复测",
+      "statement": "M 是 AB 中点，C 在直线 AB 上，AB=16、CM=10。求 AC 的全部可能值。",
+      "principle": "写出点的先后顺序，再选线段的长度相加或相减。",
+      "hints": [
+        "写出点的先后顺序，再选线段的长度相加或相减。",
+        "以 A 为 0，M=8。",
+        "C 在 M 两侧，位置为 8±10。"
+      ],
+      "steps": [
+        "以 A 为 0，M=8。",
+        "C 在 M 两侧，位置为 8±10。",
+        "到 A 的距离为 2 或 18。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 C=−2、18，二者与 M=8 的距离都为 10。",
+      "options": [
+        "2 或 18",
+        "只有 2",
+        "只有 18",
+        "6 或 26"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "order",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对中点、延长线和线段差设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-segments-bisect-c": {
+      "id": "m-segments-bisect-c",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "双等距转出线段和差 · 限时小测",
+      "statement": "D 在 ∠BAC 内角平分线和 BC 的垂直平分线上。两垂足为 E、F。AB=7、AC=15。问 AE 及 E 的位置。",
+      "principle": "用角平分线等距、垂直平分线等距，两次 HL 后检查垂足。",
+      "hints": [
+        "用角平分线等距、垂直平分线等距，两次 HL 后检查垂足。",
+        "两组 HL 分别给 AE=AF 和 BE=CF。",
+        "设共同投影长为 x，得 |x−7|=|x−15|。"
+      ],
+      "steps": [
+        "两组 HL 分别给 AE=AF 和 BE=CF。",
+        "设共同投影长为 x，得 |x−7|=|x−15|。",
+        "x=11，故 E 越过 B。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 A=(0,0)、B=(7,0)、C=(0,15)、D=(11,11)，直接核对到 B、C 等距。",
+      "options": [
+        "11，在 B 外侧",
+        "11，在 A、B 之间",
+        "4，在 B 外侧",
+        "15，在 A、B 之间"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bisect",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对双等距转出线段和差设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-segments-bisect-r": {
+      "id": "m-segments-bisect-r",
+      "topic": "segments",
+      "group": "congruence",
+      "status": "自主命题",
+      "title": "双等距转出线段和差 · 隔天复测",
+      "statement": "D 在 ∠BAC 内角平分线和 BC 的垂直平分线上。E、F 是垂足。AB=17、AC=9，求 BE 及 F 的位置。",
+      "principle": "用角平分线等距、垂直平分线等距，两次 HL 后检查垂足。",
+      "hints": [
+        "用角平分线等距、垂直平分线等距，两次 HL 后检查垂足。",
+        "由两次 HL，AE=AF 且 BE=CF。",
+        "共同投影长度为 (17+9)/2=13。"
+      ],
+      "steps": [
+        "由两次 HL，AE=AF 且 BE=CF。",
+        "共同投影长度为 (17+9)/2=13。",
+        "所以 BE=4，AF>AC，F 在 C 外侧。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 A=(0,0)、B=(17,0)、C=(0,9)、D=(13,13)，验证 DB²=DC²=185。",
+      "options": [
+        "4，在 A、C 之间",
+        "4，在 C 外侧",
+        "8，在 C 外侧",
+        "13，在 C 外侧"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bisect",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对双等距转出线段和差设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-transforms-turn-c": {
+      "id": "m-transforms-turn-c",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "识别旋转中心与方向 · 限时小测",
+      "statement": "A(1,−1)，P 绕 A 逆时针 90° 到 P′(−2,3)。求 P。",
+      "principle": "用相对中心的位移作 90° 旋转，再加回中心坐标。",
+      "hints": [
+        "用相对中心的位移作 90° 旋转，再加回中心坐标。",
+        "AP′ 的位移是 (−3,4)。",
+        "恢复原点要顺时针转回，位移为 (4,3)。"
+      ],
+      "steps": [
+        "AP′ 的位移是 (−3,4)。",
+        "恢复原点要顺时针转回，位移为 (4,3)。",
+        "加回 A 得 (5,2)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "将 (4,3) 逆时针转成 (−3,4)，再加 A，确得 (−2,3)。",
+      "options": [
+        "(5,2)",
+        "(−3,−4)",
+        "(4,3)",
+        "(2,−5)"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "turn",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对识别旋转中心与方向设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-transforms-turn-r": {
+      "id": "m-transforms-turn-r",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "识别旋转中心与方向 · 隔天复测",
+      "statement": "A(−1,2)，P(1,5)。若不指定 90° 的旋转方向，新点可能是哪两个？",
+      "principle": "用相对中心的位移作 90° 旋转，再加回中心坐标。",
+      "hints": [
+        "用相对中心的位移作 90° 旋转，再加回中心坐标。",
+        "AP 位移是 (2,3)。",
+        "两种旋转位移分别为 (−3,2) 和 (3,−2)。"
+      ],
+      "steps": [
+        "AP 位移是 (2,3)。",
+        "两种旋转位移分别为 (−3,2) 和 (3,−2)。",
+        "加回 A 得 (−4,4)、(2,0)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "新旧三条半径长都为 √13，两个新点关于 A 中心对称。",
+      "options": [
+        "(−3,5) 与 (1,0)",
+        "(−4,4) 与 (2,0)",
+        "(−4,0) 与 (2,4)",
+        "(−1,5) 与 (2,2)"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "turn",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对识别旋转中心与方向设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-transforms-fold-c": {
+      "id": "m-transforms-fold-c",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "折痕、落点与平分 · 限时小测",
+      "statement": "点 A(2,1) 沿直线 y=x 折叠。哪个点是它的落点？",
+      "principle": "折痕是点与像连线的垂直平分线，折过去的线段保持原长度。",
+      "hints": [
+        "折痕是点与像连线的垂直平分线，折过去的线段保持原长度。",
+        "镜像位置交换横纵坐标。",
+        "得到 A′=(1,2)。"
+      ],
+      "steps": [
+        "镜像位置交换横纵坐标。",
+        "得到 A′=(1,2)。",
+        "A′ 与 A 分居折痕两侧。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "AA′ 中点 (3/2,3/2) 在折痕，AA′ 与折痕垂直。",
+      "options": [
+        "(1,2)",
+        "(−2,−1)",
+        "(2,−1)",
+        "(−1,−2)"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fold",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折痕、落点与平分设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-transforms-fold-r": {
+      "id": "m-transforms-fold-r",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "折痕、落点与平分 · 隔天复测",
+      "statement": "A(3,1) 沿 x=1 折到 A′。点 B(1,4) 在折痕上。A′ 的坐标及 BA′ 是？",
+      "principle": "折痕是点与像连线的垂直平分线，折过去的线段保持原长度。",
+      "hints": [
+        "折痕是点与像连线的垂直平分线，折过去的线段保持原长度。",
+        "横坐标关于 1 对称得 −1，纵坐标不变。",
+        "B 在折痕上，所以 BA′=BA。"
+      ],
+      "steps": [
+        "横坐标关于 1 对称得 −1，纵坐标不变。",
+        "B 在折痕上，所以 BA′=BA。",
+        "由两坐标差 (2,−3)，距离为 √13。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "用 A′ 坐标直接算，平方距离 (−2)²+(−3)²=13。",
+      "options": [
+        "(−3,1)，√25",
+        "(−1,1)，√13",
+        "(−1,−1)，√29",
+        "(1,3)，1"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fold",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折痕、落点与平分设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-transforms-equilateral-c": {
+      "id": "m-transforms-equilateral-c",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "等边三角形与 60° 全等 · 限时小测",
+      "statement": "绕同一点 O 顺时针旋转 60°，A 到 A′、B 到 B′，且 OA=7、OB=4、AB=6。求 AA′+A′B′。",
+      "principle": "等边的 “一组相等的边与 60°” 可用来转移线段、对齐夹角。",
+      "hints": [
+        "等边的 “一组相等的边与 60°” 可用来转移线段、对齐夹角。",
+        "△AOA′ 两腰等长夹角 60°，是等边三角形。",
+        "AA′=7。"
+      ],
+      "steps": [
+        "△AOA′ 两腰等长夹角 60°，是等边三角形。",
+        "AA′=7。",
+        "旋转保 AB 的长度，A′B′=6，总和 13。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "等边三角形三边都为 7，A′、B′ 之间沿同一个刚体旋转保持 6。",
+      "options": [
+        "10",
+        "17",
+        "11",
+        "13"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equilateral",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等边三角形与 60° 全等设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-transforms-equilateral-r": {
+      "id": "m-transforms-equilateral-r",
+      "topic": "transforms",
+      "group": "rotation",
+      "status": "自主命题",
+      "title": "等边三角形与 60° 全等 · 隔天复测",
+      "statement": "两个等边三角形 OAB、OCD 同向摆放。若将 A 转到 B 的旋转也恰把 C 转到 D，已知 AC=8，求 BD。",
+      "principle": "等边的 “一组相等的边与 60°” 可用来转移线段、对齐夹角。",
+      "hints": [
+        "等边的 “一组相等的边与 60°” 可用来转移线段、对齐夹角。",
+        "这两组点由同一次 60° 旋转连接。",
+        "旋转把整段 AC 送到 BD。"
+      ],
+      "steps": [
+        "这两组点由同一次 60° 旋转连接。",
+        "旋转把整段 AC 送到 BD。",
+        "故 BD=8。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "两三角形 OAC、OBD 有两边对应等长且夹角相等，可用 SAS。",
+      "options": [
+        "8",
+        "4",
+        "16",
+        "取决于边长"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equilateral",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等边三角形与 60° 全等设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-regions-bounds-c": {
+      "id": "m-regions-bounds-c",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "等高、换底与面积比 · 限时小测",
+      "statement": "三角形 ABC 中 D 在 BC 上，BD:DC=2:5。E 是 AD 中点。求 △EBD:△ABC 的面积比。",
+      "principle": "先找共用的高或底，再把面积比换成线段比。",
+      "hints": [
+        "先找共用的高或底，再把面积比换成线段比。",
+        "△ABD 占整个三角形的 2/7。",
+        "E 到 BC 的高度是 A 到 BC 高度的一半。"
+      ],
+      "steps": [
+        "△ABD 占整个三角形的 2/7。",
+        "E 到 BC 的高度是 A 到 BC 高度的一半。",
+        "△EBD 占一半的 2/7，即 1/7。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 BD=2、DC=5、A 的高为 4，△EBD 面积为 2、整个面积为 14。",
+      "options": [
+        "2:7",
+        "1:5",
+        "2:5",
+        "1:7"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounds",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等高、换底与面积比设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-regions-bounds-r": {
+      "id": "m-regions-bounds-r",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "等高、换底与面积比 · 隔天复测",
+      "statement": "△ABC 面积为 60，D 在 BC 上且 BD:DC=1:3。E 在 AD 上且 AE:ED=1:2。求 △EDC 面积。",
+      "principle": "先找共用的高或底，再把面积比换成线段比。",
+      "hints": [
+        "先找共用的高或底，再把面积比换成线段比。",
+        "△ADC 占 3/4，面积为 45。",
+        "E 到 DC 的高是 A 的 2/3。"
+      ],
+      "steps": [
+        "△ADC 占 3/4，面积为 45。",
+        "E 到 DC 的高是 A 的 2/3。",
+        "面积为 45×2/3=30。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 BC=12，则 DC=9、A 的高为 10、E 的高为 20/3，核对 9×20/3÷2=30。",
+      "options": [
+        "30",
+        "15",
+        "20",
+        "45"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounds",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对等高、换底与面积比设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-regions-overlap-c": {
+      "id": "m-regions-overlap-c",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "重叠、补形和折叠 · 限时小测",
+      "statement": "宽 7、高 5 的矩形沿距左边 4 的竖线向右折。折后两层重叠的面积是多少？",
+      "principle": "画出真正重叠的边界。整体扣除空白，或算两区域的交集。",
+      "hints": [
+        "画出真正重叠的边界。整体扣除空白，或算两区域的交集。",
+        "右侧纸片宽为 7−4=3。",
+        "折过来的纸片仍宽 4，其中一条宽 1 的部分伸出。"
+      ],
+      "steps": [
+        "右侧纸片宽为 7−4=3。",
+        "折过来的纸片仍宽 4，其中一条宽 1 的部分伸出。",
+        "两层交集宽 3，面积 15。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "折后两区间为 [4,8] 与 [4,7]，交集长度 3。",
+      "options": [
+        "15",
+        "20",
+        "25",
+        "35"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "overlap",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对重叠、补形和折叠设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-regions-overlap-r": {
+      "id": "m-regions-overlap-r",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "重叠、补形和折叠 · 隔天复测",
+      "statement": "两块相同的宽 6、高 4 的纸完全重合。上面一块水平右移 2、竖直上移 1。现在重叠面积是多少？",
+      "principle": "画出真正重叠的边界。整体扣除空白，或算两区域的交集。",
+      "hints": [
+        "画出真正重叠的边界。整体扣除空白，或算两区域的交集。",
+        "水平方向交集宽 6−2=4。",
+        "竖直方向交集高 4−1=3。"
+      ],
+      "steps": [
+        "水平方向交集宽 6−2=4。",
+        "竖直方向交集高 4−1=3。",
+        "重叠面积 4×3=12。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "两张纸的覆盖总面积应为 24+24−12=36。",
+      "options": [
+        "16",
+        "12",
+        "18",
+        "24"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "overlap",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对重叠、补形和折叠设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-regions-scale-c": {
+      "id": "m-regions-scale-c",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "面积倍率与正方形 · 限时小测",
+      "statement": "正方形 ABCD 边长为 a。E 在对角线 AC 上，且 EC=3AC/5。从 E 向 BC、CD 作垂线，两垂足与 E、C 围成的小正方形面积是多少？",
+      "principle": "长度乘 k 时，共同缩放的面积乘 k²，先判断是否两方向都缩放。",
+      "hints": [
+        "长度乘 k 时，共同缩放的面积乘 k²，先判断是否两方向都缩放。",
+        "AC 平分正方形的直角，E 到两边等距。",
+        "C 到 E 的横、纵位移各为 3a/5。"
+      ],
+      "steps": [
+        "AC 平分正方形的直角，E 到两边等距。",
+        "C 到 E 的横、纵位移各为 3a/5。",
+        "面积为 (3a/5)²=9a²/25。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 a=5，把 C 设为 (0,0)，E=(3,3)，两条垂距都是 3。",
+      "options": [
+        "3a²/5",
+        "6a²/25",
+        "9a²/25",
+        "a²/25"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "scale",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对面积倍率与正方形设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-regions-scale-r": {
+      "id": "m-regions-scale-r",
+      "topic": "regions",
+      "group": "area",
+      "status": "自主命题",
+      "title": "面积倍率与正方形 · 隔天复测",
+      "statement": "两个正方形边长之比为 2:5。大正方形面积比小正方形多 84，求小正方形面积。",
+      "principle": "长度乘 k 时，共同缩放的面积乘 k²，先判断是否两方向都缩放。",
+      "hints": [
+        "长度乘 k 时，共同缩放的面积乘 k²，先判断是否两方向都缩放。",
+        "面积比为 4:25。",
+        "两者相差 21 份，共 84，每份 4。"
+      ],
+      "steps": [
+        "面积比为 4:25。",
+        "两者相差 21 份，共 84，每份 4。",
+        "小面积为 4×4=16。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "大面积为 100，大小边长分别是 10、4，满足边长比 2:5。",
+      "options": [
+        "21",
+        "24",
+        "36",
+        "16"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "scale",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对面积倍率与正方形设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-locations-axis-c": {
+      "id": "m-locations-axis-c",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "坐标对称、象限与距离 · 限时小测",
+      "statement": "点 A(−2,4) 关于 x 轴对称到 B。求 AB 的中点及 AB 的长度。",
+      "principle": "对称轴上所对应的坐标不变；距离用非负值。",
+      "hints": [
+        "对称轴上所对应的坐标不变；距离用非负值。",
+        "B=(−2,−4)。",
+        "两者中点纵坐标为 0、横坐标不变。"
+      ],
+      "steps": [
+        "B=(−2,−4)。",
+        "两者中点纵坐标为 0、横坐标不变。",
+        "纵向距离 |4−(−4)|=8。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "A、B 各距 x 轴 4，且在异侧，长度 4+4=8。",
+      "options": [
+        "(0,4)，4",
+        "(2,0)，8",
+        "(−2,0)，4",
+        "(−2,0)，8"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "axis",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对坐标对称、象限与距离设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-locations-axis-r": {
+      "id": "m-locations-axis-r",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "坐标对称、象限与距离 · 隔天复测",
+      "statement": "P(2a−1,5) 关于 x 轴对称的点位于第四象限，求 a 的范围。",
+      "principle": "对称轴上所对应的坐标不变；距离用非负值。",
+      "hints": [
+        "对称轴上所对应的坐标不变；距离用非负值。",
+        "对称点纵坐标 −5，横坐标仍为 2a−1。",
+        "第四象限要求横坐标严格为正。"
+      ],
+      "steps": [
+        "对称点纵坐标 −5，横坐标仍为 2a−1。",
+        "第四象限要求横坐标严格为正。",
+        "解得 a>1/2。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 a=1 得 (1,−5)，取 a=1/2 时落在轴上。",
+      "options": [
+        "a>1/2",
+        "a<1/2",
+        "a≥1/2",
+        "a≤1/2"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "axis",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对坐标对称、象限与距离设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-locations-cases-c": {
+      "id": "m-locations-cases-c",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "点位存在性与分类 · 限时小测",
+      "statement": "A(−2,0)、B(4,0)。P 到 A、B 等距，并在第一象限且到 x 轴的距离为 5。求 P。",
+      "principle": "根据距离与图形约束写出所有候选，再代回象限或线段范围。",
+      "hints": [
+        "根据距离与图形约束写出所有候选，再代回象限或线段范围。",
+        "AB 中点横坐标为 1，垂直平分线 x=1。",
+        "到 x 轴距离给 y=±5。"
+      ],
+      "steps": [
+        "AB 中点横坐标为 1，垂直平分线 x=1。",
+        "到 x 轴距离给 y=±5。",
+        "第一象限只取 y=5。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "PA²=PB²=3²+5²=34，两个坐标都为正。",
+      "options": [
+        "(1,5)",
+        "(1,−5)",
+        "(−1,5)",
+        "(3,5)"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "cases",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对点位存在性与分类设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-locations-cases-r": {
+      "id": "m-locations-cases-r",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "点位存在性与分类 · 隔天复测",
+      "statement": "A(0,0)、B(8,0)。P 在直线 x=4 上，△ABP 面积为 12。求 P 的全部坐标。",
+      "principle": "根据距离与图形约束写出所有候选，再代回象限或线段范围。",
+      "hints": [
+        "根据距离与图形约束写出所有候选，再代回象限或线段范围。",
+        "以 AB 为底，三角形面积为 8|y|/2。",
+        "令 4|y|=12，得 |y|=3。"
+      ],
+      "steps": [
+        "以 AB 为底，三角形面积为 8|y|/2。",
+        "令 4|y|=12，得 |y|=3。",
+        "两侧均可取，横坐标固定为 4。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "分别用高 3 代回，面积都是 12。",
+      "options": [
+        "只有 (4,3)",
+        "(4,3)、(4,−3)",
+        "(4,±6)",
+        "(±4,3)"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "cases",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对点位存在性与分类设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-locations-right-c": {
+      "id": "m-locations-right-c",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "直角位置与长度核验 · 限时小测",
+      "statement": "A(0,0)、B(6,0)、P(3,3)。如果要证明直角在 P，哪组平方关系正确？",
+      "principle": "给定点和移动点先确定候选，再用三边平方核实直角所在顶点。",
+      "hints": [
+        "给定点和移动点先确定候选，再用三边平方核实直角所在顶点。",
+        "PA²=3²+3²=18。",
+        "PB²=18、AB²=36。"
+      ],
+      "steps": [
+        "PA²=3²+3²=18。",
+        "PB²=18、AB²=36。",
+        "由 18+18=36，直角在 P。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "PA、PB 对应的两个方向一横一纵分量交换，夹角为 90°。",
+      "options": [
+        "PA²+PB²=AB²",
+        "AB²+PA²=PB²",
+        "AB²+PB²=PA²",
+        "PA²=AB²"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "right",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对直角位置与长度核验设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-locations-right-r": {
+      "id": "m-locations-right-r",
+      "topic": "locations",
+      "group": "coordinate",
+      "status": "自主命题",
+      "title": "直角位置与长度核验 · 隔天复测",
+      "statement": "A(1,0)、B(5,0)。若 P 在 x=3 上，且 △ABP 是以 P 为直角顶点的等腰直角三角形，P 离 x 轴多远？",
+      "principle": "给定点和移动点先确定候选，再用三边平方核实直角所在顶点。",
+      "hints": [
+        "给定点和移动点先确定候选，再用三边平方核实直角所在顶点。",
+        "令距离为 h，则 PA²=PB²=2²+h²。",
+        "由勾股，2(4+h²)=4²。"
+      ],
+      "steps": [
+        "令距离为 h，则 PA²=PB²=2²+h²。",
+        "由勾股，2(4+h²)=4²。",
+        "解得 h=2。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "P(3,2) 和 P(3,−2) 都使 8+8=16，距离均为 2。",
+      "options": [
+        "4",
+        "2",
+        "√2",
+        "8"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "right",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对直角位置与长度核验设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-trips-turn-c": {
+      "id": "m-trips-turn-c",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "折返时刻和分段位置 · 限时小测",
+      "statement": "点 P 以每秒 4 米从 0 出发，到 24 米处立即原速返回。第 9 秒所处的位置是？",
+      "principle": "到达折返点前位置增加，折返后位置减少，每段分别算。",
+      "hints": [
+        "到达折返点前位置增加，折返后位置减少，每段分别算。",
+        "到折返点用 6 秒。",
+        "第 9 秒已经在返程，返程用时 3 秒。"
+      ],
+      "steps": [
+        "到折返点用 6 秒。",
+        "第 9 秒已经在返程，返程用时 3 秒。",
+        "用终点距离减去已返回的 12 米，得 12 米。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "返程位置为 48−4t，代 t=9 得 12 米。",
+      "options": [
+        "24 米",
+        "36 米",
+        "0 米",
+        "12 米"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "turn",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返时刻和分段位置设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-trips-turn-r": {
+      "id": "m-trips-turn-r",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "折返时刻和分段位置 · 隔天复测",
+      "statement": "点 P 从 0 出发，以每秒 5 米走至 30 米处并立即原速返回。到终点折返以后，P 在第几秒位于 10 米处？",
+      "principle": "到达折返点前位置增加，折返后位置减少，每段分别算。",
+      "hints": [
+        "到达折返点前位置增加，折返后位置减少，每段分别算。",
+        "走完全程的一半用 6 秒。",
+        "返程已走 20 米，用 4 秒。"
+      ],
+      "steps": [
+        "走完全程的一半用 6 秒。",
+        "返程已走 20 米，用 4 秒。",
+        "从出发到此刻共 10 秒。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "返程位置为 60−5t，把 t=10 代入恰为 10 米。",
+      "options": [
+        "10",
+        "2",
+        "6",
+        "12"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "turn",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返时刻和分段位置设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-trips-meet-c": {
+      "id": "m-trips-meet-c",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "相遇、追及和同段检查 · 限时小测",
+      "statement": "甲从 0 米处以 3 米/秒向右，乙同时从 24 米处以 1 米/秒向左。相遇处离甲起点多少米？",
+      "principle": "先看方向，迎面用速度和，同向追及用速度差。",
+      "hints": [
+        "先看方向，迎面用速度和，同向追及用速度差。",
+        "每秒间距减小 4 米。",
+        "相遇时间为 24÷4=6 秒。"
+      ],
+      "steps": [
+        "每秒间距减小 4 米。",
+        "相遇时间为 24÷4=6 秒。",
+        "甲走了 3×6=18 米。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "乙向左 6 米后也在 18 米处。",
+      "options": [
+        "6",
+        "12",
+        "24",
+        "18"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对相遇、追及和同段检查设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-trips-meet-r": {
+      "id": "m-trips-meet-r",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "相遇、追及和同段检查 · 隔天复测",
+      "statement": "甲在乙后面 15 米，速度分别为 6、3 米/秒，且在同一直线上同向匀速走，不折返。追上时乙已走多少米？",
+      "principle": "先看方向，迎面用速度和，同向追及用速度差。",
+      "hints": [
+        "先看方向，迎面用速度和，同向追及用速度差。",
+        "每秒缩小 3 米。",
+        "追上用 15÷3=5 秒。"
+      ],
+      "steps": [
+        "每秒缩小 3 米。",
+        "追上用 15÷3=5 秒。",
+        "乙走 3×5=15 米。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "甲在 5 秒走了 30 米，正好等于起初差距 15 加乙走的 15。",
+      "options": [
+        "15",
+        "5",
+        "10",
+        "30"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对相遇、追及和同段检查设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-trips-edges-c": {
+      "id": "m-trips-edges-c",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "端点与同一位置出现多次 · 限时小测",
+      "statement": "P 以 3 米/秒从 0 走到 18，立即原速返回。哪两个时刻 P 距离折返点 6 米？",
+      "principle": "先列去程与回程候选，同一个折返点按同一时刻计。",
+      "hints": [
+        "先列去程与回程候选，同一个折返点按同一时刻计。",
+        "P 的位置只能在 [0,18]。",
+        "距终点 6 意味着位置是 12。"
+      ],
+      "steps": [
+        "P 的位置只能在 [0,18]。",
+        "距终点 6 意味着位置是 12。",
+        "去程第 4 秒、回程第 8 秒。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "分别代 4、8 到去程和返程表达式，位置均为 12。",
+      "options": [
+        "第 4、8 秒",
+        "第 2、10 秒",
+        "第 6、12 秒",
+        "只有第 4 秒"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "edges",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对端点与同一位置出现多次设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-trips-edges-r": {
+      "id": "m-trips-edges-r",
+      "topic": "trips",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "端点与同一位置出现多次 · 隔天复测",
+      "statement": "P 以 2 米/秒从 0 走到 14 并原速返回。全过程中 P 在 x=0 处的时刻是什么？",
+      "principle": "先列去程与回程候选，同一个折返点按同一时刻计。",
+      "hints": [
+        "先列去程与回程候选，同一个折返点按同一时刻计。",
+        "出发时 t=0，位置即 0。",
+        "第 7 秒到 14，再需 7 秒回来。"
+      ],
+      "steps": [
+        "出发时 t=0，位置即 0。",
+        "第 7 秒到 14，再需 7 秒回来。",
+        "第 14 秒回到 0。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "轴上去程和返程均单调，只有这两个端点时刻。",
+      "options": [
+        "只有第 14 秒",
+        "第 0、14 秒",
+        "第 0、7 秒",
+        "第 7、14 秒"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "edges",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对端点与同一位置出现多次设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-drawings-reflect-c": {
+      "id": "m-drawings-reflect-c",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "方格上的轴对称和中点 · 限时小测",
+      "statement": "6×6 方格内 P(4,1) 关于直线 y=x 对称，落点 Q 的坐标是？",
+      "principle": "用连线垂直及其中点在对称轴上双重核验镜像。",
+      "hints": [
+        "用连线垂直及其中点在对称轴上双重核验镜像。",
+        "轴上每个点横纵坐标相等。",
+        "交换 P 的两个坐标得到 Q=(1,4)。"
+      ],
+      "steps": [
+        "轴上每个点横纵坐标相等。",
+        "交换 P 的两个坐标得到 Q=(1,4)。",
+        "作图可数格定位后连 P、Q。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "PQ 中点是 (5/2,5/2)，且 PQ 为与轴垂直的方格对角方向。",
+      "options": [
+        "(2,3)",
+        "(1,4)",
+        "(4,5)",
+        "(5,2)"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "reflect",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对方格上的轴对称和中点设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-drawings-reflect-r": {
+      "id": "m-drawings-reflect-r",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "方格上的轴对称和中点 · 隔天复测",
+      "statement": "P(1,2) 关于水平线 y=4 对称。其对称点及中点坐标分别是什么？",
+      "principle": "用连线垂直及其中点在对称轴上双重核验镜像。",
+      "hints": [
+        "用连线垂直及其中点在对称轴上双重核验镜像。",
+        "水平轴保留横坐标。",
+        "点在 y=4 下方 2 格，其像在上方 2 格。"
+      ],
+      "steps": [
+        "水平轴保留横坐标。",
+        "点在 y=4 下方 2 格，其像在上方 2 格。",
+        "中点是 (1,4)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "原点位与像的连线竖直，垂直于水平对称轴。",
+      "options": [
+        "(1,−2)，(1,0)",
+        "(7,2)，(4,2)",
+        "(1,6)，(1,4)",
+        "(3,4)，(2,3)"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "reflect",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对方格上的轴对称和中点设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-drawings-perp-c": {
+      "id": "m-drawings-perp-c",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "用格点连平行线或垂线 · 限时小测",
+      "statement": "A(2,1)、B(4,2)，在 0≤x,y≤6 的方格内，从 B 出发沿与 AB 垂直的方向走最短的非零整数步。哪项给出一个可行格点？",
+      "principle": "平行取成比例的步长，垂直把横纵步长交换并改变一个方向。",
+      "hints": [
+        "平行取成比例的步长，垂直把横纵步长交换并改变一个方向。",
+        "AB 步长为 (2,1)。",
+        "最简垂直步长可为 (−1,2)。"
+      ],
+      "steps": [
+        "AB 步长为 (2,1)。",
+        "最简垂直步长可为 (−1,2)。",
+        "从 B 到 (3,4) 在网格内。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "AB、BF 的方向乘积分量和为 2×(−1)+1×2=0。",
+      "options": [
+        "(5,4)",
+        "(6,3)",
+        "(3,4)",
+        "(2,1)"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "perp",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对用格点连平行线或垂线设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-drawings-perp-r": {
+      "id": "m-drawings-perp-r",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "用格点连平行线或垂线 · 隔天复测",
+      "statement": "AB 的横、纵位移为 (3,−2)。从格点 M(1,4) 出发画一条同向平行线，在 0≤x,y≤6 的网格内下个格点 N 是？",
+      "principle": "平行取成比例的步长，垂直把横纵步长交换并改变一个方向。",
+      "hints": [
+        "平行取成比例的步长，垂直把横纵步长交换并改变一个方向。",
+        "两分量 3 与 2 互质。",
+        "最小同向位移是 (3,−2)。"
+      ],
+      "steps": [
+        "两分量 3 与 2 互质。",
+        "最小同向位移是 (3,−2)。",
+        "加在 M 上得 N=(4,2)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "横差 3、纵差 −2 与 AB 相同，且新点严格在给定网格内。",
+      "options": [
+        "(3,1)",
+        "(4,6)",
+        "(2,2)",
+        "(4,2)"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "perp",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对用格点连平行线或垂线设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-drawings-short-c": {
+      "id": "m-drawings-short-c",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "反射、平移与最短路边界 · 限时小测",
+      "statement": "A(2,5)、B(2,1)，E、F 都在 y 轴上，E 比 F 高 2。为使 AE+BF 最小，F 应在哪？",
+      "principle": "把折线展开为线段；检查交点是否在允许的线段或射线上。",
+      "hints": [
+        "把折线展开为线段；检查交点是否在允许的线段或射线上。",
+        "将 A 下移 2，得 A₁(2,3)，有 AE=A₁F。",
+        "反射 A₁ 得 (−2,3)，与 B 连线。"
+      ],
+      "steps": [
+        "将 A 下移 2，得 A₁(2,3)，有 AE=A₁F。",
+        "反射 A₁ 得 (−2,3)，与 B 连线。",
+        "交 y 轴于 (0,2)。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "F=(0,2) 时 E=(0,4)，两段均为 √5，恰达到反射后直线长 √20。",
+      "options": [
+        "(0,3)",
+        "(0,1)",
+        "(0,4)",
+        "(0,2)"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "short",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对反射、平移与最短路边界设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-drawings-short-r": {
+      "id": "m-drawings-short-r",
+      "topic": "drawings",
+      "group": "grid",
+      "status": "自主命题",
+      "title": "反射、平移与最短路边界 · 隔天复测",
+      "statement": "A(3,6)、B(3,2)，P 在 y 轴上且 −1≤y≤1。PA+PB 最小的位置是？",
+      "principle": "把折线展开为线段；检查交点是否在允许的线段或射线上。",
+      "hints": [
+        "把折线展开为线段；检查交点是否在允许的线段或射线上。",
+        "整条轴允许时，反射连线交轴于 y=4。",
+        "本题范围内 A、B 都在 P 上方。"
+      ],
+      "steps": [
+        "整条轴允许时，反射连线交轴于 y=4。",
+        "本题范围内 A、B 都在 P 上方。",
+        "P 向上走使两段距离都缩短，故选上端。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "y=1 时平方距离为 34、10，分别是允许区间内各自的最小值。",
+      "options": [
+        "(0,1)",
+        "(0,−1)",
+        "(0,0)",
+        "(0,4)"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "short",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对反射、平移与最短路边界设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-expressions-powers-c": {
+      "id": "m-expressions-powers-c",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "幂的运算与系数 · 限时小测",
+      "statement": "已知 2^a×4^b=2⁹，a、b 都为正整数，且 a=b。求 a。",
+      "principle": "分别处理系数、字母指数和负号，辨别积的乘方与幂的乘法。",
+      "hints": [
+        "分别处理系数、字母指数和负号，辨别积的乘方与幂的乘法。",
+        "把 4^b 写成 2^(2b)。",
+        "指数相等给 a+2b=9。"
+      ],
+      "steps": [
+        "把 4^b 写成 2^(2b)。",
+        "指数相等给 a+2b=9。",
+        "代 a=b 得 a=3。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "2³×4³=8×64=512=2⁹。",
+      "options": [
+        "4",
+        "6",
+        "9",
+        "3"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "powers",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对幂的运算与系数设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-expressions-powers-r": {
+      "id": "m-expressions-powers-r",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "幂的运算与系数 · 隔天复测",
+      "statement": "化简 (2xy²)³÷(4x²y³)，其中 xy≠0。",
+      "principle": "分别处理系数、字母指数和负号，辨别积的乘方与幂的乘法。",
+      "hints": [
+        "分别处理系数、字母指数和负号，辨别积的乘方与幂的乘法。",
+        "分子为 8x³y⁶。",
+        "系数 8÷4=2，指数作差。"
+      ],
+      "steps": [
+        "分子为 8x³y⁶。",
+        "系数 8÷4=2，指数作差。",
+        "得 2xy³。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 x=2、y=2，两式均为 32。",
+      "options": [
+        "2xy³",
+        "2x²y",
+        "4xy³",
+        "2xy²"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "powers",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对幂的运算与系数设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-expressions-identity-c": {
+      "id": "m-expressions-identity-c",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "平方差、完全平方与整体代入 · 限时小测",
+      "statement": "求展开式 (3x−2)⁴ 中除常数项之外的所有系数之和。",
+      "principle": "根据结构决定展开、因式分解还是直接使用整体关系。",
+      "hints": [
+        "根据结构决定展开、因式分解还是直接使用整体关系。",
+        "令 x=1 得全部系数和为 1。",
+        "令 x=0 得常数项 16。"
+      ],
+      "steps": [
+        "令 x=1 得全部系数和为 1。",
+        "令 x=0 得常数项 16。",
+        "两者相减为 −15。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "直接用 (9x²−12x+4)² 展开，系数为 81、−216、216、−96、16，去掉 16 后和为 −15。",
+      "options": [
+        "15",
+        "−15",
+        "1",
+        "−16"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "identity",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对平方差、完全平方与整体代入设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-expressions-identity-r": {
+      "id": "m-expressions-identity-r",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "平方差、完全平方与整体代入 · 隔天复测",
+      "statement": "若 x+y=5、x²+y²=17，求 xy。",
+      "principle": "根据结构决定展开、因式分解还是直接使用整体关系。",
+      "hints": [
+        "根据结构决定展开、因式分解还是直接使用整体关系。",
+        "平方公式给 25=17+2xy。",
+        "移项得 2xy=8。"
+      ],
+      "steps": [
+        "平方公式给 25=17+2xy。",
+        "移项得 2xy=8。",
+        "故 xy=4。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "x=1、y=4 代回，和为 5，平方和 17，积为 4。",
+      "options": [
+        "8",
+        "−4",
+        "4",
+        "21"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "identity",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对平方差、完全平方与整体代入设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-expressions-fraction-c": {
+      "id": "m-expressions-fraction-c",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "分式定义域、约分与通分 · 限时小测",
+      "statement": "化简 (x²−9)/(x²−6x+9)·(x−3)/(x+3)。",
+      "principle": "先列原分母限制，通分按整体乘因子，约分只约公因式。",
+      "hints": [
+        "先列原分母限制，通分按整体乘因子，约分只约公因式。",
+        "原分母为 (x−3)² 与 x+3，排除 ±3。",
+        "分解 x²−9=(x−3)(x+3)。"
+      ],
+      "steps": [
+        "原分母为 (x−3)² 与 x+3，排除 ±3。",
+        "分解 x²−9=(x−3)(x+3)。",
+        "约去两组非零公因式，结果为 1。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "在 x=0 原式为 (−9/9)×(−3/3)=1。±3 处至少一项分母为零。",
+      "options": [
+        "1，x≠3",
+        "1，x≠±3",
+        "1，任意实数",
+        "(x+3)/(x−3)，x≠±3"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fraction",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对分式定义域、约分与通分设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-expressions-fraction-r": {
+      "id": "m-expressions-fraction-r",
+      "topic": "expressions",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "分式定义域、约分与通分 · 隔天复测",
+      "statement": "化简 (x+2)/(x−2)−4/(x−2)。",
+      "principle": "先列原分母限制，通分按整体乘因子，约分只约公因式。",
+      "hints": [
+        "先列原分母限制，通分按整体乘因子，约分只约公因式。",
+        "共同分母 x−2，先列 x≠2。",
+        "分子为 x+2−4=x−2。"
+      ],
+      "steps": [
+        "共同分母 x−2，先列 x≠2。",
+        "分子为 x+2−4=x−2。",
+        "约分得 1，保留限制。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 x=4，原式 3−2=1；取 x=2 时分母为零。",
+      "options": [
+        "1，任意实数",
+        "1，x≠−2",
+        "1，x≠2",
+        "0，x≠2"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fraction",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对分式定义域、约分与通分设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-ranges-integer-c": {
+      "id": "m-ranges-integer-c",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "开闭端点、整数解及参数 · 限时小测",
+      "statement": "不等式组 a≤x<7 恰有四个整数解。求 a 的范围。",
+      "principle": "先确定可取的最小或最大整数，再倒推参数端点能否取等。",
+      "hints": [
+        "先确定可取的最小或最大整数，再倒推参数端点能否取等。",
+        "整数解必须为 3、4、5、6。",
+        "排除 2 要 a>2。"
+      ],
+      "steps": [
+        "整数解必须为 3、4、5、6。",
+        "排除 2 要 a>2。",
+        "包含 3 要 a≤3。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "a=2 会多出 2；a=3 正好 4 个。",
+      "options": [
+        "2≤a<3",
+        "3≤a<4",
+        "3<a≤4",
+        "2<a≤3"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "integer",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对开闭端点、整数解及参数设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-ranges-integer-r": {
+      "id": "m-ranges-integer-r",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "开闭端点、整数解及参数 · 隔天复测",
+      "statement": "对于整数 x，不等式组 2x>5 且 x<a 只有两解。求 a 的范围。",
+      "principle": "先确定可取的最小或最大整数，再倒推参数端点能否取等。",
+      "hints": [
+        "先确定可取的最小或最大整数，再倒推参数端点能否取等。",
+        "第一个条件给最小整数 3。",
+        "要保留第二个整数 4，则 a>4。"
+      ],
+      "steps": [
+        "第一个条件给最小整数 3。",
+        "要保留第二个整数 4，则 a>4。",
+        "要排除 5，则 a≤5。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "a=5 时 3、4 可取；a=4 时 4 被排除。",
+      "options": [
+        "4<a≤5",
+        "4≤a<5",
+        "3<a≤4",
+        "5<a≤6"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "integer",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对开闭端点、整数解及参数设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-ranges-equation-c": {
+      "id": "m-ranges-equation-c",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "分式方程验根与参数筛选 · 限时小测",
+      "statement": "解 (x−1)/(x−3)=2/(x−3)。",
+      "principle": "去分母前记住限制，变形后把候选代回原式。",
+      "hints": [
+        "去分母前记住限制，变形后把候选代回原式。",
+        "定义域 x≠3。",
+        "去分母得 x−1=2。"
+      ],
+      "steps": [
+        "定义域 x≠3。",
+        "去分母得 x−1=2。",
+        "唯一候选 x=3 使原分母为零，舍去。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "若 x≠3，两边相减为 (x−3)/(x−3)=1，因此不可能相等。",
+      "options": [
+        "无解",
+        "x=3",
+        "x=1",
+        "x=2"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equation",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对分式方程验根与参数筛选设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-ranges-equation-r": {
+      "id": "m-ranges-equation-r",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "分式方程验根与参数筛选 · 隔天复测",
+      "statement": "关于 x 的方程 (x−2)/(x−1)=a。取哪个 a 时原方程无解？",
+      "principle": "去分母前记住限制，变形后把候选代回原式。",
+      "hints": [
+        "去分母前记住限制，变形后把候选代回原式。",
+        "x≠1。",
+        "整理得 (1−a)x=2−a。"
+      ],
+      "steps": [
+        "x≠1。",
+        "整理得 (1−a)x=2−a。",
+        "a=1 时变成 0=1，所以无解；其余 a 得有限解且无法等于 1。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "原式可写为 1−1/(x−1)，分式部分无法等于零，所以整体无法为 1。",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "−1"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "equation",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对分式方程验根与参数筛选设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-ranges-minimum-c": {
+      "id": "m-ranges-minimum-c",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "最值与能否取到 · 限时小测",
+      "statement": "x 为整数，x≥1，求 (x−3/2)²+1 的最小值。",
+      "principle": "先找理论边界，再把取等值代回约束检验。",
+      "hints": [
+        "先找理论边界，再把取等值代回约束检验。",
+        "连续情况下在 3/2 取得最低。",
+        "允许的最近整数是 1、2。"
+      ],
+      "steps": [
+        "连续情况下在 3/2 取得最低。",
+        "允许的最近整数是 1、2。",
+        "各相距 1/2，平方后加 1 得 5/4。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "其他允许整数 x≥3，距离至少为 3/2，得到更大值。",
+      "options": [
+        "1",
+        "2",
+        "9/4",
+        "5/4"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "minimum",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对最值与能否取到设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-ranges-minimum-r": {
+      "id": "m-ranges-minimum-r",
+      "topic": "ranges",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "最值与能否取到 · 隔天复测",
+      "statement": "已知 a、b 为正数、a+b=8。求 a²+b² 的最小值。",
+      "principle": "先找理论边界，再把取等值代回约束检验。",
+      "hints": [
+        "先找理论边界，再把取等值代回约束检验。",
+        "由平方公式，a²+b²=[(a+b)²+(a−b)²]/2。",
+        "因此至少为 64/2=32。"
+      ],
+      "steps": [
+        "由平方公式，a²+b²=[(a+b)²+(a−b)²]/2。",
+        "因此至少为 64/2=32。",
+        "a=b=4 满足正数条件，可取等。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "代入 a=b=4，二者平方和 16+16=32。",
+      "options": [
+        "32",
+        "16",
+        "64",
+        "不存在"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "minimum",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对最值与能否取到设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-roots-domain-c": {
+      "id": "m-roots-domain-c",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "二次根式的取值范围 · 限时小测",
+      "statement": "√(x+1)+1/√(5−x) 有意义，x 的范围是？",
+      "principle": "普通根号要求被开方数非负；根号作为分母时被开方数必须为正。",
+      "hints": [
+        "普通根号要求被开方数非负；根号作为分母时被开方数必须为正。",
+        "第一个根号要求 x≥−1。",
+        "第二个根号在分母，要求 x<5。"
+      ],
+      "steps": [
+        "第一个根号要求 x≥−1。",
+        "第二个根号在分母，要求 x<5。",
+        "取两个条件的交集。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "x=−1 可代，x=5 使第二个分母为 0。",
+      "options": [
+        "−1<x≤5",
+        "−1≤x<5",
+        "−1≤x≤5",
+        "x≥5"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "domain",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对二次根式的取值范围设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-roots-domain-r": {
+      "id": "m-roots-domain-r",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "二次根式的取值范围 · 隔天复测",
+      "statement": "√(4−x)/(x−2) 有意义，求 x 的取值范围。",
+      "principle": "普通根号要求被开方数非负；根号作为分母时被开方数必须为正。",
+      "hints": [
+        "普通根号要求被开方数非负；根号作为分母时被开方数必须为正。",
+        "分子根号要求 4−x≥0。",
+        "分母要求 x−2≠0。"
+      ],
+      "steps": [
+        "分子根号要求 4−x≥0。",
+        "分母要求 x−2≠0。",
+        "因此 x≤4 且 x≠2。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "x=4 可代并得 0，x=2 使分母为零，x=5 使根号无意义。",
+      "options": [
+        "x<4 且 x≠2",
+        "x≥4 且 x≠2",
+        "x≤4 且 x≠2",
+        "x≤4"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "domain",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对二次根式的取值范围设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-roots-simplify-c": {
+      "id": "m-roots-simplify-c",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "最简根式与同类根式 · 限时小测",
+      "statement": "若 x<2，化简 √[(x−2)²]+x。",
+      "principle": "提取平方因子后再合并，√(u²)=|u|。",
+      "hints": [
+        "提取平方因子后再合并，√(u²)=|u|。",
+        "√[(x−2)²]=|x−2|。",
+        "x<2 时，绝对值等于 2−x。"
+      ],
+      "steps": [
+        "√[(x−2)²]=|x−2|。",
+        "x<2 时，绝对值等于 2−x。",
+        "再加 x 得 2。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 x=1 准确得到 1+1=2；取 x=−1 也得到 3−1=2。",
+      "options": [
+        "2x−2",
+        "−2",
+        "x+2",
+        "2"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "simplify",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对最简根式与同类根式设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-roots-simplify-r": {
+      "id": "m-roots-simplify-r",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "最简根式与同类根式 · 隔天复测",
+      "statement": "化简 2√45−√20+√5。",
+      "principle": "提取平方因子后再合并，√(u²)=|u|。",
+      "hints": [
+        "提取平方因子后再合并，√(u²)=|u|。",
+        "√45=3√5、√20=2√5。",
+        "代入后为 6√5−2√5+√5。"
+      ],
+      "steps": [
+        "√45=3√5、√20=2√5。",
+        "代入后为 6√5−2√5+√5。",
+        "结果 5√5。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "把各项写成以 √5 为单位的系数，6−2+1=5。",
+      "options": [
+        "5√5",
+        "4√5",
+        "6√5",
+        "7√5"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "simplify",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对最简根式与同类根式设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-roots-product-c": {
+      "id": "m-roots-product-c",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "根式乘除、比较与距离 · 限时小测",
+      "statement": "直角三角形两直角边为 2、4。斜边写成最简根式是多少？",
+      "principle": "乘除时先查根号范围，再用平方或勾股核验。",
+      "hints": [
+        "乘除时先查根号范围，再用平方或勾股核验。",
+        "由勾股，斜边平方为 2²+4²=20。",
+        "边长取正根。"
+      ],
+      "steps": [
+        "由勾股，斜边平方为 2²+4²=20。",
+        "边长取正根。",
+        "√20=2√5。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "(2√5)²=20，并且 2√5>4，符合斜边最长。",
+      "options": [
+        "√6",
+        "4√2",
+        "2√5",
+        "5"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "product",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对根式乘除、比较与距离设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-roots-product-r": {
+      "id": "m-roots-product-r",
+      "topic": "roots",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "根式乘除、比较与距离 · 隔天复测",
+      "statement": "计算 √45/√5，再与 2√2 比较。",
+      "principle": "乘除时先查根号范围，再用平方或勾股核验。",
+      "hints": [
+        "乘除时先查根号范围，再用平方或勾股核验。",
+        "√45/√5=√9=3。",
+        "两比较数均正，平方为 9、8。"
+      ],
+      "steps": [
+        "√45/√5=√9=3。",
+        "两比较数均正，平方为 9、8。",
+        "因此商较大。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "反乘验证 3√5=√45，再核对 9>8。",
+      "options": [
+        "商为 3，且较小",
+        "商为 9，且较大",
+        "商为 √40，且较小",
+        "商为 3，且较大"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "product",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对根式乘除、比较与距离设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-functions-read-c": {
+      "id": "m-functions-read-c",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "读图表、看起点和变化量 · 限时小测",
+      "statement": "水箱开始有 15 升水。6 分钟后有 39 升，期间匀速进水。求 t 分钟后的水量 y。",
+      "principle": "把 x=0 的值与每增加一个单位的变化分开。",
+      "hints": [
+        "把 x=0 的值与每增加一个单位的变化分开。",
+        "开始水量为 15 升。",
+        "经过 6 分钟增加 24 升，每分钟增加 4 升。"
+      ],
+      "steps": [
+        "开始水量为 15 升。",
+        "经过 6 分钟增加 24 升，每分钟增加 4 升。",
+        "公式为 y=15+4t，6 分钟后有 39 升。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "检查 t=0 得 15，t=6 得 39，差 24 除以 6 得 4。",
+      "options": [
+        "y=4+15t",
+        "y=4t",
+        "y=15+6t",
+        "y=15+4t"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "read",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对读图表、看起点和变化量设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-functions-read-r": {
+      "id": "m-functions-read-r",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "读图表、看起点和变化量 · 隔天复测",
+      "statement": "水箱开始有 6 升水。4 分钟后有 26 升，期间匀速进水。求 t 分钟后的水量 y。",
+      "principle": "把 x=0 的值与每增加一个单位的变化分开。",
+      "hints": [
+        "把 x=0 的值与每增加一个单位的变化分开。",
+        "开始水量为 6 升。",
+        "经过 4 分钟增加 20 升，每分钟增加 5 升。"
+      ],
+      "steps": [
+        "开始水量为 6 升。",
+        "经过 4 分钟增加 20 升，每分钟增加 5 升。",
+        "公式为 y=6+5t，4 分钟后有 26 升。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "检查 t=0 得 6，t=4 得 26，差 20 除以 4 得 5。",
+      "options": [
+        "y=6+5t",
+        "y=5+6t",
+        "y=5t",
+        "y=6+4t"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "read",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对读图表、看起点和变化量设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-functions-fit-c": {
+      "id": "m-functions-fit-c",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "用两点求一次函数 · 限时小测",
+      "statement": "一次函数经过 (−1,7)、(2,1)，求解析式。",
+      "principle": "先用两点的纵向变化除以横向变化，再代点求常数项。",
+      "hints": [
+        "先用两点的纵向变化除以横向变化，再代点求常数项。",
+        "横向增 3，纵向减 6，k=−2。",
+        "把 (2,1) 代入得 b=5。"
+      ],
+      "steps": [
+        "横向增 3，纵向减 6，k=−2。",
+        "把 (2,1) 代入得 b=5。",
+        "故 y=−2x+5。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "把 (−1,7) 代入 2+5=7，同时核对第二点。",
+      "options": [
+        "y=2x+5",
+        "y=−2x+7",
+        "y=−2x+5",
+        "y=−3x+4"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fit",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对用两点求一次函数设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-functions-fit-r": {
+      "id": "m-functions-fit-r",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "用两点求一次函数 · 隔天复测",
+      "statement": "一次函数与 y 轴交于 (0,6)，与 x 轴交于 (3,0)，求解析式。",
+      "principle": "先用两点的纵向变化除以横向变化，再代点求常数项。",
+      "hints": [
+        "先用两点的纵向变化除以横向变化，再代点求常数项。",
+        "过 y 轴时 x=0，故 b=6。",
+        "代入 (3,0)，解 3k+6=0，得 k=−2。"
+      ],
+      "steps": [
+        "过 y 轴时 x=0，故 b=6。",
+        "代入 (3,0)，解 3k+6=0，得 k=−2。",
+        "表达式为 y=−2x+6。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "代 x=3 得 0，代 x=0 得 6，两个截距均吻合。",
+      "options": [
+        "y=2x+6",
+        "y=−3x+6",
+        "y=−2x+3",
+        "y=−2x+6"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "fit",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对用两点求一次函数设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-functions-compare-c": {
+      "id": "m-functions-compare-c",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "比较方案、交点及分段 · 限时小测",
+      "statement": "收费 A 前 2 小时共 10 元，超过 2 小时的部分每小时另收 3 元。B 全程每小时 4 元。租 5 小时哪一项正确？",
+      "principle": "分别写出各段式子，比较相等点后检查端点归属。",
+      "hints": [
+        "分别写出各段式子，比较相等点后检查端点归属。",
+        "A 超出 2 小时的部分是 3 小时。",
+        "A=10+3×3=19，B=4×5=20。"
+      ],
+      "steps": [
+        "A 超出 2 小时的部分是 3 小时。",
+        "A=10+3×3=19，B=4×5=20。",
+        "A 少 1 元。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "分段规则在 x>2 时可写 A=3x+4，x=5 得 19。",
+      "options": [
+        "A 为 25 元，比 B 多 5 元",
+        "A 与 B 同为 20 元",
+        "A 为 19 元，比 B 少 1 元",
+        "A 为 15 元，比 B 少 5 元"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "compare",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对比较方案、交点及分段设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-functions-compare-r": {
+      "id": "m-functions-compare-r",
+      "topic": "functions",
+      "group": "motion",
+      "status": "自主命题",
+      "title": "比较方案、交点及分段 · 隔天复测",
+      "statement": "收费 A 前 3 小时共 12 元，之后每超出一小时另收 2 元。B 每小时 4 元。只考虑超过 3 小时，何时 A 更便宜？",
+      "principle": "分别写出各段式子，比较相等点后检查端点归属。",
+      "hints": [
+        "分别写出各段式子，比较相等点后检查端点归属。",
+        "对 x>3，A=12+2(x−3)=2x+6。",
+        "B=4x，差 A−B=6−2x。"
+      ],
+      "steps": [
+        "对 x>3，A=12+2(x−3)=2x+6。",
+        "B=4x，差 A−B=6−2x。",
+        "x>3 时差恒小于零。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "边界 x=3 两者同为 12，超出后 A 每小时只加 2，B 加 4。",
+      "options": [
+        "超过 6 小时才便宜",
+        "两方案始终等价",
+        "在 3 到 4 小时更贵",
+        "始终更便宜"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "compare",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对比较方案、交点及分段设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-data-center-c": {
+      "id": "m-data-center-c",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "平均数、中位数和众数 · 限时小测",
+      "statement": "五个数据 8、2、4、4、7 中把 8 改为 18。中位数和平均数怎样变化？",
+      "principle": "中位数看排序位置，众数看出现次数，平均数看总量。",
+      "hints": [
+        "中位数看排序位置，众数看出现次数，平均数看总量。",
+        "换值前后排序的第三个数据均为 4。",
+        "总量增加 10，样本数仍为 5。"
+      ],
+      "steps": [
+        "换值前后排序的第三个数据均为 4。",
+        "总量增加 10，样本数仍为 5。",
+        "平均数增加 10÷5=2。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "原平均数 25÷5=5，新平均数 35÷5=7。",
+      "options": [
+        "中位数不变，平均数增加 2",
+        "二者都增加 2",
+        "中位数增加，平均数不变",
+        "平均数增加 10"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "center",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对平均数、中位数和众数设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-data-center-r": {
+      "id": "m-data-center-r",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "平均数、中位数和众数 · 隔天复测",
+      "statement": "数据 2、3、3、7、10。若只改最大值 10 为 15，哪个统计量一定改变？",
+      "principle": "中位数看排序位置，众数看出现次数，平均数看总量。",
+      "hints": [
+        "中位数看排序位置，众数看出现次数，平均数看总量。",
+        "排序中间值仍为 3。",
+        "出现最多的仍是 3。"
+      ],
+      "steps": [
+        "排序中间值仍为 3。",
+        "出现最多的仍是 3。",
+        "总和增加 5、个数不变，平均数增 1。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "两组平均数分别为 5、6；中位数与众数都为 3。",
+      "options": [
+        "中位数",
+        "平均数",
+        "众数",
+        "中位数和众数"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "center",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对平均数、中位数和众数设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-data-weights-c": {
+      "id": "m-data-weights-c",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "频数与加权平均 · 限时小测",
+      "statement": "过程成绩 80 分占 40%，期末 90 分占 60%。综合成绩是多少？",
+      "principle": "每种取值乘其频数，最后除以总频数。",
+      "hints": [
+        "每种取值乘其频数，最后除以总频数。",
+        "按权重分别计入 80×0.4 和 90×0.6。",
+        "两部分为 32 和 54。"
+      ],
+      "steps": [
+        "按权重分别计入 80×0.4 和 90×0.6。",
+        "两部分为 32 和 54。",
+        "合计 86。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "从 80 提升到 90 的差是 10，期末占六成，所以综合为 80+6。",
+      "options": [
+        "85",
+        "86",
+        "84",
+        "170"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "weights",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对频数与加权平均设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-data-weights-r": {
+      "id": "m-data-weights-r",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "频数与加权平均 · 隔天复测",
+      "statement": "3 人得 60 分，另 2 人得 x 分。五人平均分为 68，求 x。",
+      "principle": "每种取值乘其频数，最后除以总频数。",
+      "hints": [
+        "每种取值乘其频数，最后除以总频数。",
+        "五人总分应为 340。",
+        "三人总分 180，另外两人共 160。"
+      ],
+      "steps": [
+        "五人总分应为 340。",
+        "三人总分 180，另外两人共 160。",
+        "每人 80。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "用 (3×60+2×80)÷5 核对为 68。",
+      "options": [
+        "76",
+        "68",
+        "80",
+        "40"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "weights",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对频数与加权平均设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-data-variation-c": {
+      "id": "m-data-variation-c",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "方差、稳定性与样本代表性 · 限时小测",
+      "statement": "同一位同学的三次成绩原是 6、8、10。若每次都加 2 分，平均数和方差怎样变化？",
+      "principle": "比较稳定性看波动。平均值作同一基准，样本还要看代表性。",
+      "hints": [
+        "比较稳定性看波动。平均值作同一基准，样本还要看代表性。",
+        "每项加 2，总和多 6，所以平均数加 2。",
+        "新数据和新平均数同时加 2。"
+      ],
+      "steps": [
+        "每项加 2，总和多 6，所以平均数加 2。",
+        "新数据和新平均数同时加 2。",
+        "偏差未变，方差也未变。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "原偏差和新偏差都是 −2、0、2，方差都是 8/3。",
+      "options": [
+        "平均数不变，方差加 2",
+        "二者都加 2",
+        "二者均不变",
+        "平均数加 2，方差不变"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "variation",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对方差、稳定性与样本代表性设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-data-variation-r": {
+      "id": "m-data-variation-r",
+      "topic": "data",
+      "group": "algebra",
+      "status": "自主命题",
+      "title": "方差、稳定性与样本代表性 · 隔天复测",
+      "statement": "甲的数据为 4、6、8，乙的数据为 5、6、7。题目要求选更稳定的一组。选谁并说明依据？",
+      "principle": "比较稳定性看波动。平均值作同一基准，样本还要看代表性。",
+      "hints": [
+        "比较稳定性看波动。平均值作同一基准，样本还要看代表性。",
+        "二者平均都是 6。",
+        "甲偏差平方和 8，乙为 2。"
+      ],
+      "steps": [
+        "二者平均都是 6。",
+        "甲偏差平方和 8，乙为 2。",
+        "各除以 3，乙的方差较小。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "两组同以 6 为中心，乙的两端只偏离 1，甲偏离 2。",
+      "options": [
+        "乙，方差为 2/3",
+        "甲，方差为 2/3",
+        "一样，平均相同",
+        "乙，方差为 8/3"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "variation",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对方差、稳定性与样本代表性设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-spin-c": {
+      "id": "m-dynamic-angles-spin-c",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "单射线旋转与角度表达式 · 限时小测",
+      "statement": "∠AOB=120°。OC 从 OA 出发以每秒 8° 向 OB 旋转。第几秒时 ∠BOC 第一次等于 ∠AOC？",
+      "principle": "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+      "hints": [
+        "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+        "∠AOC=8t，∠BOC=120°−8t。",
+        "令两者相等：8t=120°−8t。"
+      ],
+      "steps": [
+        "∠AOC=8t，∠BOC=120°−8t。",
+        "令两者相等：8t=120°−8t。",
+        "解得 t=7.5。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=7.5 时 ∠AOC=∠BOC=60°，OC 恰在角平分线上。",
+      "options": [
+        "10",
+        "7.5",
+        "15",
+        "8"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "spin",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对单射线旋转与角度表达式设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-spin-r": {
+      "id": "m-dynamic-angles-spin-r",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "单射线旋转与角度表达式 · 隔天复测",
+      "statement": "∠AOB=100°。OC 从 OA 出发以每秒 4° 向 OB 旋转，OD 从 OA 出发以每秒 6° 向 OB 旋转。第几秒时 ∠COD 第一次为 40°？",
+      "principle": "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+      "hints": [
+        "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+        "∠AOC=4t，∠AOD=6t。",
+        "∠COD=|6t−4t|=2t。"
+      ],
+      "steps": [
+        "∠AOC=4t，∠AOD=6t。",
+        "∠COD=|6t−4t|=2t。",
+        "令 2t=40°，得 t=20。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=20 时 ∠AOC=80°、∠AOD=120°>100°，但 OD 在 OB 外，∠COD=120°−80°=40° 仍成立。",
+      "options": [
+        "5",
+        "10",
+        "20",
+        "8"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "spin",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对单射线旋转与角度表达式设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-meet-c": {
+      "id": "m-dynamic-angles-meet-c",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "两射线相向旋转与相遇 · 限时小测",
+      "statement": "∠AOB=150°。OC 从 OA 以每秒 5° 向 OB 旋转，OD 从 OB 以每秒 10° 向 OA 旋转。OD 到达 OA 后停止，OC 继续。OD 停止后 OC 能否到达 OA 的反方向？",
+      "principle": "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+      "hints": [
+        "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+        "OC 到 OB 需 30 秒。",
+        "OD 到 OA 需 15 秒后停止在 OA。"
+      ],
+      "steps": [
+        "OC 到 OB 需 30 秒。",
+        "OD 到 OA 需 15 秒后停止在 OA。",
+        "OC 到达 OB 后停止，不会越过 OA。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "OC 在 0≤t≤30 内从 0° 到 150°，然后停在 150°。永远不会到达 180° 或越过 OA。",
+      "options": [
+        "OC 不会越过 OA",
+        "30",
+        "36",
+        "OC 到达 OB 后停止"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对两射线相向旋转与相遇设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-meet-r": {
+      "id": "m-dynamic-angles-meet-r",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "两射线相向旋转与相遇 · 隔天复测",
+      "statement": "∠AOB=120°。OC 从 OA 以每秒 4° 向 OB，OD 从 OB 以每秒 2° 向 OA。OC 到达 OB 后停止。OD 到达 OA 后也停止。在两者都停止之前，∠COD 第二次为 30° 是第几秒？",
+      "principle": "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+      "hints": [
+        "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+        "相遇前：120°−6t=30°，t=15（第一次）。",
+        "相遇后 OC 超前：6t−120°=30°，t=25（第二次）。"
+      ],
+      "steps": [
+        "相遇前：120°−6t=30°，t=15（第一次）。",
+        "相遇后 OC 超前：6t−120°=30°，t=25（第二次）。",
+        "t=25 在范围内。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=15 时 OC=60°、OD=90°，差 30°；t=25 时 OC=100°、OD=70°，差 30°。两次都未停止。",
+      "options": [
+        "15",
+        "25",
+        "7.5",
+        "20"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对两射线相向旋转与相遇设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-bounce-c": {
+      "id": "m-dynamic-angles-bounce-c",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "折返运动与分段角度 · 限时小测",
+      "statement": "∠AOB=72°。OC 从 OA 以每秒 8° 向 OB，到达后原速返回，到 OA 后再折向 OB，如此往复。第 20 秒时 ∠AOC 是多少？",
+      "principle": "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+      "hints": [
+        "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+        "单程需 72°÷8°=9 秒。",
+        "20 秒=2×9+2，即完成一个往返后又走了 2 秒。"
+      ],
+      "steps": [
+        "单程需 72°÷8°=9 秒。",
+        "20 秒=2×9+2，即完成一个往返后又走了 2 秒。",
+        "第 18 秒回到 OA，再向 OB 走 2 秒，∠AOC=16°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "0-9 秒去程，9-18 秒回程，18 秒回到 OA。18-20 秒又向 OB 走 2 秒，∠AOC=16°。",
+      "options": [
+        "24°",
+        "72°",
+        "16°",
+        "0°"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounce",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返运动与分段角度设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-bounce-r": {
+      "id": "m-dynamic-angles-bounce-r",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "折返运动与分段角度 · 隔天复测",
+      "statement": "∠AOB=45°。OC 从 OA 以每秒 9° 向 OB，到达后立即原速返回。在第 3 到第 7 秒之间（含端点），∠AOC 取过哪些值？",
+      "principle": "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+      "hints": [
+        "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+        "到 OB 需 45°÷9°=5 秒。",
+        "t=3 时 ∠AOC=27°（去程）。"
+      ],
+      "steps": [
+        "到 OB 需 45°÷9°=5 秒。",
+        "t=3 时 ∠AOC=27°（去程）。",
+        "t=5 时 ∠AOC=45°（到达），t=7 时 ∠AOC=27°（返回）。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t∈[3,5] 从 27° 升到 45°，t∈[5,7] 从 45° 降到 27°。覆盖 [27°,45°]。",
+      "options": [
+        "只有 45°",
+        "0° 到 36°",
+        "9° 到 45°",
+        "27° 到 45°"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounce",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返运动与分段角度设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    }
+  },
+  "assessment_version": 1,
   "version": 2
 };

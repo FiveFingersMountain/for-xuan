@@ -1,8 +1,11 @@
 /* Append-only learning history. IndexedDB is primary; a local outbox protects pending writes. */
 'use strict';
 (() => {
-  const DB_NAME='taotao-math-history-v2', OUTBOX='taotao-math-outbox-v2', FALLBACK='taotao-math-events-v2';
-  const TYPES=new Set(['visit','attempt','hint','answer','rate','note','study','legacy','method','original']);
+  const BASE_DB='taotao-math-history-v2', BASE_OUTBOX='taotao-math-outbox-v2', BASE_FALLBACK='taotao-math-events-v2';
+  // The default learner 'taotao' keeps the legacy keys so existing data keeps working;
+  // every other child gets a `::<id>` namespaced store that is fully isolated.
+  const ns=(base,learner)=>learner&&learner!=='taotao'?base+'::'+learner:base;
+  const TYPES=new Set(['visit','attempt','hint','answer','rate','note','study','legacy','method','original','mastery-test','mastery-paper']);
   const clone=value=>JSON.parse(JSON.stringify(value));
   const stable=value=>JSON.stringify(value, Object.keys(value).sort());
   function fingerprint(value) {
@@ -21,6 +24,21 @@
       data.choice=d.choice;data.correct=d.correct;data.hints=Math.max(0,Math.min(3,Math.floor(Number(d.hints)||0)));data.revealed=!!d.revealed;
       data.seconds=Math.max(0,Math.min(86400,Number(d.seconds)||0));data.reason=String(d.reason||'').slice(0,80);data.run=String(d.run||'').slice(0,100);
       if(Number.isInteger(d.revision)&&d.revision>0)data.revision=d.revision;
+    } else if(raw.type==='mastery-test'||raw.type==='mastery-paper'){
+      if(!raw.qid.startsWith('module-type-')||!['c','r'].includes(d.form)||
+          typeof d.run!=='string'||!/^[a-zA-Z0-9-]{1,80}$/.test(d.run)||
+          !Number.isInteger(d.version)||d.version<1)throw Error('小测档案格式无效');
+      data.form=d.form;data.run=d.run;data.version=d.version;
+      if(raw.type==='mastery-test'){
+        if(!Number.isFinite(d.elapsed)||d.elapsed<0||d.elapsed>3600||
+            !Array.isArray(d.choices)||!d.choices.length||d.choices.length>12||
+            d.choices.some(x=>!Number.isInteger(x)||x< -1||x>3))throw Error('小测答题记录无效');
+        data.elapsed=d.elapsed;data.choices=d.choices.slice();data.timedOut=!!d.timedOut;
+      }else{
+        if(!Array.isArray(d.checked)||!d.checked.length||d.checked.length>12||
+            d.checked.some(x=>typeof x!=='boolean'))throw Error('纸笔自检记录无效');
+        data.checked=d.checked.slice();
+      }
     } else if(raw.type==='rate'){
       if(!['again','hint','mastered'].includes(d.rating))throw Error('自评记录无效');
       data.rating=d.rating;data.due=Number.isFinite(d.due)&&d.due>=0?d.due:0;
@@ -39,16 +57,17 @@
     return {id:raw.id,type:raw.type,qid:raw.qid,at:raw.at,data};
   }
   class LearningHistory {
-    constructor(){this.db=null;this.events=[];this.memoryOnly=false;this.pending=new Map();this.jobs=Promise.resolve();this.onchange=()=>{};this.channel=null;this.warning='';}
-    async init(legacy={}) {
+    constructor(){this.db=null;this.events=[];this.memoryOnly=false;this.pending=new Map();this.jobs=Promise.resolve();this.onchange=()=>{};this.channel=null;this.warning='';this.dbName=BASE_DB;this.outboxKey=BASE_OUTBOX;this.fallbackKey=BASE_FALLBACK;}
+    async init(legacy={},learnerId='taotao') {
+      this.dbName=ns(BASE_DB,learnerId);this.outboxKey=ns(BASE_OUTBOX,learnerId);this.fallbackKey=ns(BASE_FALLBACK,learnerId);
       const recovered=[];
-      for(const key of [FALLBACK,OUTBOX]){
+      for(const key of [this.fallbackKey,this.outboxKey]){
         try{const raw=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(raw))raw.forEach(e=>recovered.push(sanitize(e)));}
         catch{this.warning='检测到无法读取的本地历史缓存；原缓存保留，请先导出当前记录。';}
       }
       try {
         this.db=await new Promise((resolve,reject)=>{
-          const request=indexedDB.open(DB_NAME,1);
+          const request=indexedDB.open(this.dbName,1);
           request.onupgradeneeded=()=>{const s=request.result.createObjectStore('events',{keyPath:'id'});s.createIndex('qid','qid');s.createIndex('at','at');};
           request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);request.onblocked=()=>reject(Error('数据库升级被其他窗口阻塞'));
         });
@@ -66,7 +85,7 @@
       }
       this.sort();await this.flush();
       if(typeof BroadcastChannel!=='undefined'){
-        this.channel=new BroadcastChannel(DB_NAME);
+        this.channel=new BroadcastChannel(this.dbName);
         this.channel.onmessage=async()=>{
           if(this.db){const remote=await this.readDB().catch(()=>[]);const merged=new Map(this.events.map(e=>[e.id,e]));remote.forEach(e=>merged.set(e.id,e));this.events=[...merged.values()];this.sort();this.onchange('remote');}
         };
@@ -81,14 +100,14 @@
       const event=sanitize({id,type,qid,at:Math.max(Date.now(),(this.lastAt||0)+1),data});this.lastAt=event.at;
       this.events.push(event);this.pending.set(event.id,event);this.writeOutbox();this.flush();this.onchange('append');return event;
     }
-    writeOutbox(){try{localStorage.setItem(OUTBOX,JSON.stringify([...this.pending.values()]));}catch{this.warning='本地存储空间不足；当前记录保留在页面内，请立即导出备份。';}}
+    writeOutbox(){try{localStorage.setItem(this.outboxKey,JSON.stringify([...this.pending.values()]));}catch{this.warning='本地存储空间不足；当前记录保留在页面内，请立即导出备份。';}}
     flush(){
       this.jobs=this.jobs.catch(()=>{}).then(async()=>{
         if(!this.pending.size)return;
         const batch=[...this.pending.values()];
         try{
           if(this.db){await new Promise((resolve,reject)=>{const tx=this.db.transaction('events','readwrite');batch.forEach(e=>tx.objectStore('events').put(e));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}
-          else localStorage.setItem(FALLBACK,JSON.stringify(this.events));
+          else localStorage.setItem(this.fallbackKey,JSON.stringify(this.events));
           batch.forEach(e=>this.pending.delete(e.id));this.memoryOnly=false;
           this.writeOutbox();this.channel?.postMessage('updated');
         }catch{this.memoryOnly=true;this.warning='历史保存失败；当前记录尚在本页面，请立即导出备份，避免关闭后丢失。';this.writeOutbox();this.onchange('storage');}

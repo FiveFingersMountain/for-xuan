@@ -15,8 +15,9 @@
 <body>
   <a class="skip" href="#workspace">跳到学习内容</a>
   <header class="topbar">
-    <a class="brand" href="#overview" data-route="overview" aria-label="淘淘数学学习总览"><span class="brand-mark">△</span><span>淘淘<span class="brand-sub">数学错题研习室</span></span></a>
+    <a class="brand" href="#overview" data-route="overview" aria-label="数学错题研习室学习总览"><span class="brand-mark">△</span><span><span id="brand-name">淘淘</span><span class="brand-sub">数学错题研习室</span></span></a>
     <span class="edition">武汉 · 八年级</span>
+    <label class="learner-switch" aria-label="切换孩子档案"><span>档案</span><select id="learner-select"></select></label>
     <nav aria-label="主导航"><button class="nav active" data-view="overview">学习总览</button><button class="nav" data-view="route">题型地图</button><button class="nav" data-view="curriculum">课程全景</button><button class="nav" data-view="originals">原始错题</button><button class="nav" data-view="examples">讲解例题</button><button class="nav" data-view="practice">专项训练</button><button class="nav" data-view="exams">真题训练</button><button class="nav" data-view="progress">学习档案<span id="review-count"></span></button><button class="nav nav-extra" data-view="learn">当前题目</button><button class="nav nav-extra" data-view="sources">素材核对</button></nav>
   </header>
   <section class="global-status" aria-label="始终可见的学习全局">
@@ -32,7 +33,7 @@
     <section id="workspace" tabindex="-1"></section>
     <noscript><p class="notice">此网站需要启用 JavaScript 才能使用题库与交互。</p></noscript>
   </main>
-  <footer><span>淘淘 · 一题一方法，一练一验证。</span><span>个人学习档案保存在当前浏览器，可在“学习档案”导出完整备份。</span></footer>
+  <footer><span><span id="footer-name">淘淘</span> · 一题一方法，一练一验证。</span><span>个人学习档案保存在当前浏览器，可在“学习档案”导出完整备份。</span></footer>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
